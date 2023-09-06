@@ -23,22 +23,12 @@
         <tr>
             <td>Employee ID: <span class="required_star">*</span></td>
             <td><input type = "text" name = "emp_id" placeholder = "Enter your ID" autofocus required></td>
-            <td>Device Type: <span class="required_star">*</span></td>
-            <td><input type = "text" name = "device_type" placeholder = "Laptop/Desktop/Other" required></td>
-        </tr>
-        <tr>
             <td>Employee Name: <span class="required_star">*</span></td>
             <td><input type = "text" name = "emp_name" placeholder = "Enter your name" required></td>
-            <td>Device's Serial No.: </td>
-            <td><input type = "text" name = "device_serial" placeholder = "Product serial number"></td>
         </tr>
         <tr>
-            <td>Employee Post:</td>
+            <td>Designation:</td>
             <td><input type = "text" name = "emp_post" placeholder = "Enter your post"></td>
-            <td>Issue: <span class="required_star">*</span></td>
-            <td rowspan="3"><textarea name="service" rows="9" placeholder="Your issue/required service" required></textarea></td>
-        </tr>
-        <tr>
             <td>Employee Division: <span class="required_star">*</span></td>
             <td><select name="emp_div" required>
                 <option>Land</option>
@@ -52,10 +42,16 @@
             <td>
                 <input type = "date" id="datePicker" name = "date" placeholder = "" required>
             </td>
+            <td>Device Type: <span class="required_star">*</span></td>
+            <td><input type = "text" name = "device_type" placeholder = "Laptop/Desktop/Other" required></td>
         </tr>
         <tr>
-            <td><pre> </pre></td>
-            <td> </td>
+            <td>Device's Serial No.: </td>
+            <td rowspan="2"><input type = "text" name = "device_serial" placeholder = "Product serial number"></td>
+        </tr>
+        <tr>
+            <td>Issue: <span class="required_star">*</span></td>
+            <td rowspan="3"><textarea name="service" rows="9" placeholder="Your issue/required service" required></textarea></td>
         </tr>
     </table>
 

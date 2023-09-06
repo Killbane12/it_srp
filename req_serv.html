@@ -3,11 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <title>Submit Request - IT Unit Service Request Portal - Ministry of Environment</title>
-
+    <link href="css/request.css" rel="stylesheet"/>
 </head>
-<link href="css/request.css" rel="stylesheet" />
 
-<body>
 <header>
     <img src="img/logo_placeholder.png" alt="Logo">
     <h1>IT Unit<br>Service Request Portal</h1>
@@ -17,22 +15,24 @@
     </div>
 </header>
 
-<form method = "post" action = "btn.php">
+<body>
+<form method="post" action="btn.php">
 
     <table width="1024px">
         <tr>
             <td>Employee ID: <span class="required_star">*</span></td>
-            <td><input type = "text" name = "emp_id" placeholder = "Enter your ID" autofocus required></td>
+            <td><input type="text" name="emp_id" placeholder="Enter your ID" autofocus required></td>
             <td>Service: <span class="required_star">*</span></td>
-            <td rowspan="3"><textarea name="service" rows="9" placeholder="Your issue/required service" required></textarea></td>
+            <td rowspan="3"><textarea name="service" rows="9" placeholder="Your issue/required service"
+                                      required></textarea></td>
         </tr>
         <tr>
             <td>Employee Name: <span class="required_star">*</span></td>
-            <td><input type = "text" name = "emp_name" placeholder = "Enter your name"></td>
+            <td><input type="text" name="emp_name" placeholder="Enter your name"></td>
         </tr>
         <tr>
             <td>Employee Post:</td>
-            <td><input type = "text" name = "emp_post" placeholder = "Enter your post"></td>
+            <td><input type="text" name="emp_post" placeholder="Enter your post"></td>
         </tr>
         <tr>
             <td>Employee Division: <span class="required_star">*</span></td>
@@ -41,19 +41,22 @@
                 <option>IT</option>
                 <option>Forest</option>
                 <option>Aquatic</option>
-            </select> </td>
+            </select></td>
         </tr>
         <tr>
             <td>Date: <span class="required_star">*</span></td>
-            <td><input type = "date" id="datePicker" name = "date" placeholder = ""></td>
+            <td><input type="date" id="datePicker" name="date" placeholder=""></td>
 
-            <td><pre> </pre></td>
-            <td> </td>
+            <td>
+                <pre> </pre>
+            </td>
+            <td></td>
         </tr>
     </table>
 
-    <button type = "submit" name = "submit">Sum</button>
-    <button type = "reset" name = "clear">Cancel</button> <br>
+    <button type="submit" name="submit">Sum</button>
+    <button type="reset" name="clear">Cancel</button>
+    <br>
 </form>
 
 </body>
