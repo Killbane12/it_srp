@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Submit Request - IT Unit Service Request Portal - Ministry of Environment</title>
+
+</head>
+<link href="css/request.css" rel="stylesheet" />
+
+<body>
+<header>
+    <img src="img/logo_placeholder.png" alt="Logo">
+    <h1>IT Unit<br>Service Request Portal</h1>
+    <div class="help-icon">
+        <img id="help-icon" src="img/logo_placeholder.png" alt="Help Icon">
+        <label for="help-icon">Help</label>
+    </div>
+</header>
+
+<form name="repair_form" id="repair_form" method = "post" action = "">
+
+    <table width="1024px">
+        <tr>
+            <td>Employee ID: <span class="required_star">*</span></td>
+            <td><input type = "text" name = "emp_id" placeholder = "Enter your ID" autofocus required></td>
+            <td>Device Type: <span class="required_star">*</span></td>
+            <td><input type = "text" name = "device_type" placeholder = "Laptop/Desktop/Other" required></td>
+        </tr>
+        <tr>
+            <td>Employee Name: <span class="required_star">*</span></td>
+            <td><input type = "text" name = "emp_name" placeholder = "Enter your name" required></td>
+            <td>Device's Serial No.: </td>
+            <td><input type = "text" name = "device_serial" placeholder = "Product serial number"></td>
+        </tr>
+        <tr>
+            <td>Employee Post:</td>
+            <td><input type = "text" name = "emp_post" placeholder = "Enter your post"></td>
+            <td>Issue: <span class="required_star">*</span></td>
+            <td rowspan="3"><textarea name="service" rows="9" placeholder="Your issue/required service" required></textarea></td>
+        </tr>
+        <tr>
+            <td>Employee Division: <span class="required_star">*</span></td>
+            <td><select name="emp_div" required>
+                <option>Land</option>
+                <option>IT</option>
+                <option>Forest</option>
+                <option>Aquatic</option>
+            </select> </td>
+        </tr>
+        <tr>
+            <td>Date: <span id="required_star">*</span></td>
+            <td>
+                <input type = "date" id="datePicker" name = "date" placeholder = "" required>
+            </td>
+        </tr>
+        <tr>
+            <td><pre> </pre></td>
+            <td> </td>
+        </tr>
+    </table>
+
+<!--    Employee ID: <input type = "text" name = "emp_id" placeholder = "" autofocus> <br>-->
+<!--    Employee Name: <input type = "text" name = "emp_name" placeholder = ""> <br>-->
+<!--    Employee Post: <input type = "text" name = "emp_post" placeholder = ""> <br>-->
+<!--    Employee Division: <select name="emp_div">-->
+<!--            <option>Land</option>-->
+<!--            <option>IT</option>-->
+<!--            <option>Forest</option>-->
+<!--            <option>Aquatic</option>-->
+<!--        </select> <br>-->
+<!--    Date: <input type = "date" name = "date" placeholder = ""> <br>-->
+<!--    Device Type: <input type = "text" name = "device_type" placeholder = "Enter second number"> <br>-->
+<!--    Device Serial No.: <input type = "text" name = "device_serial" placeholder = "Enter second number"> <br>-->
+<!--    Service/Issue: <textarea name="service" rows="3"></textarea> <br>-->
+<!--    Notes: <textarea name="notes" rows="3"></textarea> <br>-->
+    <button id="submitBtn" type = "submit" name = "submit">Submit</button>
+    <button type = "reset" name = "clear">Cancel</button> <br>
+</form>
+
+</body>
+</html>
