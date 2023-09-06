@@ -3,23 +3,17 @@
 @media (min-width: 500px) {
     .col-sm-6 {
         width: 50%;
+        flex-direction: column;
     }
 }
 html, body {
     height: 100%;
     min-height: 18em;
-}
-
-.header {
-    top: 32px;
-    left: 27px;
-    width: 520px;
-    height: 122px;
     display: flex;
-    position: absolute;
-    align-items: center;
     flex-direction: row;
+    width: 100%;
     justify-content: center;
+    align-items: center;
 }
 
 .frontend-side {
@@ -35,7 +29,7 @@ html, body {
     background-size: cover;
     background-repeat: no-repeat;
     background-position: center center;
-    height: 50%;
+    height: 100%;
     min-height: 9em;
     font-size: 2em;
     color: white;

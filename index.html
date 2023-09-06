@@ -4,50 +4,54 @@ Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to c
 Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this template
 -->
 <html lang="en">
-    <head>
-        <title>IT Unit Service Request Portal - Ministry of Environment</title>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    </head>
-    <body>
-        
-  <div>
-  <link href="css/index.css" rel="stylesheet" />
-  <div class="home-container">
-    <div class="home-container1">
-      <img
-      src="./img/logo_placeholder.png"
-        alt="image"
-        class="home-image"
-      />
-      <h1 class="home-text">
-        <span>IT Unit</span>
-        <br />
-        <span>Service Request Portal</span>
-        <br />
-      </h1>
+<head>
+    <title>IT Unit Service Request Portal - Ministry of Environment</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="css/index.css" rel="stylesheet"/>
+</head>
+<body>
+
+<header>
+    <div class="logoBx">
+        <a href="#">
+            <img class="logo_png" src="./img/logo_placeholder.png" alt="image"/>
+        </a>
+        <h1 class="logo_text">IT Unit <br/> Service Request Portal</h1>
     </div>
-    <div class="home-container2">
-        <br><br><br><br><br><br><br><br><br><br>
-        <a href="req_rep.html">submit repair</a>
-        <a href="req_serv.html">submit service</a>
-        <a href="report.html">view report</a>
+</header>
+
+<section class="home_page" id="home_page">
+    <div class="row">
+        <div class="col50_left">
+            <div class="big"><p>Request</p></div>
+            <div class='bold'><p>SERVICE / REPAIR</p></div>
+            <button>MAKE A REQUEST</button>
+        </div>
+
+        <div class="col50_right">
+<!--            <form method="post" action="btn.php">-->
+<!--                        <pre>-->
+<!--                            <input type="text" name="num1" placeholder="Enter first number">-->
+<!--                            <input type="text" name="num2" placeholder="Enter second number">-->
+<!--                            <button type="submit" name="submit">Sum</button>-->
+<!--                        </pre>-->
+<!--            </form>-->
+            <div class="big">Login</div>
+            <div class='bold'>LOGIN / LOGIN</div>
+            <button>LOGIN HERE</button>
+
+            <div class="login_form">
+                <form class="login" id="login_form" method="post" action="btn.php">
+                    <input type="text" id="username" name="uname" placeholder="E-mail/username">
+                    <input type="password" id="password" name="pword" placeholder="Password">
+                    <button type="submit" id="submit_btn" value="submit">Login</button>
+                </form>
+            </div>
+        </div>
     </div>
-    <div class="home-container3">
-	<form method = "post" action = "btn.php">
-	<pre>
-		<input type = "text" name = "num1" placeholder = "Enter first number">
-		<input type = "text" name = "num2" placeholder = "Enter second number">
-		<button type = "submit" name = "submit">Sum</button>
-		</pre>
-	</form>
-		
-		
-	</div>
-	
-  </div>
-</div>
+</section>
 
 
-    </body>
+</body>
 </html>
