@@ -97,7 +97,7 @@ img.logo_png {
 
 .logo_text {
     margin-left: 20px;
-    font-size: 1.5em;
+    font-size: 1.3em;
     color: #151515;
     transition: 0.4s;
 }
@@ -245,6 +245,7 @@ button:hover {
     border: none;
     background: white;
     margin: 5px 0 10px 0;
+    border-radius: 5px;
 }
 
 .form_container input[type=text]:focus, .form_container input[type=password]:focus {

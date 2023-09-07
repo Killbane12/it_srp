@@ -8,7 +8,6 @@
 
 </head>
 
-<body>
 <header>
     <div class="logoBx" onclick="window.location.href='index.html';">
         <img class="logo_png" src="./img/logo_placeholder.png" alt="image"/>
@@ -21,33 +20,49 @@
     </div>
 </header>
 
-<form name="repair_form" id="repair_form" method = "post" action = "">
-
+<body>
+<form name="request_form" id="request_form" method = "post" action = "submit.php">
     <table width="1024px">
         <tr>
-            <td width="25%">Employee ID: <span class="required_star">*</span></td>
-            <td width="75%"><input type = "text" name = "emp_id" placeholder = "Enter your ID" autofocus required>
+            <td width="28%">Employee ID: <span class="required_star">*</span></td>
+            <td width="72%"><input type = "text" name = "emp_id" placeholder = "Enter your ID" autofocus required>
             </td>
         </tr>
 
         <tr>
-            <td>Employee Name: <span class="required_star">*</span></td>
+            <td>Employee Name (with initials): <span class="required_star">*</span></td>
             <td><input type = "text" name = "emp_name" placeholder = "Enter your name" required></td>
         </tr>
 
         <tr>
             <td>Designation:</td>
-            <td><input type = "text" name = "emp_post" placeholder = "Enter your designation"></td>
+            <td><input type = "text" name = "emp_designation" placeholder = "Enter your designation"></td>
         </tr>
 
         <tr>
             <td>Employee Division: <span class="required_star">*</span></td>
-            <td><select name="emp_div" required>
-                <option>Land</option>
-                <option>IT</option>
-                <option>Forest</option>
-                <option>Aquatic</option>
-            </select> </td>
+            <td><select name="emp_div">
+                <option value="Accounts">Accounts</option>
+                <option value="Additional Secretary Office">Additional Secretary Office</option>
+                <option value="Admin">Admin</option>
+                <option value="Air Resource Management and National Ozone Unit">Air Resource Management and National Ozone Unit</option>
+                <option value="Bio Diversity">Bio Diversity</option>
+                <option value="Climate Change">Climate Change</option>
+                <option value="Environment Education Training and Special Project">Environment Education Training and Special Project</option>
+                <option value="Environmental Pollution Control and Chemical Management">Environmental Pollution Control and Chemical Management</option>
+                <option value="Environmental Planning and Economic">Environmental Planning and Economic</option>
+                <option value="Human Resource Development">Human Resource Development</option>
+                <option value="ICT Unit">ICT Unit</option>
+                <option value="Internal Audit">Internal Audit</option>
+                <option value="International Relation">International Relation</option>
+                <option value="Investigation">Investigation</option>
+                <option value="Legal">Legal</option>
+                <option value="Media">Media</option>
+                <option value="Ministry Office">Ministry Office</option>
+                <option value="Natural Resource">Natural Resource</option>
+                <option value="Policy Planning">Policy Planning</option>
+                <option value="Secretary Staff">Secretary Staff</option>
+            </select></td>
         </tr>
         <tr>
             <td>Date: <span id="required_star">*</span></td>
@@ -66,16 +81,19 @@
         </tr>
         <tr>
             <td>Issue: <span class="required_star">*</span></td>
-            <td rowspan="3"><textarea name="service" rows="9" placeholder="Your issue/required service" required></textarea></td>
+            <td rowspan="3"><textarea name="issue" rows="9" placeholder="Your issue/required service" required></textarea></td>
         </tr>
         <tr>
             <td rowspan="2"><pre> </pre></td>
         </tr>
     </table>
 
-    <button id="submitBtn" type = "submit" name = "submit">Submit</button>
+    <button type = "submit" name = "submit">Submit</button>
     <button type = "reset" name = "clear">Cancel</button> <br>
 </form>
+<script>
+    document.getElementById("datePicker").valueAsDate = new Date();
+</script>
 
 </body>
 </html>

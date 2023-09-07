@@ -3,12 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <title>Submit Request - IT Unit Service Request Portal - Ministry of Environment</title>
-    <link href="css/request.css" rel="stylesheet" />
+    <link href="css/request.css" rel="stylesheet"/>
     <!--    <link href="css/index.css" rel="stylesheet"/>-->
 
 </head>
 
-<body>
 <header>
     <div class="logoBx" onclick="window.location.href='index.html';">
         <img class="logo_png" src="./img/logo_placeholder.png" alt="image"/>
@@ -22,15 +21,15 @@
 </header>
 
 <body>
-<form method="post" action="btn.php">
+<form name="request_form" id="request_form" method="post" action="">
 
     <table width="1024px">
         <tr>
-            <td width="25%">Employee ID: <span class="required_star">*</span></td>
-            <td width="75%"><input type="text" name="emp_id" placeholder="Enter your ID" autofocus required></td>
+            <td width="28%">Employee ID: <span class="required_star">*</span></td>
+            <td width="72%"><input type="text" name="emp_id" placeholder="Enter your ID" autofocus required></td>
         </tr>
         <tr>
-            <td>Employee Name: <span class="required_star">*</span></td>
+            <td>Employee Name (with initials): <span class="required_star">*</span></td>
             <td><input type="text" name="emp_name" placeholder="Enter your name"></td>
         </tr>
         <tr>
@@ -40,32 +39,51 @@
         <tr>
             <td>Employee Division: <span class="required_star">*</span></td>
             <td><select name="emp_div">
-                <option>Land</option>
-                <option>IT</option>
-                <option>Forest</option>
-                <option>Aquatic</option>
+                <option>Accounts</option>
+                <option>Additional Secretary Office</option>
+                <option>Admin</option>
+                <option>Air Resource Management and National Ozone Unit</option>
+                <option>Bio Diversity</option>
+                <option>Climate Change</option>
+                <option>Environment Education Training and Special Project</option>
+                <option>Environmental Pollution Control and Chemical Management</option>
+                <option>Environmental Planning and Economic</option>
+                <option>Human Resource Development</option>
+                <option>ICT Unit</option>
+                <option>Internal Audit</option>
+                <option>International Relation</option>
+                <option>Investigation</option>
+                <option>Legal</option>
+                <option>Media</option>
+                <option>Ministry Office</option>
+                <option>Natural Resource</option>
+                <option>Policy Planning</option>
+                <option>Secretary Staff</option>
             </select></td>
         </tr>
         <tr>
             <td>Date: <span class="required_star">*</span></td>
-            <td><input type="date" id="datePicker" name="date" placeholder=""></td>
+            <td><input type="date" id="datePicker" name="date" width="50px" onclick="e => e.preventDefault()"></td>
         </tr>
         <tr>
             <td>Service: <span class="required_star">*</span></td>
-            <td rowspan="3"><textarea name="service"
-                                      rows="9"
-                                      placeholder="Your issue/required service"
-                                      required></textarea></td>
+            <td rowspan="3"><textarea name="service" rows="9" placeholder="Your issue/required service" required></textarea></td>
         </tr>
         <tr>
-            <td rowspan="2"><pre> </pre></td>
+            <td rowspan="2">
+                <pre> </pre>
+            </td>
         </tr>
     </table>
 
-    <button type="submit" name="submit">Sum</button>
-    <button type="reset" name="clear">Cancel</button>
+    <button type = "submit" name = "submit">Submit</button>
+    <button type = "reset" name = "clear">Cancel</button> <br>
     <br>
 </form>
+<script>
+    document.getElementById("datePicker").valueAsDate = new Date();
+    document.getElementById("datePicker").disabled = true;
+</script>
 
 </body>
 </html>
