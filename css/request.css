@@ -36,6 +36,7 @@ header {
     justify-content: space-between;
     transition: 0.4s;
     /*filter: drop-shadow(0px 0px 10px black);*/
+    padding: 0 10vw 0 10vw;
 
 }
 
@@ -88,7 +89,7 @@ img.logo_png {
 
 form {
     background-color: #fff;
-    max-width: 85%;
+    max-width: 1088px;
     margin: 45px auto;
     padding: 23px;
     box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
@@ -99,7 +100,8 @@ table {
 }
 
 table td {
-    padding: 10px;
+    height: 8px;
+    padding: 5px;
 }
 
 .required-star {
@@ -145,6 +147,20 @@ button[type="reset"]:hover {
 /*RESPONSIVE*/
 /*===========*/
 
+
+@media (max-width: 1280px) {
+    form {
+        background-color: #fff;
+        max-width: 85%;
+        margin: 45px auto;
+        padding: 23px;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    }
+
+    header {
+        padding: 0 2vh;
+    }
+}
 
 
 @media (max-width: 900px) {

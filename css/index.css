@@ -46,6 +46,11 @@ body {
     align-items: center;
     align-content: center;
     transition: 0.4s;
+    padding-top: 6vh;
+}
+
+.col50_right .big {
+    padding-top: 6vh;
 }
 
 .row {
@@ -74,6 +79,7 @@ header {
     position: relative;
     justify-content: space-between;
     transition: 0.4s;
+    padding: 0 10vw 0 10vw;
 
 }
 
@@ -279,6 +285,11 @@ button:hover {
 /*===========*/
 
 
+@media (max-width: 1280px) {
+    header {
+        padding: 0 2vh;
+    }
+}
 
 @media (max-width: 900px) {
     .row {
@@ -287,10 +298,17 @@ button:hover {
         height: 100vh;
     }
 
+    .col50_left{
+        height: 54vh;
+    }
+
+    .col50_right{
+        height: 46vh;
+    }
+
     .col50_right,
     .col50_left {
         width: 100%;
-        height: 50vh;
         transition: 0.4s;
         padding: 0 5vh 0 5vh;
     }
