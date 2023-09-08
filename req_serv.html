@@ -21,7 +21,7 @@
 </header>
 
 <body>
-<form name="request_form" id="request_form" method="post" action="">
+<form name="request_form" id="request_form" method="post" action="submit.php">
 
     <table width="1024px">
         <tr>
@@ -29,12 +29,12 @@
             <td width="72%"><input type="text" name="emp_id" placeholder="Enter your ID" autofocus required></td>
         </tr>
         <tr>
-            <td>Employee Name (with initials): <span class="required_star">*</span></td>
+            <td>Employee Name <br> <span class="small_msg">(with initials)</span>: <span class="required_star">*</span></td>
             <td><input type="text" name="emp_name" placeholder="Enter your name"></td>
         </tr>
         <tr>
-            <td>Employee Post:</td>
-            <td><input type="text" name="emp_post" placeholder="Enter your post"></td>
+            <td>Designation:</td>
+            <td><input type="text" name="emp_designation" placeholder="Enter your designation"></td>
         </tr>
         <tr>
             <td>Employee Division: <span class="required_star">*</span></td>
@@ -62,8 +62,8 @@
             </select></td>
         </tr>
         <tr>
-            <td>Date: <span class="required_star">*</span></td>
-            <td><input type="date" id="datePicker" name="date" width="50px" onclick="e => e.preventDefault()"></td>
+            <td>Date: <span class="required_star">*</span> <br> <span class="small_msg">(auto-filled)</span></td>
+            <td><input type="date" id="datePicker" name="date" width="50px"></td>
         </tr>
         <tr>
             <td>Service: <span class="required_star">*</span></td>

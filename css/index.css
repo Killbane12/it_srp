@@ -300,11 +300,11 @@ button:hover {
     }
 
     .col50_left{
-        height: 54vh;
+        height: 55vh;
     }
 
     .col50_right{
-        height: 46vh;
+        height: 45vh;
     }
 
     .col50_right,
@@ -312,6 +312,14 @@ button:hover {
         width: 100%;
         transition: 0.4s;
         padding: 0 5vh 0 5vh;
+    }
+
+    .col50_right .big {
+        padding-top: 0;
+    }
+
+    .col50_right .open_form_btn {
+        margin-bottom: 3vh;
     }
 
     header {
@@ -371,12 +379,13 @@ button:hover {
         transition: 0.4s;
     }
 
-    header{
+    header {
         height: 8vh;
         transition: 0.4s;
     }
 
-    .home_page {margin-top: -8vh;
+    .home_page {
+        margin-top: -8vh;
         transition: 0.4s;
     }
 

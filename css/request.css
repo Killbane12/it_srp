@@ -104,6 +104,12 @@ table td {
     padding: 5px;
 }
 
+form td .small_msg{
+    font-size: 0.7em;
+    font-weight: 400;
+    color: rgb(86, 86, 86);
+}
+
 .required-star {
     color: red;
 }
