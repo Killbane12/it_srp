@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Submit Request - IT Unit Service Request Portal - Ministry of Environment</title>
+    <link href="css/request.css" rel="stylesheet">
+    <style>
+        /*****TAB LAYOUT*****/
+        /*==================*/
+
+        .tab {
+            display: none;
+        }
+
+        .active {
+            display: block;
+        }
+
+        .tab_bar {
+            display: flex;
+            flex-direction: row;
+            flex-wrap: nowrap;
+            align-content: center;
+            justify-content: flex-start;
+            align-items: flex-end;
+            margin: -68px 0 0 -23px;
+            /* border-radius: 0 15px 15px 15px; */
+            width: fit-content;
+            box-shadow: 0px 0px 14px 3px rgba(0, 0, 0, 0.1);
+            z-index: 1;
+            position: relative;
+        }
+
+        .tab_button {
+            cursor: pointer;
+            padding: 10px 20px;
+            background-color: rgba(240, 240, 240, 0.85);
+            /*border: 1px solid #ccc;*/
+            border-radius: 0;
+            margin-right: -1px;
+        }
+
+        .active-button {
+            background-color: #333333;
+        }
+
+        .tab_button:hover {
+            background-color: #ccc;
+        }
+
+        .tab_button.active {
+            background-color: #ccc;
+        }
+
+    </style>
+</head>
+<body>
+<header>
+    <div class="logoBx" onclick="window.location.href='index.html';">
+        <img class="logo_png" src="./img/logo_placeholder.png" alt="image"/>
+        <h1 class="logo_text">IT Unit <br/> Service Request Portal</h1>
+    </div>
+    <div class="help_link">
+        <a href="help.html"><img class="help-png" id="help-icon" src="img/logo_placeholder.png" alt="Help Icon">
+        </a>
+        <a href="help.html"><label class="help_label" for="help-icon">Help</label></a>
+    </div>
+</header>
+
+
+<!-- Add the tab content sections -->
+<div id="page1" class="tab active">
+    <form name="request_form" id="request_form" method="post" action="submit.php">
+
+        <!-- Add the tab buttons -->
+        <div class="tab_bar">
+            <div class="tab_button active-button" onclick="showTab('page1')">Page 1</div>
+            <div class="tab_button" onclick="showTab('page2')">Page 2</div>
+        </div>
+
+        <table width="1024px">
+            <tr>
+                <td width="28%">Employee ID: <span class="required_star">*</span></td>
+                <td width="72%"><input type="text" name="emp_id" placeholder="Enter your ID" autofocus required>
+                </td>
+            </tr>
+
+            <tr>
+                <td>Employee Name <br> <span class="small_msg">(with initials)</span>: <span class="required_star">*</span></td>
+                <td><input type="text" name="emp_name" placeholder="Enter your name" required></td>
+            </tr>
+
+            <tr>
+                <td>Designation:</td>
+                <td><input type="text" name="emp_designation" placeholder="Enter your designation"></td>
+            </tr>
+
+            <tr>
+                <td>Employee Division: <span class="required_star">*</span></td>
+                <td><select name="emp_div">
+                    <option value="Accounts">Accounts</option>
+                    <option value="Additional Secretary Office">Additional Secretary Office</option>
+                    <option value="Admin">Admin</option>
+                    <option value="Air Resource Management and National Ozone Unit">Air Resource Management and National
+                        Ozone Unit
+                    </option>
+                    <option value="Bio Diversity">Bio Diversity</option>
+                    <option value="Climate Change">Climate Change</option>
+                    <option value="Environment Education Training and Special Project">Environment Education Training and
+                        Special Project
+                    </option>
+                    <option value="Environmental Pollution Control and Chemical Management">Environmental Pollution Control
+                        and Chemical Management
+                    </option>
+                    <option value="Environmental Planning and Economic">Environmental Planning and Economic</option>
+                    <option value="Human Resource Development">Human Resource Development</option>
+                    <option value="ICT Unit">ICT Unit</option>
+                    <option value="Internal Audit">Internal Audit</option>
+                    <option value="International Relation">International Relation</option>
+                    <option value="Investigation">Investigation</option>
+                    <option value="Legal">Legal</option>
+                    <option value="Media">Media</option>
+                    <option value="Ministry Office">Ministry Office</option>
+                    <option value="Natural Resource">Natural Resource</option>
+                    <option value="Policy Planning">Policy Planning</option>
+                    <option value="Secretary Staff">Secretary Staff</option>
+                </select></td>
+            </tr>
+            <tr>
+                <td>Date: <span class="required_star">*</span> <br> <span class="small_msg">(auto-filled)</span></td>            <td>
+                <input type="date" id="datePicker1" name="date" placeholder="" required>
+            </td>
+            </tr>
+
+            <tr>
+                <td>Device Type: <span class="required_star">*</span></td>
+                <td><input type="text" name="device_type" placeholder="Laptop/Desktop/Other" required></td>
+            </tr>
+            <tr>
+                <td>Device's Serial No.:</td>
+                <td><input type="text" name="device_serial" placeholder="Product serial number"></td>
+            </tr>
+            <tr>
+                <td><label for="issue">Issue: <span class="required_star">*</span></label></td>
+                <td rowspan="3"><textarea id="issue" name="issue" rows="6" placeholder="Your issue/required service"
+                                          required></textarea></td>
+            </tr>
+            <tr>
+                <td rowspan="2">
+                    <pre> </pre>
+                </td>
+            </tr>
+        </table>
+
+        <button type="submit" name="submit">Submit</button>
+        <button type="reset" name="clear">Cancel</button>
+        <br>
+    </form>
+</div>
+<div id="page2" class="tab">
+    <form name="service_form" id="service_form" method="post" action="submit.php">
+        <!-- Add the tab buttons -->
+        <div class="tab_bar">
+            <div class="tab_button" onclick="showTab('page1')">Page 1</div>
+            <div class="tab_button active-button" onclick="showTab('page2')">Page 2</div>
+        </div>
+
+        <table width="1024px">
+            <tr>
+                <td width="28%">Employee ID: <span class="required_star">*</span></td>
+                <td width="72%"><input type="text" name="emp_id" placeholder="Enter your ID" autofocus required></td>
+            </tr>
+            <tr>
+                <td>Employee Name <br> <span class="small_msg">(with initials)</span>: <span class="required_star">*</span></td>
+                <td><input type="text" name="emp_name" placeholder="Enter your name"></td>
+            </tr>
+            <tr>
+                <td>Designation:</td>
+                <td><input type="text" name="emp_designation" placeholder="Enter your designation"></td>
+            </tr>
+            <tr>
+                <td>Employee Division: <span class="required_star">*</span></td>
+                <td><select name="emp_div">
+                    <option>Accounts</option>
+                    <option>Additional Secretary Office</option>
+                    <option>Admin</option>
+                    <option>Air Resource Management and National Ozone Unit</option>
+                    <option>Bio Diversity</option>
+                    <option>Climate Change</option>
+                    <option>Environment Education Training and Special Project</option>
+                    <option>Environmental Pollution Control and Chemical Management</option>
+                    <option>Environmental Planning and Economic</option>
+                    <option>Human Resource Development</option>
+                    <option>ICT Unit</option>
+                    <option>Internal Audit</option>
+                    <option>International Relation</option>
+                    <option>Investigation</option>
+                    <option>Legal</option>
+                    <option>Media</option>
+                    <option>Ministry Office</option>
+                    <option>Natural Resource</option>
+                    <option>Policy Planning</option>
+                    <option>Secretary Staff</option>
+                </select></td>
+            </tr>
+            <tr>
+                <td>Date: <span class="required_star">*</span> <br> <span class="small_msg">(auto-filled)</span></td>
+                <td><input type="date" id="datePicker2" name="date" width="50px"></td>
+            </tr>
+            <tr>
+                <td>Service: <span class="required_star">*</span></td>
+                <td rowspan="3"><textarea name="service" rows="8" placeholder="Your issue/required service" required></textarea></td>
+            </tr>
+            <tr>
+                <td rowspan="2">
+                    <pre> </pre>
+                </td>
+            </tr>
+        </table>
+
+        <button type = "submit" name = "submit">Submit</button>
+        <button type = "reset" name = "clear">Cancel</button> <br>
+        <br>
+    </form>
+</div>
+
+<!-- Rest of your HTML content here -->
+
+<!-- JavaScript to toggle between tabs -->
+<script>
+    function showTab(tabId) {
+        const tabs = document.querySelectorAll('.tab');
+        const tabButtons = document.querySelectorAll('.tab-button');
+        tabs.forEach(tab => {
+            if (tab.id === tabId) {
+                tab.classList.add('active');
+            } else {
+                tab.classList.remove('active');
+            }
+        });
+        tabButtons.forEach(button => {
+            if (button.textContent === tabId) {
+                button.classList.add('active-button');
+            } else {
+                button.classList.remove('active-button');
+            }
+        });
+    }
+
+    document.getElementById("datePicker1").valueAsDate = new Date();
+    document.getElementById("datePicker1").disabled = true;
+    document.getElementById("datePicker2").valueAsDate = new Date();
+    document.getElementById("datePicker2").disabled = true;
+</script>
+</body>
+</html>
