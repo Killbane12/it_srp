@@ -47,9 +47,15 @@ img.logo_png {
 
 .logoBx {
     z-index: 3;
+    display: flex;
     padding: 1vh;
     transition: 0.4s;
     cursor: pointer;
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    align-content: center;
 }
 
 .logo_text {
@@ -86,7 +92,6 @@ img.logo_png {
 }
 
 
-
 form {
     background-color: #fff;
     max-width: 1088px;
@@ -107,13 +112,13 @@ table td {
     padding: 5px;
 }
 
-form td .small_msg{
+form td .small_msg {
     font-size: 0.7em;
     font-weight: 400;
     color: rgb(86, 86, 86);
 }
 
-.required-star {
+span.required_star {
     color: red;
 }
 
@@ -153,11 +158,6 @@ button[type="submit"]:hover,
 button[type="reset"]:hover {
     background-color: #555;
 }
-
-
-
-
-
 
 
 /*RESPONSIVE*/
@@ -208,7 +208,7 @@ button[type="reset"]:hover {
         transition: 0.4s;
     }
 
-    header{
+    header {
         height: 8vh;
         transition: 0.4s;
     }

@@ -10,33 +10,34 @@
 
 <header>
     <div class="logoBx" onclick="window.location.href='index.html';">
-        <img class="logo_png" src="./img/logo_placeholder.png" alt="image"/>
+        <img alt="image" class="logo_png" src="./img/logo_placeholder.png"/>
         <h1 class="logo_text">IT Unit <br/> Service Request Portal</h1>
     </div>
     <div class="help_link">
-        <a href="help.html"><img class="help-png" id="help-icon" src="img/logo_placeholder.png" alt="Help Icon">
+        <a href="help.html"><img alt="Help Icon" class="help-png" id="help-icon" src="img/logo_placeholder.png">
         </a>
         <a href="help.html"><label class="help_label" for="help-icon">Help</label></a>
     </div>
 </header>
 
 <body>
-<form name="request_form" id="request_form" method="post" action="submit.php">
+<form action="submit.php" id="request_form" method="post" name="request_form">
     <table width="1024px">
         <tr>
             <td width="28%">Employee ID: <span class="required_star">*</span></td>
-            <td width="72%"><input type="text" name="emp_id" placeholder="Enter your ID" autofocus required>
+            <td width="72%"><input autofocus name="emp_id" placeholder="Enter your ID" required type="text">
             </td>
         </tr>
 
         <tr>
-            <td>Employee Name <br> <span class="small_msg">(with initials)</span>: <span class="required_star">*</span></td>
-            <td><input type="text" name="emp_name" placeholder="Ex: ABC Rajapakse" required></td>
+            <td>Employee Name <br> <span class="small_msg">(with initials)</span>: <span class="required_star">*</span>
+            </td>
+            <td><input name="emp_name" placeholder="Ex: ABC Rajapakse" required type="text"></td>
         </tr>
 
         <tr>
             <td>Designation:</td>
-            <td><input type="text" name="emp_designation" placeholder="Enter your designation"></td>
+            <td><input name="emp_designation" placeholder="Enter your designation" type="text"></td>
         </tr>
 
         <tr>
@@ -71,23 +72,24 @@
             </select></td>
         </tr>
         <tr>
-            <td>Date: <span class="required_star">*</span> <br> <span class="small_msg">(auto-filled)</span></td>            <td>
-                <input type="date" id="datePicker" name="date" placeholder="" required>
+            <td>Date: <span class="required_star">*</span> <br> <span class="small_msg">(auto-filled)</span></td>
+            <td>
+                <input id="datePicker" name="date" placeholder="" required type="date">
             </td>
         </tr>
 
         <tr>
             <td>Device Type: <span class="required_star">*</span></td>
-            <td><input type="text" name="device_type" placeholder="Laptop/Desktop/Other" required></td>
+            <td><input name="device_type" placeholder="Laptop/Desktop/Other" required type="text"></td>
         </tr>
         <tr>
             <td>Device's Serial No.:</td>
-            <td><input type="text" name="device_serial" placeholder="Product serial number"></td>
+            <td><input name="device_serial" placeholder="Product serial number" type="text"></td>
         </tr>
         <tr>
             <td><label for="issue">Issue: <span class="required_star">*</span></label></td>
-            <td rowspan="3"><textarea id="issue" name="issue" rows="9" placeholder="Your issue/required service"
-                                      required></textarea></td>
+            <td rowspan="3"><textarea id="issue" name="issue" placeholder="Your issue/required service" required
+                                      rows="9"></textarea></td>
         </tr>
         <tr>
             <td rowspan="2">
@@ -96,8 +98,8 @@
         </tr>
     </table>
 
-    <button type="submit" name="submit">Submit</button>
-    <button type="reset" name="clear">Cancel</button>
+    <button name="submit" type="submit">Submit</button>
+    <button name="clear" type="reset">Cancel</button>
     <br>
 </form>
 <script>

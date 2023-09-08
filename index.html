@@ -7,17 +7,17 @@ Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this temp
 <head>
     <title>IT Unit Service Request Portal - Ministry of Environment</title>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
     <link href="css/index.css" rel="stylesheet"/>
 </head>
 
 <header>
     <div class="logoBx" onclick="window.location.href='#';">
-        <img class="logo_png" src="./img/logo_placeholder.png" alt="image"/>
+        <img alt="image" class="logo_png" src="./img/logo_placeholder.png"/>
         <h1 class="logo_text">IT Unit <br/> Service Request Portal</h1>
     </div>
     <div class="help_link">
-        <a href="help.html"><img class="help-png" id="help-icon" src="img/logo_placeholder.png" alt="Help Icon">
+        <a href="help.html"><img alt="Help Icon" class="help-png" id="help-icon" src="img/logo_placeholder.png">
         </a>
         <a href="help.html"><label class="help_label" for="help-icon">Help</label></a>
     </div>
@@ -37,23 +37,24 @@ Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this temp
 
         <div class="col50_right">
             <div class="big"><h1>Login</h1></div>
-<!--            <div class='bold'><p>MANAGE / APPROVE</p></div>-->
+            <!--            <div class='bold'><p>MANAGE / APPROVE</p></div>-->
             <button class="open_form_btn" onclick="openForm()">LOGIN HERE</button>
 
             <div class="login_popup" id="login_form">
-                <form class="form_container" method="post" action="login.php">
+                <form action="login.php" class="form_container" method="post">
                     <label for="username"><b>Email</b></label>
-                    <input type="text" id="username" name="uname" placeholder="E-mail/username" required>
+                    <input id="username" name="uname" placeholder="E-mail/username" required type="text">
                     <label for="password"><b>Email</b></label>
-                    <input type="password" id="password" name="pword" placeholder="Password" required>
-                    <button type="submit" class="submit_btn">Login</button>
-                    <button type="button" class="close_btn" onclick="closeForm()">Cancel</button>
+                    <input id="password" name="pword" placeholder="Password" required type="password">
+                    <button class="submit_btn" type="submit">Login</button>
+                    <button class="close_btn" onclick="closeForm()" type="button">Cancel</button>
                 </form>
                 <script>
                     function openForm() {
                         document.getElementById("login_form").style.display = "block";
                         document.getElementById("open_form_btn").style.display = "none";
                     }
+
                     function closeForm() {
                         document.getElementById("login_form").style.display = "none";
                         document.getElementById("open_form_btn").style.display = "block";
