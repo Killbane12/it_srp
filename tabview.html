@@ -38,11 +38,11 @@
             margin-right: -1px;
         }
 
-        .active-button {
+        .active_button {
             background-color: hsl(223.33deg 100% 68.97%);
         }
 
-        .active-button:hover {
+        .active_button:hover {
             background-color: #333333;
         }
 
@@ -76,7 +76,7 @@
 
         <!-- Code for the tab buttons -->
         <div class="tab_bar">
-            <div class="tab_button active-button" onclick="showTab('page1')">Repair</div>
+            <div class="tab_button active_button" onclick="showTab('page1')">Repair</div>
             <div class="tab_button" onclick="showTab('page2')">Service</div>
         </div>
 
@@ -169,7 +169,7 @@
         <!-- Code for the tab buttons -->
         <div class="tab_bar">
             <div class="tab_button" onclick="showTab('page1')">Repair</div>
-            <div class="tab_button active-button" onclick="showTab('page2')">Service</div>
+            <div class="tab_button active_button" onclick="showTab('page2')">Service</div>
         </div>
 
         <table width="1024px">
@@ -239,7 +239,7 @@
 <script>
     function showTab(tabId) {
         const tabs = document.querySelectorAll('.tab');
-        const tabButtons = document.querySelectorAll('.tab-button');
+        const tabButtons = document.querySelectorAll('.tab_button');
         tabs.forEach(tab => {
             if (tab.id === tabId) {
                 tab.classList.add('active');
@@ -249,9 +249,9 @@
         });
         // tabButtons.forEach(button => {
         //     if (button.textContent === tabId) {
-        //         button.classList.add('active-button');
+        //         button.classList.add('active_button');
         //     } else {
-        //         button.classList.remove('active-button');
+        //         button.classList.remove('active_button');
         //     }
         // });
     }

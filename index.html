@@ -36,15 +36,15 @@ Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this temp
         </div>
 
         <div class="col50_right">
-            <div class="big"><h1>Login</h1></div>
+            <div class="big" id="login_banner"><h1>Login</h1></div>
             <!--            <div class='bold'><p>MANAGE / APPROVE</p></div>-->
-            <button class="open_form_btn" onclick="openForm()">LOGIN HERE</button>
+            <button id="open_form_btn" class="open_form_btn" onclick="openForm()">LOGIN HERE</button>
 
             <div class="login_popup" id="login_form">
                 <form action="login.php" class="form_container" method="post">
                     <label for="username"><b>Email</b></label>
                     <input id="username" name="uname" placeholder="E-mail/username" required type="text">
-                    <label for="password"><b>Email</b></label>
+                    <label for="password"><b>Password</b></label>
                     <input id="password" name="pword" placeholder="Password" required type="password">
                     <button class="submit_btn" type="submit">Login</button>
                     <button class="close_btn" onclick="closeForm()" type="button">Cancel</button>
@@ -53,11 +53,13 @@ Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this temp
                     function openForm() {
                         document.getElementById("login_form").style.display = "block";
                         document.getElementById("open_form_btn").style.display = "none";
+                        document.getElementById("login_banner").style.fontSize = "1.5em";
                     }
 
                     function closeForm() {
                         document.getElementById("login_form").style.display = "none";
                         document.getElementById("open_form_btn").style.display = "block";
+                        document.getElementById("login_banner").style.fontSize = "3.5em";
                     }
                 </script>
             </div>
