@@ -119,7 +119,7 @@ img.logo_png {
     transition: 0.4s;
 }
 
-.help_label, help-png {
+.help_label, .help-png {
     cursor: pointer;
 }
 
