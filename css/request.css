@@ -45,7 +45,7 @@ img.logo_png {
     transition: 0.4s;
 }
 
-.logoBx {
+/*.logoBx {
     z-index: 3;
     display: flex;
     padding: 1vh;
@@ -56,6 +56,13 @@ img.logo_png {
     flex-wrap: wrap;
     justify-content: flex-start;
     align-content: center;
+}*/
+
+.logoBx {
+    z-index: 3;
+    padding: 1vh;
+    transition: 0.2s;
+    cursor: pointer;
 }
 
 .logo_text {
@@ -150,12 +157,21 @@ button[type="reset"] {
     cursor: pointer;
 }
 
-button[type="reset"] {
+button {
+    background-color: #333;
+    color: #fff;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.cancel_btn {
     background-color: #999;
 }
 
-button[type="submit"]:hover,
-button[type="reset"]:hover {
+
+button:hover {
     background-color: #555;
 }
 

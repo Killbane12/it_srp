@@ -1,7 +1,6 @@
 <?php
 // getting all values from the HTML form
-if(isset($_POST['submit']))
-{
+if (isset($_POST['submit'])) {
     $empID = $_POST["emp_id"];
     $empName = $_POST["emp_name"];
     $designation = $_POST["emp_designation"];
@@ -32,8 +31,7 @@ $dbname = "ictunitportal";
 $con = mysqli_connect($host, $username, $password, $dbname);
 
 // to ensure that the connection is made
-if (!$con)
-{
+if (!$con) {
     die("Connection failed!" . mysqli_connect_error());
 }
 
@@ -50,7 +48,7 @@ if (!$con)
 $result1 = "";
 $result2 = "";
 
-if ($serviceTrimmed == ""){
+if ($serviceTrimmed == "") {
     $checkRepairEntry = "SELECT * FROM repair WHERE emp_id = ? AND device_type = ? AND serial_no = ? AND issue = ? AND date = ?";
     $checkStmt = mysqli_prepare($con, $checkRepairEntry);
     mysqli_stmt_bind_param($checkStmt, "sssss", $empID, $deviceType, $serialNo, $issueTrimmed, $date);
@@ -59,7 +57,7 @@ if ($serviceTrimmed == ""){
 
     if (mysqli_stmt_num_rows($checkStmt) > 0) {
         // Identical record exists, display a message to the user
-        echo "Duplicate entry: This repair record already exists.";
+        echo "Duplicate entry: This repair request has already been submitted";
     } else {
         $sql1 = "INSERT IGNORE INTO employee (emp_id, name_initials, emp_designation, emp_division) VALUES (?, ?, ?, ?)";
         $stmt1 = mysqli_prepare($con, $sql1);
@@ -73,8 +71,7 @@ if ($serviceTrimmed == ""){
         $result1 = mysqli_stmt_execute($stmt1);
         $result2 = mysqli_stmt_execute($stmt2);
     }
-}
-else {
+} else {
     $checkRepairEntry = "SELECT * FROM service WHERE emp_id = ? AND service = ? AND date = ?";
     $checkStmt = mysqli_prepare($con, $checkRepairEntry);
     mysqli_stmt_bind_param($checkStmt, "sss", $empID, $serviceTrimmed, $date);
@@ -96,7 +93,8 @@ else {
         // send query to the database to add values and confirm if successful
         $result1 = mysqli_stmt_execute($stmt1);
         $result2 = mysqli_stmt_execute($stmt2);
-    }}
+    }
+}
 
 if ($result1 && $result2) {
     echo "Entries added!";
