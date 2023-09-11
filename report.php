@@ -76,43 +76,28 @@
         </thead>
         <tbody>
         <?php
-        // Replace the database connection details accordingly
-        $conn = mysqli_connect("localhost", "root", "", "ictunitportal");
+        // Establish a database connection (replace with your connection details)
+        $pdo = new PDO("mysql:host=localhost;dbname=ictunitportal", "root", "");
 
-        if (!$conn) {
-            die("Connection failed: " . mysqli_connect_error());
+        // Fetch data from the 'repair' table
+        $stmt = $pdo->query("SELECT repair.*, employee.name_initials FROM repair
+                                     JOIN employee ON repair.emp_id = employee.emp_id");
+        $count = 1;
+
+        while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
+            echo "<tr>";
+            echo "<td>{$count}</td>";
+            echo "<td>{$row['device_type']}</td>";
+            echo "<td>{$row['serial_no']}</td>";
+            echo "<td>{$row['issue']}</td>";
+            echo "<td>{$row['date']}</td>";
+            echo "<td>{$row['name_initials']}</td>";
+            $isChecked = ($row['approval'] == 1) ? "checked" : "";
+            echo "<td><input type='checkbox' name='approval[]' value='approved' {$isChecked}></td>";
+            echo "<input type='hidden' name='record_id[]' value='{$row['record_id']}'>";
+            echo "</tr>";
+            $count++;
         }
-
-        $sql = "SELECT * FROM repair";
-        $result = mysqli_query($conn, $sql);
-
-        if (mysqli_num_rows($result) > 0) {
-            $rowNumber = 1;
-            while ($row = mysqli_fetch_assoc($result)) {
-                echo '<tr>';
-                echo '<td>' . $rowNumber++ . '</td>';
-                echo '<td>' . $row['device_type'] . '</td>';
-                echo '<td>' . $row['serial_no'] . '</td>';
-                echo '<td>' . $row['issue'] . '</td>';
-                echo '<td>' . $row['date'] . '</td>';
-                echo '<td>' . $row['emp_id'] . '</td>';
-                echo '<td>';
-
-                // Check if the "approval" value is 1 (approved)
-                if ($row['approval'] == 1) {
-                    echo '<input type="checkbox" name="approve[]" value="' . $row['record_id'] . '" checked disabled>';
-                } else {
-                    echo '<input type="checkbox" name="approve[]" value="' . $row['record_id'] . '">';
-                }
-
-                echo '</td>';
-                echo '</tr>';
-            }
-        } else {
-            echo '<tr><td colspan="7">No records found</td></tr>';
-        }
-
-        mysqli_close($conn);
         ?>
         </tbody>
     </table>
