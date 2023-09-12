@@ -28,8 +28,6 @@ if (!isset($_SESSION['role']) || $_SESSION['role'] !== 'director') {
         </a>
         <a href="help.html"><label class="help_label" for="help-icon">Help</label></a>
     </div>
-
-    <a href="logout.php">Logout</a>
 </header>
 <body>
 
@@ -119,9 +117,9 @@ if (!isset($_SESSION['role']) || $_SESSION['role'] !== 'director') {
     <input type="submit" name="submit" value="Submit">
 </form>
 
+<a href="logout.php">Logout</a>
 
 <button class="learn-more">Print</button>
-
 
 <!--<button>View all reports</button>-->
 <!--<button>Admin Tools</button>-->

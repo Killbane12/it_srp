@@ -27,8 +27,6 @@ if (!isset($_SESSION['role']) || $_SESSION['role'] !== 'admin') {
         </a>
         <a href="help.html"><label class="help_label" for="help-icon">Help</label></a>
     </div>
-
-    <a href="logout.php">Logout</a>
 </header>
 <body>
 
@@ -121,6 +119,7 @@ if (!isset($_SESSION['role']) || $_SESSION['role'] !== 'admin') {
 
 <button class="learn-more">Print</button>
 
+<a href="logout.php">Logout</a>
 
 <!--<button>View all reports</button>-->
 <!--<button>Admin Tools</button>-->

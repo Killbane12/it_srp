@@ -30,34 +30,40 @@ $username = $_POST['username'];
 $password = $_POST['password'];
 
 // Query the database to check user credentials
-$sql = "SELECT * FROM user WHERE username = '$username' AND password = '$password'";
+$sql = "SELECT * FROM user WHERE username = '$username'";
 $result = $conn->query($sql);
 
 if ($result->num_rows == 1) {
     $row = $result->fetch_assoc();
-    $role = $row['role'];
+    $hashed_password = $row['password'];
 
-    // Start a session
-    session_start();
+    // Verify the entered password against the stored hash
+    if (password_verify($password, $hashed_password)) {
+        // Start a session
+        session_start();
 
-    // Store the user's role in a session variable
-    $_SESSION['role'] = $role;
+        // Store the user's role in a session variable
+        $_SESSION['role'] = $row['role'];
 
-    // Redirect based on user role
-    if ($role === 'admin') {
-        header("Location: admin.php");
-    } elseif ($role === 'director') {
-        header("Location: report.php");
+        // Redirect based on user role
+        if ($_SESSION['role'] === 'admin') {
+            header("Location: admin.php");
+        } elseif ($_SESSION['role'] === 'director') {
+            header("Location: report.php");
+        } else {
+            echo "Invalid role!";
+        }
     } else {
-        echo "Invalid role!";
+        echo "Invalid password!";
     }
 } else {
-    echo "Invalid username or password!";
+    echo "Invalid username!";
 }
 
 // Close the database connection
 $conn->close();
 ?>
+
 
 
 </body>
