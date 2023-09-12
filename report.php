@@ -1,3 +1,16 @@
+<?php
+// Start a session
+session_start();
+
+// Check if the user is logged in as a director
+if (!isset($_SESSION['role']) || $_SESSION['role'] !== 'director') {
+    // Redirect to the login page
+    header("Location: login.html");
+    exit();
+}
+?>
+
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,7 +19,7 @@
     <link href="css/report.css" rel="stylesheet"/>
 </head>
 <header>
-    <div class="logoBx" onclick="window.location.href='#';">
+    <div class="logoBx" onclick="window.location.href='index.html';">
         <img alt="image" class="logo_png" src="./img/logo_placeholder.png"/>
         <h1 class="logo_text">IT Unit <br/> Service Request Portal</h1>
     </div>
@@ -15,6 +28,8 @@
         </a>
         <a href="help.html"><label class="help_label" for="help-icon">Help</label></a>
     </div>
+
+    <a href="logout.php">Logout</a>
 </header>
 <body>
 
