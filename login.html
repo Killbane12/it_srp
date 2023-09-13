@@ -1,18 +1,33 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
     <title>Login Page</title>
+    <link href="css/request.css" rel="stylesheet"/>
+    <link href="css/login.css" rel="stylesheet"/>
 </head>
+<header>
+    <div class="logoBx" onclick="window.location.href='index.html';">
+        <img alt="image" class="logo_png" src="./img/logo_placeholder.png"/>
+        <h1 class="logo_text">IT Unit <br/> Service Request Portal</h1>
+    </div>
+    <div class="help_link">
+        <a href="help.html"><img alt="Help Icon" class="help-png" id="help-icon" src="img/logo_placeholder.png">
+        </a>
+        <a href="help.html"><label class="help_label" for="help-icon">Help</label></a>
+    </div>
+</header>
 <body>
-    <h2>Login</h2>
-    <form action="login.php" method="POST">
+<div class="login_box">
+    <form class="login_form" action="login.php" method="POST">
+        <h2 class="login_title">Login</h2>
         <label for="username">Username:</label>
-        <input type="text" name="username" id="username" required><br><br>
+        <input type="text" class="login_input" name="username" id="username" placeholder="Username/ID" required>
         
         <label for="password">Password:</label>
-        <input type="password" name="password" id="password" required><br><br>
+        <input type="password" class="login_input" name="password" id="password" placeholder="Your passsword" required>
         
-        <input type="submit" value="Login">
+        <button type="submit">Login</button>
     </form>
+</div>
 </body>
 </html>

@@ -18,7 +18,7 @@ if (!isset($_SESSION['role']) || $_SESSION['role'] !== 'admin') {
     <link href="css/report.css" rel="stylesheet"/>
 </head>
 <header>
-    <div class="logoBx" onclick="window.location.href='#';">
+    <div class="logoBx" onclick="window.location.href='index.html';">
         <img alt="image" class="logo_png" src="./img/logo_placeholder.png"/>
         <h1 class="logo_text">IT Unit <br/> Service Request Portal</h1>
     </div>
@@ -30,50 +30,7 @@ if (!isset($_SESSION['role']) || $_SESSION['role'] !== 'admin') {
 </header>
 <body>
 
-<!--<table>-->
-<!--    <thead>-->
-<!--    <tr>-->
-<!--        <th>No.</th>-->
-<!--        <th>Device Type</th>-->
-<!--        <th>Serial No.</th>-->
-<!--        <th>Service / Issue</th>-->
-<!--        <th>Date</th>-->
-<!--        <th>Requested by</th>-->
-<!--        <th>Approval</th>-->
-<!--    </tr>-->
-<!--    </thead>-->
-<!--    <tbody>-->
-<!--    <tr>-->
-<!--        <td>1</td>-->
-<!--        <td>Laptop</td>-->
-<!--        <td>SN12345</td>-->
-<!--        <td>Screen Replacement</td>-->
-<!--        <td>Broken screen</td>-->
-<!--        <td>John Doe</td>-->
-<!--        <td>Approved</td>-->
-<!--    </tr>-->
-<!--    <tr>-->
-<!--        <td>2</td>-->
-<!--        <td>Printer</td>-->
-<!--        <td>SN54321</td>-->
-<!--        <td>Paper Jam</td>-->
-<!--        <td>Issue with paper feed</td>-->
-<!--        <td>Jane Smith</td>-->
-<!--        <td>Pending</td>-->
-<!--    </tr>-->
-<!--    <tr>-->
-<!--        <td>3</td>-->
-<!--        <td>Desktop</td>-->
-<!--        <td>SN98765</td>-->
-<!--        <td>Software Installation</td>-->
-<!--        <td>Install new software</td>-->
-<!--        <td>Michael Johnson</td>-->
-<!--        <td>Approved</td>-->
-<!--    </tr>-->
-<!--    </tbody>-->
-<!--</table>-->
-
-<form method="post" action="approve_records.php">
+<form method="post" action="approve_records.php" class="report_table">
     <table>
         <thead>
         <tr>
@@ -101,12 +58,14 @@ if (!isset($_SESSION['role']) || $_SESSION['role'] !== 'admin') {
             echo "<td>{$count}</td>";
             echo "<td>{$row['device_type']}</td>";
             echo "<td>{$row['serial_no']}</td>";
-            echo "<td>{$row['issue']}</td>";
+            echo "<td width='30%'>{$row['issue']}</td>";
             echo "<td>{$row['date']}</td>";
             echo "<td>{$row['name_initials']}</td>";
             $isChecked = ($row['approval'] == 1) ? "checked" : "";
-            echo "<td><input type='checkbox' name='approval[]' value='approved' {$isChecked} disabled></td>";
-            echo "<input type='hidden' name='record_id[]' value='{$row['record_id']}'>";
+//            echo "<td><input type='checkbox' name='approval[]' value='approved' {$isChecked} disabled></td>";
+//            echo "<input type='hidden' name='record_id[]' value='{$row['record_id']}'>";
+            echo "<td><button class='approval_option' value='1'>Approve</button>
+                  <button class='approval_option' value='0'>Decline</button></td>";
             echo "</tr>";
             $count++;
         }
