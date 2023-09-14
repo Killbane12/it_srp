@@ -65,20 +65,21 @@ if (!isset($_SESSION['role']) || $_SESSION['role'] !== 'director') {
             $isChecked = ($row['approval'] == 1) ? "checked" : "";
 //            echo "<td><input type='checkbox' name='approval[]' value='approved' {$isChecked}></td>";
 //            echo "<input type='hidden' name='record_id[]' value='{$row['record_id']}'>";
-            echo "<td><button class='approval_option' value='1'>Approve</button>
-                  <button class='approval_option' value='0'>Decline</button></td>";
+            echo "<td><button class='approval_option approve' value='1'>Approve</button>
+                  <button class='approval_option decline' value='0'>Decline</button></td>";
             echo "</tr>";
             $count++;
         }
         ?>
         </tbody>
     </table>
-    <input type="submit" name="submit" value="Submit">
+<!--    <button type="submit" name="submit">Submit</button>-->
 </form>
 
-<a href="logout.php">Logout</a>
 
-<button class="learn-more">Print</button>
+<!--<button class="learn-more">Print</button>-->
+
+<a href="logout.php">Logout</a>
 
 <!--<button>View all reports</button>-->
 <!--<button>Admin Tools</button>-->

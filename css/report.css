@@ -86,7 +86,7 @@ img.logo_png {
 
 button.approval_option {
     background-color: #003366;
-    color: #fff;
+    color: #383333;
     padding: 10px;
     margin: 5px;
     border: none;
@@ -96,9 +96,42 @@ button.approval_option {
     display: unset;
 }
 
-button.approval_option:hover {
-    background-color: #0056b3;
+button.approve {
+    background-color: hsla(117, 100%, 33%, 0.1);
+    border: 1px solid rgba(8, 168, 0, 0.75);
 }
+
+button.decline {
+    background-color: hsla(0, 100%, 50%, 0.1);
+    border: 1px solid rgba(255, 0, 0, 0.75);
+}
+
+button.approve:hover {
+    background-color: hsla(117, 100%, 33%, 0.3);
+    border: 1px solid rgba(8, 168, 0, 0.3);
+}
+
+button.decline:hover {
+    background-color: hsla(0, 100%, 50%, 0.3);
+    border: 1px solid rgba(255, 0, 0, 0.3);
+}
+
+/*button.approval_option:hover {*/
+/*    background-color: #0056b3;*/
+/*}*/
+
+button[type="submit"],
+ button[type="reset"] {
+    background-color: #333;
+    color: #fff;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    margin-left: 90%;
+    margin-right: 10%;
+    margin-top: 40px;
+ }
 
 
 /******TABLE STYLES******/
@@ -106,25 +139,31 @@ button.approval_option:hover {
 
 form.report_table {
     margin: 45px auto;
-    padding: 23px;
-    max-width: 90%;
+    padding: 40px 40px;
+    max-width: 80%;
+    border-radius: 20px;
+    background-color: white;
+    height: fit-content;
 }
 
 table {
     width: 100%;
     border-collapse: collapse;
-    margin: 20px 0;
+    /*margin: 20px 0;*/
+
 }
 
 th, td {
     padding: 10px;
     text-align: left;
-    border: 1px solid #ccc;
+    border: 1px solid rgba(0, 69, 255, 0.2);
+    color: #383333;
 }
 
-th {
-    background-color: #007BFF;
-    color: #fff;
+thead {
+    background-color: rgb(0 69 255 / 7%);
+    /*color: #383333;*/
+    border-radius: 20px;
 }
 
 tbody {
@@ -132,9 +171,11 @@ tbody {
 }
 
 
+
+
+
 /*RESPONSIVE*/
 /*===========*/
-
 
 @media (max-width: 1280px) {
     header {
@@ -175,8 +216,12 @@ tbody {
 }
 
 
-/*@import url('https://fonts.googleapis.com/css?family=Rubik:700&display=swap');*/
 
+
+/***** FANCY PRINT BUTTON ******/
+/*=============================*/
+
+/*@import url('https://fonts.googleapis.com/css?family=Rubik:700&display=swap');*/
 
 * {
     /*    box-sizing: border-box;*/
@@ -257,3 +302,4 @@ button {
         }
     }
 }
+
