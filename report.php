@@ -17,6 +17,8 @@ if (!isset($_SESSION['role']) || $_SESSION['role'] !== 'director') {
     <meta charset="UTF-8">
     <title>Report - IT Unit Service Request Portal - Ministry of Environment</title>
     <link href="css/report.css" rel="stylesheet"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11.7.27/dist/sweetalert2.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.7.27/dist/sweetalert2.all.min.js"></script>
 </head>
 <header>
     <div class="logoBx" onclick="window.location.href='index.html';">
@@ -31,7 +33,7 @@ if (!isset($_SESSION['role']) || $_SESSION['role'] !== 'director') {
 </header>
 <body>
 
-<form method="post" action="approve_records.php" class="report_table">
+<div class="report_table">
     <table>
         <thead>
         <tr>
@@ -51,10 +53,11 @@ if (!isset($_SESSION['role']) || $_SESSION['role'] !== 'director') {
 
         // Fetch data from the 'repair' table
         $stmt = $pdo->query("SELECT repair.*, employee.name_initials FROM repair
-                                     JOIN employee ON repair.emp_id = employee.emp_id");
+                                     JOIN employee ON repair.emp_id = employee.emp_id WHERE repair.approval_div_dir IS NULL OR repair.approval_ict_dir IS NULL ");
         $count = 1;
 
         while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
+            $recordID = $row['record_id'];
             echo "<tr>";
             echo "<td>{$count}</td>";
             echo "<td>{$row['device_type']}</td>";
@@ -62,27 +65,47 @@ if (!isset($_SESSION['role']) || $_SESSION['role'] !== 'director') {
             echo "<td width='30%'>{$row['issue']}</td>";
             echo "<td>{$row['date']}</td>";
             echo "<td>{$row['name_initials']}</td>";
-            $isChecked = ($row['approval'] == 1) ? "checked" : "";
+//            $isChecked = ($row['approval_div_dir'] == 1) ? "approved" : "";
 //            echo "<td><input type='checkbox' name='approval[]' value='approved' {$isChecked}></td>";
 //            echo "<input type='hidden' name='record_id[]' value='{$row['record_id']}'>";
-            echo "<td><button class='approval_option approve' value='1'>Approve</button>
-                  <button class='approval_option decline' value='0'>Decline</button></td>";
+            echo "<td><button class='approval_option approve' onclick='approve_alert()'>Approve</button>
+                  <button class='approval_option decline'>Decline</button></td>";
             echo "</tr>";
             $count++;
         }
         ?>
         </tbody>
     </table>
-<!--    <button type="submit" name="submit">Submit</button>-->
-</form>
-
-
-<!--<button class="learn-more">Print</button>-->
+    <!--    <button type="submit" name="submit">Submit</button>-->
+</div>
 
 <a href="logout.php">Logout</a>
 
-<!--<button>View all reports</button>-->
-<!--<button>Admin Tools</button>-->
+<!--<button class="learn-more">Print</button>-->
+<script>
+    function approve_alert() {
+        Swal.fire({
+            title: 'Are you sure?',
+            text: "You won't be able to revert this!",
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonColor: '#3085d6',
+            cancelButtonColor: '#d33',
+            confirmButtonText: 'Yes, delete it!'
+        }).then((result) => {
+            if (result.isConfirmed) {
+                window.location.href = 'your_redirect_url.php'
+                Swal.fire(
+                    'Deleted!',
+                    'Your file has been deleted.',
+                    'success'
+                )
+            }
+            else{
 
+            }
+        })
+    }
+</script>
 </body>
 </html>

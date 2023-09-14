@@ -137,7 +137,7 @@ button[type="submit"],
 /******TABLE STYLES******/
 /*======================*/
 
-form.report_table {
+div.report_table {
     margin: 45px auto;
     padding: 40px 40px;
     max-width: 80%;
