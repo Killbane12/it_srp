@@ -186,7 +186,12 @@ th, td {
     padding: 10px;
     text-align: left;
     border: 1px solid rgba(0, 69, 255, 0.2);
+    vertical-align: top;
     color: #383333;
+}
+
+td.approval_column {
+    text-align: center;
 }
 
 thead {
@@ -199,6 +204,15 @@ tbody {
     background-color: #fff; /* Light Tinted Red */
 }
 
+
+.footer {
+    height: 100px;
+}
+
+p {
+    font-size: 0.8em;
+    line-height: 1.5em;
+}
 
 
 

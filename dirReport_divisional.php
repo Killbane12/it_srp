@@ -19,6 +19,11 @@ if (!isset($_SESSION['role']) || $_SESSION['role'] !== 'director') {
     <link href="css/report.css" rel="stylesheet"/>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11.7.27/dist/sweetalert2.min.css">
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.7.27/dist/sweetalert2.all.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script>
+        // Call the function during initial page load
+        updateTable();
+    </script>
 </head>
 <header>
     <div class="logoBx" onclick="window.location.href='index.html';">
@@ -42,73 +47,97 @@ if (!isset($_SESSION['role']) || $_SESSION['role'] !== 'director') {
 </div>
 
 <div class="report_table">
-    <table>
+    <table id="data-table">
         <thead>
         <tr>
-            <th>No.</th>
-            <th>Service / Issue</th>
-            <th>Date</th>
-            <th>Requested by</th>
-            <th>Approval</th>
+            <th width="5%">No.</th>
+            <th width="35%">Service / Issue</th>
+            <th width="15%">Date</th>
+            <th width="15%">Requested by</th>
+            <th style="width:fit-content">Approval</th>
         </tr>
         </thead>
-        <tbody>
-        <?php
-        // Establish a database connection (replace with your connection details)
-        $pdo = new PDO("mysql:host=localhost;dbname=ictunitportal", "root", "");
-
-        // Fetch data from the 'repair' table
-        $stmt = $pdo->query("SELECT repair.*, employee.name_initials FROM repair
-                                     JOIN employee ON repair.emp_id = employee.emp_id WHERE repair.approval_div_dir IS NULL");
-        $count = 1;
-
-        while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
-            $recordID = $row['record_id'];
-            $serviceIssue = "{$row['issue']}<br>Device type: {$row['device_type']}<br>Serial no: {$row['serial_no']}";
-
-            echo "<tr>";
-            echo "<td width='5%'>{$count}</td>";
-            echo "<td width='35%'>{$serviceIssue}</td>";
-            echo "<td width='15%'>{$row['date']}</td>";
-            echo "<td width='15%'>{$row['name_initials']}</td>";
-//            $isChecked = ($row['approval_div_dir'] == 1) ? "approved" : "";
-//            echo "<td><input type='checkbox' name='approval[]' value='approved' {$isChecked}></td>";
-//            echo "<input type='hidden' name='record_id[]' value='{$row['record_id']}'>";
-            echo "<td width='25%'><button class='approval_option approve' onclick='approve_alert()'>Approve</button>
-                  <button class='approval_option decline'>Decline</button></td>";
-            echo "</tr>";
-            $count++;
-        }
-        ?>
-        </tbody>
+        <tbody></tbody>
     </table>
+
+
     <!--    <button type="submit" name="submit">Submit</button>-->
 </div>
 
 <!--<button class="learn-more">Print</button>-->
 <script>
-    function approve_alert() {
+    function approve_alert(button) {
+        const recordId = button.getAttribute('data-record-id');
+
         Swal.fire({
-            title: 'Are you sure?',
+            title: "Are you sure?",
             text: "You won't be able to revert this!",
-            icon: 'warning',
+            icon: "warning",
             showCancelButton: true,
-            confirmButtonColor: '#3085d6',
-            cancelButtonColor: '#d33',
-            confirmButtonText: 'Yes, delete it!'
+            confirmButtonColor: "#3085d6",
+            cancelButtonColor: "#d33",
+            confirmButtonText: "Yes, approve it!"
         }).then((result) => {
             if (result.isConfirmed) {
-                window.location.href = 'your_redirect_url.php'
-                Swal.fire(
-                    'Deleted!',
-                    'Your file has been deleted.',
-                    'success'
-                )
-            } else {
-
+                // Send an AJAX request to update the approval_div_dir column
+                // Replace 'your_update_script.php' with the actual script that updates the database.
+                $.ajax({
+                    url: 'php/your_update_script.php',
+                    method: 'POST',
+                    data: {record_id: recordId},
+                    success: function (response) {
+                        if (response === 'success') {
+                            Swal.fire("Approved!", "", "success").then(() => {
+                                // Reload the current page after the user clicks "Ok" in the success alert
+                                window.location.reload();
+                            });
+                        } else {
+                            Swal.fire("Error", "Failed to update approval status", "error");
+                        }
+                    },
+                    error: function () {
+                        Swal.fire("Error", "Failed to update approval status", "error");
+                    }
+                });
             }
-        })
+        });
     }
+
+
+    function updateTable() {
+        $.ajax({
+            url: 'your_data_fetch_script.php', // Replace with the script that fetches data
+            method: 'GET',
+            dataType: 'json', // Expect JSON data
+            success: function (data) {
+                // Clear existing table data
+                $('#data-table tbody').empty();
+
+                // Populate the table with the new data
+                data.forEach(function (row, index) {
+                    $('#data-table tbody').append(`
+                    <tr>
+                        <td>${index + 1}</td>
+                        <td width='30%'>${row.service_issue}</td>
+                        <td>${row.date}</td>
+                        <td>${row.name_initials}</td>
+                        <td class='approval_column'>
+                            <button class='approval_option approve' onclick='approve_alert()'>Approve</button>
+                            <button class='approval_option decline'>Decline</button>
+                        </td>
+                    </tr>
+                `);
+                });
+            },
+            error: function () {
+                console.log("Failed to fetch new data");
+            }
+        });
+    }
+
 </script>
+
+<div class="footer">
+</div>
 </body>
 </html>
