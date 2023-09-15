@@ -30,7 +30,11 @@ if (!isset($_SESSION['role']) || $_SESSION['role'] !== 'admin') {
 </header>
 <body>
 
-<form method="post" action="approve_records.php" class="report_table">
+<div class="logout_btn">
+    <a class="logout_link" href="php/logout.php">Logout</a>
+</div>
+
+<form method="post" action="php/approve_records.php" class="report_table">
     <table>
         <thead>
         <tr>
@@ -77,13 +81,12 @@ if (!isset($_SESSION['role']) || $_SESSION['role'] !== 'admin') {
 
     <hr>
 
-<!--    <button type="submit" name="submit">Submit</button>-->
+    <!--    <button type="submit" name="submit">Submit</button>-->
 </form>
 
 
 <!--<button class="learn-more">Print</button>-->
 
-<a href="logout.php">Logout</a>
 
 <!--<button>View all reports</button>-->
 <!--<button>Admin Tools</button>-->

@@ -47,9 +47,9 @@ if ($result->num_rows == 1) {
 
         // Redirect based on user role
         if ($_SESSION['role'] === 'admin') {
-            header("Location: admin.php");
+            header("Location: ../dirReport_ict.php");
         } elseif ($_SESSION['role'] === 'director') {
-            header("Location: report.php");
+            header("Location: ../dirReport_divisional.php");
         } else {
             echo "Invalid role!";
         }

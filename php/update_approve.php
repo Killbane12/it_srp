@@ -43,6 +43,6 @@ if (isset($_POST["submit"])) {
 }
 
 // Redirect back to your original page or perform any other actions
-header("Location: report.php");
+header("Location: dirReport_divisional.php");
 ?>
 <?php

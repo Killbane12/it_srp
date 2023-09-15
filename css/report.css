@@ -79,9 +79,38 @@ img.logo_png {
     cursor: pointer;
 }
 
-.help_link a {
+.help_link p {
     text-decoration: none;
     display: flex;
+}
+
+.titleBox {
+    display: flex;
+    flex-direction: column;
+    flex-wrap: wrap;
+    align-content: center;
+    justify-content: center;
+    align-items: center;
+    margin: 40px auto;
+    background-color: white;
+    border-radius: 20px;
+    width: fit-content;
+    padding: 12px 40px;
+}
+
+.logout_btn {
+    display: flex;
+    align-content: center;
+    flex-wrap: wrap;
+    flex-direction: row;
+    align-items: center;
+    padding: 8px;
+    background-color: aqua;
+    width: fit-content;
+    border-radius: 5px;
+    justify-content: center;
+    margin: -60px 10% 20px auto;
+    cursor: pointer;
 }
 
 button.approval_option {
@@ -138,7 +167,7 @@ button[type="submit"],
 /*======================*/
 
 div.report_table {
-    margin: 45px auto;
+    margin: 0 auto 25px auto;
     padding: 40px 40px;
     max-width: 80%;
     border-radius: 20px;

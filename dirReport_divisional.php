@@ -33,13 +33,19 @@ if (!isset($_SESSION['role']) || $_SESSION['role'] !== 'director') {
 </header>
 <body>
 
+<div class="titleBox">
+    <h1 class="title">Divisional Director's Approval</h1>
+</div>
+
+<div class="logout_btn" onclick="window.location.href='php/logout.php';">
+    <p class="logout_link">Logout</p>
+</div>
+
 <div class="report_table">
     <table>
         <thead>
         <tr>
             <th>No.</th>
-            <th>Device Type</th>
-            <th>Serial No.</th>
             <th>Service / Issue</th>
             <th>Date</th>
             <th>Requested by</th>
@@ -53,22 +59,22 @@ if (!isset($_SESSION['role']) || $_SESSION['role'] !== 'director') {
 
         // Fetch data from the 'repair' table
         $stmt = $pdo->query("SELECT repair.*, employee.name_initials FROM repair
-                                     JOIN employee ON repair.emp_id = employee.emp_id WHERE repair.approval_div_dir IS NULL OR repair.approval_ict_dir IS NULL ");
+                                     JOIN employee ON repair.emp_id = employee.emp_id WHERE repair.approval_div_dir IS NULL");
         $count = 1;
 
         while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
             $recordID = $row['record_id'];
+            $serviceIssue = "{$row['issue']}<br>Device type: {$row['device_type']}<br>Serial no: {$row['serial_no']}";
+
             echo "<tr>";
-            echo "<td>{$count}</td>";
-            echo "<td>{$row['device_type']}</td>";
-            echo "<td>{$row['serial_no']}</td>";
-            echo "<td width='30%'>{$row['issue']}</td>";
-            echo "<td>{$row['date']}</td>";
-            echo "<td>{$row['name_initials']}</td>";
+            echo "<td width='5%'>{$count}</td>";
+            echo "<td width='35%'>{$serviceIssue}</td>";
+            echo "<td width='15%'>{$row['date']}</td>";
+            echo "<td width='15%'>{$row['name_initials']}</td>";
 //            $isChecked = ($row['approval_div_dir'] == 1) ? "approved" : "";
 //            echo "<td><input type='checkbox' name='approval[]' value='approved' {$isChecked}></td>";
 //            echo "<input type='hidden' name='record_id[]' value='{$row['record_id']}'>";
-            echo "<td><button class='approval_option approve' onclick='approve_alert()'>Approve</button>
+            echo "<td width='25%'><button class='approval_option approve' onclick='approve_alert()'>Approve</button>
                   <button class='approval_option decline'>Decline</button></td>";
             echo "</tr>";
             $count++;
@@ -78,8 +84,6 @@ if (!isset($_SESSION['role']) || $_SESSION['role'] !== 'director') {
     </table>
     <!--    <button type="submit" name="submit">Submit</button>-->
 </div>
-
-<a href="logout.php">Logout</a>
 
 <!--<button class="learn-more">Print</button>-->
 <script>
@@ -100,8 +104,7 @@ if (!isset($_SESSION['role']) || $_SESSION['role'] !== 'director') {
                     'Your file has been deleted.',
                     'success'
                 )
-            }
-            else{
+            } else {
 
             }
         })
