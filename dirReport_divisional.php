@@ -20,10 +20,6 @@ if (!isset($_SESSION['role']) || $_SESSION['role'] !== 'director') {
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11.7.27/dist/sweetalert2.min.css">
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.7.27/dist/sweetalert2.all.min.js"></script>
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-    <script>
-        // Call the function during initial page load
-        updateTable();
-    </script>
 </head>
 <header>
     <div class="logoBx" onclick="window.location.href='index.html';">
@@ -66,29 +62,74 @@ if (!isset($_SESSION['role']) || $_SESSION['role'] !== 'director') {
 
 <!--<button class="learn-more">Print</button>-->
 <script>
-    function approve_alert(button) {
-        const recordId = button.getAttribute('data-record-id');
+    function updateTable() {
+        $.ajax({
+            url: 'php/fetch_data_divisional.php',
+            method: 'GET',
+            dataType: 'json', // Expect JSON data
+            success: function (data) {
+                // Clear existing table data
+                $('#data-table tbody').empty();
+
+                // Populate the table with the new data
+                if (data.length === 0) {
+                    // If there are no records, display a message in the table body
+                    $('#data-table tbody').append('<tr><td colspan="5" class="empty_table">No records available</td></tr>');
+                } else {
+                    // Populate the table with the new data
+                    data.forEach(function (item, index) {
+                        const tableSource = item.table_source; // Assuming there's a field named table_source in data
+
+                        $("#data-table tbody").append(`
+                        <tr>
+                            <td>${index + 1}</td>
+                            <td width=30%>${item.service_issue}</td>
+                            <td>${item.date}</td>
+                            <td>${item.name_initials} <br> <p><b>Division: </b>${item.emp_division}</p></td>
+                            <td class=approval_column>
+                                <button class="approval_option approve" data-record-id="${item.record_id}" onclick="approveOrDecline(this, 'approve', '${tableSource}')">Approve</button>
+                                <button class="approval_option decline" data-record-id="${item.record_id}" onclick="approveOrDecline(this, 'decline', '${tableSource}')">Decline</button>
+                            </td>
+                        </tr>
+                    `);
+                    });
+                }
+            },
+            error: function () {
+                console.log("Failed to fetch new data");
+            }
+        });
+    }
+
+    // Calling updateTable the function during initial page load
+    updateTable();
+
+
+    function approveOrDecline(button, action, tableSource) {
+        let recordId = button.getAttribute("data-record-id");
+        let confirmationText = action === "approve" ? "Approve!" : "Decline!";
 
         Swal.fire({
-            title: "Are you sure?",
-            text: "You won't be able to revert this!",
+            title: `Are you sure you want to ${action}?`,
+            text: "You won't be able to revert this decision!",
             icon: "warning",
             showCancelButton: true,
-            confirmButtonColor: "#3085d6",
-            cancelButtonColor: "#d33",
-            confirmButtonText: "Yes, approve it!"
+            confirmButtonColor: action === "approve" ? "#08a800bf" : "#ff0000bf",
+            cancelButtonColor: "#808080",
+            confirmButtonText: confirmationText,
         }).then((result) => {
             if (result.isConfirmed) {
-                // Send an AJAX request to update the approval_div_dir column
-                // Replace 'your_update_script.php' with the actual script that updates the database.
                 $.ajax({
-                    url: 'php/your_update_script.php',
-                    method: 'POST',
-                    data: {record_id: recordId},
+                    url: "php/update_approval_divisional.php",
+                    method: "POST",
+                    data: {
+                        record_id: recordId,
+                        action: action, // Pass the action (approve or decline)
+                        table_source: tableSource, // Pass the table source (repair or service)
+                    },
                     success: function (response) {
-                        if (response === 'success') {
-                            Swal.fire("Approved!", "", "success").then(() => {
-                                // Reload the current page after the user clicks "Ok" in the success alert
+                        if (response === "success") {
+                            Swal.fire(action === "approve" ? "Approved!" : "Declined!", "", "success").then(() => {
                                 window.location.reload();
                             });
                         } else {
@@ -97,43 +138,12 @@ if (!isset($_SESSION['role']) || $_SESSION['role'] !== 'director') {
                     },
                     error: function () {
                         Swal.fire("Error", "Failed to update approval status", "error");
-                    }
+                    },
                 });
             }
         });
     }
 
-
-    function updateTable() {
-        $.ajax({
-            url: 'your_data_fetch_script.php', // Replace with the script that fetches data
-            method: 'GET',
-            dataType: 'json', // Expect JSON data
-            success: function (data) {
-                // Clear existing table data
-                $('#data-table tbody').empty();
-
-                // Populate the table with the new data
-                data.forEach(function (row, index) {
-                    $('#data-table tbody').append(`
-                    <tr>
-                        <td>${index + 1}</td>
-                        <td width='30%'>${row.service_issue}</td>
-                        <td>${row.date}</td>
-                        <td>${row.name_initials}</td>
-                        <td class='approval_column'>
-                            <button class='approval_option approve' onclick='approve_alert()'>Approve</button>
-                            <button class='approval_option decline'>Decline</button>
-                        </td>
-                    </tr>
-                `);
-                });
-            },
-            error: function () {
-                console.log("Failed to fetch new data");
-            }
-        });
-    }
 
 </script>
 

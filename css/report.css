@@ -194,6 +194,11 @@ td.approval_column {
     text-align: center;
 }
 
+td.empty_table {
+    text-align: center;
+    line-height: 500%;
+}
+
 thead {
     background-color: rgb(0 69 255 / 7%);
     /*color: #383333;*/
@@ -212,6 +217,11 @@ tbody {
 p {
     font-size: 0.8em;
     line-height: 1.5em;
+    font-weight: 400;
+}
+
+b {
+    font-weight: 600;
 }
 
 

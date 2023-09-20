@@ -11,7 +11,7 @@ input.login_input {
     box-sizing: border-box;
     display: flex;
     background-color: hsl(223 100% 98.5% / 1);
-    font-size: medium;
+    font-size: 0.9em;
 }
 
 h2.login_title {

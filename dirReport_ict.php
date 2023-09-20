@@ -2,13 +2,14 @@
 // Start a session
 session_start();
 
-// Check if the user is logged in as an admin
-if (!isset($_SESSION['role']) || $_SESSION['role'] !== 'admin') {
+// Check if the user is logged in as a director
+if (!isset($_SESSION['role']) || $_SESSION['role'] !== 'director') {
     // Redirect to the login page
     header("Location: login.html");
     exit();
 }
 ?>
+
 
 <!DOCTYPE html>
 <html lang="en">
@@ -16,6 +17,9 @@ if (!isset($_SESSION['role']) || $_SESSION['role'] !== 'admin') {
     <meta charset="UTF-8">
     <title>Report - IT Unit Service Request Portal - Ministry of Environment</title>
     <link href="css/report.css" rel="stylesheet"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11.7.27/dist/sweetalert2.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.7.27/dist/sweetalert2.all.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 </head>
 <header>
     <div class="logoBx" onclick="window.location.href='index.html';">
@@ -30,66 +34,119 @@ if (!isset($_SESSION['role']) || $_SESSION['role'] !== 'admin') {
 </header>
 <body>
 
-<div class="logout_btn">
-    <a class="logout_link" href="php/logout.php">Logout</a>
+<div class="titleBox">
+    <h1 class="title">ICT Unit Director's Approval</h1>
 </div>
 
-<form method="post" action="php/approve_records.php" class="report_table">
-    <table>
+<div class="logout_btn" onclick="window.location.href='php/logout.php';">
+    <p class="logout_link">Logout</p>
+</div>
+
+<div class="report_table">
+    <table id="data-table">
         <thead>
         <tr>
-            <th>No.</th>
-            <th>Device Type</th>
-            <th>Serial No.</th>
-            <th>Service / Issue</th>
-            <th>Date</th>
-            <th>Requested by</th>
-            <th>Approval</th>
+            <th width="5%">No.</th>
+            <th width="35%">Service / Issue</th>
+            <th width="15%">Date</th>
+            <th width="15%">Requested by</th>
+            <th style="width:fit-content">Approval</th>
         </tr>
         </thead>
-        <tbody>
-        <?php
-        // Establish a database connection (replace with your connection details)
-        $pdo = new PDO("mysql:host=localhost;dbname=ictunitportal", "root", "");
-
-        // Fetch data from the 'repair' table
-        $stmt = $pdo->query("SELECT repair.*, employee.name_initials FROM repair
-                                     JOIN employee ON repair.emp_id = employee.emp_id");
-        $count = 1;
-
-        while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
-            echo "<tr>";
-            echo "<td>{$count}</td>";
-            echo "<td>{$row['device_type']}</td>";
-            echo "<td>{$row['serial_no']}</td>";
-            echo "<td width='30%'>{$row['issue']}</td>";
-            echo "<td>{$row['date']}</td>";
-            echo "<td>{$row['name_initials']}</td>";
-            $isChecked = ($row['approval'] == 1) ? "checked" : "";
-//            echo "<td><input type='checkbox' name='approval[]' value='approved' {$isChecked} disabled></td>";
-//            echo "<input type='hidden' name='record_id[]' value='{$row['record_id']}'>";
-
-
-            echo "<td><button class='approval_option approve' value='1'>Approve</button>
-                  <button class='approval_option decline' value='0'>Decline</button></td>";
-            echo "</tr>";
-            $count++;
-        }
-        ?>
-        </tbody>
+        <tbody></tbody>
     </table>
 
-    <hr>
 
     <!--    <button type="submit" name="submit">Submit</button>-->
-</form>
-
+</div>
 
 <!--<button class="learn-more">Print</button>-->
+<script>
+    function updateTable() {
+        $.ajax({
+            url: 'php/fetch_data_ict_div.php',
+            method: 'GET',
+            dataType: 'json', // Expect JSON data
+            success: function (data) {
+                // Clear existing table data
+                $('#data-table tbody').empty();
+
+                // Populate the table with the new data
+                if (data.length === 0) {
+                    // If there are no records, display a message in the table body
+                    $('#data-table tbody').append('<tr><td colspan="5" class="empty_table">No records available</td></tr>');
+                } else {
+                    // Populate the table with the new data
+                    data.forEach(function (item, index) {
+                        const tableSource = item.table_source; // Assuming there's a field named table_source in your data
+
+                        $("#data-table tbody").append(`
+                        <tr>
+                            <td>${index + 1}</td>
+                            <td width=30%>${item.service_issue}</td>
+                            <td>${item.date}</td>
+                            <td>${item.name_initials} <br> <p><b>Division: </b>${item.emp_division}</p></td>
+                            <td class=approval_column>
+                                <button class="approval_option approve" data-record-id="${item.record_id}" onclick="approveOrDecline(this, 'approve', '${tableSource}')">Approve</button>
+                                <button class="approval_option decline" data-record-id="${item.record_id}" onclick="approveOrDecline(this, 'decline', '${tableSource}')">Decline</button>
+                            </td>
+                        </tr>
+                    `);
+                    });
+                }
+            },
+            error: function () {
+                console.log("Failed to fetch new data");
+            }
+        });
+    }
+
+    // Calling updateTable the function during initial page load
+    updateTable();
+
+    function approveOrDecline(button, action, tableSource) {
+        let recordId = button.getAttribute("data-record-id");
+        let confirmationText = action === "approve" ? "Approve!" : "Decline!";
+
+        Swal.fire({
+            title: `Are you sure you want to ${action}?`,
+            text: "You won't be able to revert this decision!",
+            icon: "warning",
+            showCancelButton: true,
+            confirmButtonColor: action === "approve" ? "#08a800bf" : "#ff0000bf",
+            cancelButtonColor: "#ff0000bf",
+            confirmButtonText: confirmationText,
+        }).then((result) => {
+            if (result.isConfirmed) {
+                $.ajax({
+                    url: "php/update_approval_ict_div.php",
+                    method: "POST",
+                    data: {
+                        record_id: recordId,
+                        action: action, // Pass the action (approve or decline)
+                        table_source: tableSource, // Pass the table source (repair or service)
+                    },
+                    success: function (response) {
+                        if (response === "success") {
+                            Swal.fire(action === "approve" ? "Approved!" : "Declined!", "", "success").then(() => {
+                                window.location.reload();
+                            });
+                        } else {
+                            Swal.fire("Error", "Failed to update approval status", "error");
+                        }
+                    },
+                    error: function () {
+                        Swal.fire("Error", "Failed to update approval status", "error");
+                    },
+                });
+            }
+        });
+    }
 
 
-<!--<button>View all reports</button>-->
-<!--<button>Admin Tools</button>-->
+</script>
 
+<div class="footer">
+</div>
 </body>
 </html>
