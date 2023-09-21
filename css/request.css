@@ -211,7 +211,7 @@ button:hover {
 
 }
 
-@media (max-width: 520px) {
+@media (max-width: 540px) {
     img.logo_png {
         height: 5.5vh;
         transition: 0.2s;
@@ -232,5 +232,6 @@ button:hover {
         height: 8vh;
         transition: 0.2s;
     }
+
 
 }

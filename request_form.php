@@ -3,6 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <title>Submit Request - IT Unit Service Request Portal - Ministry of Environment</title>
+    <meta charset="UTF-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+
     <link href="css/request.css" rel="stylesheet">
 
     <!-- Include SweetAlert2 CSS and JavaScript -->
@@ -36,8 +39,8 @@
         .tab_button {
             cursor: pointer;
             padding: 10px 20px;
+            text-align: center;
             background-color: hsl(218 100% 95% / 1);
-            /*border: 1px solid #ccc;*/
             border-radius: 0;
             margin-right: -1px;
             box-shadow: inset 0 0 10px 0 rgba(0, 0, 0, 0.1);
@@ -58,6 +61,17 @@
 
         .tab_button.active {
             background-color: #ccc;
+        }
+
+        @media (max-width: 540px) {
+            .tab_bar {
+                width: 100%;
+            }
+
+            .tab_button {
+                width: 50%;
+                margin-right: unset;
+            }
         }
 
     </style>
@@ -84,7 +98,7 @@
             <div class="tab_button" onclick="showTab('page2')">Service</div>
         </div>
 
-        <table style="width: 1024px">
+        <table width="1024px">
             <tr>
                 <td style="width: 28%">Employee ID: <span class="required_star">*</span></td>
                 <td style="width: 72%"><input autofocus name="emp_id" placeholder="Enter your ID" required type="text">
@@ -187,7 +201,7 @@
             <div class="tab_button active_button" onclick="showTab('page2')">Service</div>
         </div>
 
-        <table style="width: 1024px">
+        <table width="1024px">
             <tr>
                 <td style="width: 28%">Employee ID: <span class="required_star">*</span></td>
                 <td style="width: 72%"><input autofocus name="emp_id" placeholder="Enter your ID" required type="text">
