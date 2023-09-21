@@ -74,7 +74,7 @@ if (!isset($_SESSION['role']) || $_SESSION['role'] !== 'director') {
                 } else {
                     // Populate the table with the new data
                     data.forEach(function (item, index) {
-                        const tableSource = item.table_source; // Assuming there's a field named table_source in your data
+                        const tableSource = item.table_source; // Assuming there's a field named table_source in data
 
                         $("#data-table tbody").append(`
                         <tr>
@@ -83,8 +83,8 @@ if (!isset($_SESSION['role']) || $_SESSION['role'] !== 'director') {
                             <td>${item.date}</td>
                             <td>${item.name_initials} <br> <p><b>Division: </b>${item.emp_division}</p></td>
                             <td class=approval_column>
-                                <button class="approval_option approve" data-record-id="${item.record_id}" onclick="approveOrDecline(this, 'approve', '${tableSource}')">Approve</button>
-                                <button class="approval_option decline" data-record-id="${item.record_id}" onclick="approveOrDecline(this, 'decline', '${tableSource}')">Decline</button>
+                                <button class="options approve" data-record-id="${item.record_id}" onclick="approveOrDecline(this, 'approve', '${tableSource}')">Approve</button>
+                                <button class="options decline" data-record-id="${item.record_id}" onclick="approveOrDecline(this, 'decline', '${tableSource}')">Decline</button>
                             </td>
                         </tr>
                     `);
@@ -109,7 +109,7 @@ if (!isset($_SESSION['role']) || $_SESSION['role'] !== 'director') {
             icon: "warning",
             showCancelButton: true,
             confirmButtonColor: action === "approve" ? "#08a800bf" : "#ff0000bf",
-            cancelButtonColor: "#ff0000bf",
+            cancelButtonColor: "#808080",
             confirmButtonText: confirmationText,
         }).then((result) => {
             if (result.isConfirmed) {

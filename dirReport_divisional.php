@@ -81,8 +81,8 @@ if (!isset($_SESSION['role']) || $_SESSION['role'] !== 'director') {
                             <td>${item.date}</td>
                             <td>${item.name_initials} <br> <p><b>Division: </b>${item.emp_division}</p></td>
                             <td class=approval_column>
-                                <button class="approval_option approve" data-record-id="${item.record_id}" onclick="approveOrDecline(this, 'approve', '${tableSource}')">Approve</button>
-                                <button class="approval_option decline" data-record-id="${item.record_id}" onclick="approveOrDecline(this, 'decline', '${tableSource}')">Decline</button>
+                                <button class="options approve" data-record-id="${item.record_id}" onclick="approveOrDecline(this, 'approve', '${tableSource}')">Approve</button>
+                                <button class="options decline" data-record-id="${item.record_id}" onclick="approveOrDecline(this, 'decline', '${tableSource}')">Decline</button>
                             </td>
                         </tr>
                     `);

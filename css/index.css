@@ -175,10 +175,6 @@ img.logo_png {
     justify-content: center;
 }
 
-.login_popup {
-    display: none;
-}
-
 button {
     /*font-family: 'Open Sans', sans-serif;*/
     font-weight: 800;
@@ -228,22 +224,36 @@ button:hover {
 
 /*****LOGIN FORM*****/
 .login_popup {
-    background: rgba(255, 255, 255, 0.38);
-    padding: 20px;
+    display: none;
+    align-content: stretch;
+    align-items: stretch;
+    flex-direction: column;
+    flex-wrap: wrap;
+    justify-content: space-evenly;
     width: 100%;
-    border: 3px solid #f1f1f1;
-    border-radius: 5px;
+    height: 70%;
+    margin-top: 70px;
+    padding: 20px;
     transition: 0.2s;
+    border: 3px solid #f1f1f1;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.38);
+}
+
+label.email_label, .password_label {
+    font-size: 1.2em;
+    margin-top: 10px;
 }
 
 .form_container input[type=text], .form_container input[type=password] {
+    font-size: 1em;
     width: 100%;
+    height: 5vh;
+    margin: 10px 0 20px 0;
     padding: 15px;
-    height: 4vh;
     border: none;
-    background: white;
-    margin: 5px 0 10px 0;
     border-radius: 5px;
+    background: white;
 }
 
 .form_container input[type=text]:focus, .form_container input[type=password]:focus {
@@ -253,7 +263,8 @@ button:hover {
 
 .login_popup button {
     width: 60%;
-    height: 3.8vh;
+    height: 4.5vh;
+    margin: 10px 0;
     color: #333333;
     background-color: rgba(255, 255, 255, 0.65);
 }
@@ -271,11 +282,11 @@ button:hover {
 }
 
 .login_popup button:hover {
-    color: white;
-    text-decoration: none;
-    background-color: #333333;
-    border-color: white;
     cursor: pointer;
+    text-decoration: none;
+    color: white;
+    border-color: white;
+    background-color: rgba(0, 68, 255, 0.6);
 }
 
 .hidden {
@@ -286,10 +297,25 @@ button:hover {
 /*RESPONSIVE*/
 /*===========*/
 
+@media (max-width: 1440px) {
+    .col50_right {
+        padding: 15vh 10vw;
+    }
+}
 
 @media (max-width: 1280px) {
     header {
         padding: 0 2vh;
+    }
+
+    .col50_right {
+        padding: 15vh 9vw;
+    }
+}
+
+@media (max-width: 1080px) {
+    .col50_right {
+        padding: 15vh 8vw;
     }
 }
 
@@ -361,13 +387,14 @@ button:hover {
     }
 
     .login_popup {
-        background: rgba(255, 255, 255, 0.38);
-        padding: 20px;
         position: relative;
         width: 60%;
+        margin-top: 0;
+        padding: 20px;
+        transition: 0.2s;
         border: 0px solid #f1f1f1;
         border-radius: 5px;
-        transition: 0.2s;
+        background: rgba(255, 255, 255, 0.38);
     }
 
 }

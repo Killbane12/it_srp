@@ -1,0 +1,41 @@
+<?php
+// Start a session
+session_start();
+$pdo = new PDO("mysql:host=localhost;dbname=ictunitportal", "root", "");
+
+// Check if the user is logged in and has a division assigned
+//if (isset($_SESSION['role']) && $_SESSION['role'] === 'director' && isset($_SESSION['division']) && $_SESSION['division'] === 'ICT Unit') {
+$stmt = $pdo->query("
+        (SELECT repair.record_id, 
+                CASE 
+                    WHEN repair.device_type IS NOT NULL AND repair.serial_no IS NOT NULL THEN 
+                        CONCAT(repair.issue, '<br/><p><b>Device type:- </b>', repair.device_type, '<br/><b>Serial no:- </b>', repair.serial_no,'<br/><b>Requested by:- </b>', employee.name_initials, ' (',employee.emp_division, ')</p>') 
+                    ELSE repair.issue 
+                END as service_issue, 
+                repair.date, repair.emp_id, repair.approval_ict_dir, employee.name_initials, employee.emp_division,
+                'repair' as table_source
+        FROM repair 
+        JOIN employee ON repair.emp_id = employee.emp_id 
+        WHERE repair.approval_div_dir = 1) 
+    
+        UNION ALL 
+    
+        (SELECT service.record_id, CONCAT(service.service, '<br/><p><b>Requested by:- </b>', employee.name_initials, ' (',employee.emp_division, ')</p>') as service_issue,
+        service.date, service.emp_id, service.approval_ict_dir, employee.name_initials, employee.emp_division,
+                'service' as table_source
+        FROM service 
+        JOIN employee ON service.emp_id = employee.emp_id 
+        WHERE service.approval_div_dir = 1) 
+    
+        ORDER BY date");
+
+$data = array();
+while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
+    $data[] = $row;
+}
+echo json_encode($data);
+//} else {
+//    echo json_encode(array()); // Return an empty JSON array if the user is not authorized
+//    echo "error";
+//}
+?>

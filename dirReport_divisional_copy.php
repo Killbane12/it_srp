@@ -89,8 +89,8 @@ if (!isset($_SESSION['role']) || $_SESSION['role'] !== 'director') {
             echo "<td>{$row['date']}</td>";
             echo "<td>{$row['name_initials']}</td>";
             echo "<td class='approval_column'>";
-            echo "<button class='approval_option approve' onclick='approve_alert(this)' data-record-id='{$row['record_id']}'>Approve</button>\n";
-            echo "<button class='approval_option decline'>Decline</button>";
+            echo "<button class='options approve' onclick='approve_alert(this)' data-record-id='{$row['record_id']}'>Approve</button>\n";
+            echo "<button class='options decline'>Decline</button>";
             echo "</td>";
             echo "</tr>";
             $count++;
