@@ -46,12 +46,11 @@ if (!isset($_SESSION['role']) || $_SESSION['role'] !== 'director') {
     <table>
         <thead>
         <tr>
-            <th width="5%">No.</th>
-            <th width="35%">Service / Issue</th>
-            <th width="15%">Date</th>
-            <th width="15%">Requested by</th>
-            <th style="width: fit-content">Approval</th>
-        </tr>
+            <th style="width:5%">No.</th>
+            <th style="width:35%">Service / Issue</th>
+            <th style="width:15%">Date</th>
+            <th style="width:15%">Requested by</th>
+            <th style="width:fit-content">Approval</th>
         </thead>
         <tbody>
         <?php
@@ -89,8 +88,8 @@ if (!isset($_SESSION['role']) || $_SESSION['role'] !== 'director') {
             echo "<td>{$row['date']}</td>";
             echo "<td>{$row['name_initials']}</td>";
             echo "<td class='approval_column'>";
-            echo "<button class='options approve' onclick='approve_alert(this)' data-record-id='{$row['record_id']}'>Approve</button>\n";
-            echo "<button class='options decline'>Decline</button>";
+            echo "<button class='approval_option approve' onclick='approve_alert(this)' data-record-id='{$row['record_id']}'>Approve</button>\n";
+            echo "<button class='approval_option decline'>Decline</button>";
             echo "</td>";
             echo "</tr>";
             $count++;

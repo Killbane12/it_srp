@@ -16,7 +16,7 @@ if (!isset($_SESSION['role']) || $_SESSION['role'] !== 'admin') {
 <head>
     <meta charset="UTF-8">
     <title>Report - IT Unit Service Request Portal - Ministry of Environment</title>
-    <link href="css/report.css" rel="stylesheet"/>
+    <link href="css/report-2.css" rel="stylesheet"/>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11.7.27/dist/sweetalert2.min.css">
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.7.27/dist/sweetalert2.all.min.js"></script>
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
@@ -81,7 +81,7 @@ if (!isset($_SESSION['role']) || $_SESSION['role'] !== 'admin') {
                     data.forEach(function (item, index) {
                         const tableSource = item.table_source; // Assuming there's a field named table_source in your data
                         let approvalState = item.approval_ict_dir;
-                        let approvalText = "";
+                        let approvalText;
                         let aprv_clr;
 
                         if (approvalState === null) {
@@ -108,10 +108,10 @@ if (!isset($_SESSION['role']) || $_SESSION['role'] !== 'admin') {
                             </td>
                             <td style="align-content: center">
                                 <div class="options_column">
-                                    <button class="options approve"><i class="fa-solid fa-pen-to-square"></i>Update Status</button>
+                                    <button class="options"><i class="fa-solid fa-pen-to-square"></i>Update Status</button>
                                     <div class="options_group">
-                                        <button class="options approve"><i class="fa-solid fa-file"></i>View</button>
-                                        <button class="options approve"><i class="fa-solid fa-print"></i>Print</button>
+                                        <button class="options"><i class="fa-solid fa-file"></i>View</button>
+                                        <button class="options"><i class="fa-solid fa-print"></i>Print</button>
                                     </div>
                                 </div>
                             </td>
