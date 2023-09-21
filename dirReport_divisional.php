@@ -1,7 +1,6 @@
 <?php
 // Start a session
 session_start();
-
 // Check if the user is logged in as a director
 if (!isset($_SESSION['role']) || $_SESSION['role'] !== 'director') {
     // Redirect to the login page
@@ -9,7 +8,6 @@ if (!isset($_SESSION['role']) || $_SESSION['role'] !== 'director') {
     exit();
 }
 ?>
-
 
 <!DOCTYPE html>
 <html lang="en">
@@ -46,21 +44,17 @@ if (!isset($_SESSION['role']) || $_SESSION['role'] !== 'director') {
     <table id="data-table">
         <thead>
         <tr>
-            <th width="5%">No.</th>
-            <th width="35%">Service / Issue</th>
-            <th width="15%">Date</th>
-            <th width="15%">Requested by</th>
+            <th style="width:5%">No.</th>
+            <th style="width:35%">Service / Issue</th>
+            <th style="width:15%">Date</th>
+            <th style="width:15%">Requested by</th>
             <th style="width:fit-content">Approval</th>
         </tr>
         </thead>
         <tbody></tbody>
     </table>
-
-
-    <!--    <button type="submit" name="submit">Submit</button>-->
 </div>
 
-<!--<button class="learn-more">Print</button>-->
 <script>
     function updateTable() {
         $.ajax({
@@ -101,7 +95,6 @@ if (!isset($_SESSION['role']) || $_SESSION['role'] !== 'director') {
         });
     }
 
-    // Calling updateTable the function during initial page load
     updateTable();
 
 
