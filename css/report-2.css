@@ -136,14 +136,20 @@ button.options:hover {
     background-color: hsla(117, 100%, 33%, 0.3);
 }
 
-
-/*button.approval_option:hover {*/
-/*    background-color: #0056b3;*/
-/*}*/
-
 i.fa-solid {
     margin-right: 5px;
 }
+
+.options_group {
+    display: flex;
+    align-content: space-around;
+    align-items: stretch;
+    flex-direction: column;
+    flex-wrap: wrap;
+    justify-content: space-around;
+}
+
+
 
 
 /******TABLE STYLES******/

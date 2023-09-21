@@ -10,13 +10,12 @@ if (!isset($_SESSION['role']) || $_SESSION['role'] !== 'admin') {
 }
 ?>
 
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <title>Report - IT Unit Service Request Portal - Ministry of Environment</title>
-    <link href="css/report.css" rel="stylesheet"/>
+    <link href="css/report-2.css" rel="stylesheet"/>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11.7.27/dist/sweetalert2.min.css">
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.7.27/dist/sweetalert2.all.min.js"></script>
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
@@ -28,8 +27,8 @@ if (!isset($_SESSION['role']) || $_SESSION['role'] !== 'admin') {
         <h1 class="logo_text">IT Unit <br/> Service Request Portal</h1>
     </div>
     <div class="help_link">
-        <a href="help.html"><img alt="Help Icon" class="help-png" id="help-icon" src="img/logo_placeholder.png">
-        </a>
+        <a href="help.html"><img alt="Help Icon" class="help-png" id="help-icon" src="img/help.png"></a>
+
         <a href="help.html"><label class="help_label" for="help-icon">Help</label></a>
     </div>
 </header>
@@ -57,8 +56,6 @@ if (!isset($_SESSION['role']) || $_SESSION['role'] !== 'admin') {
         </thead>
         <tbody></tbody>
     </table>
-
-
 </div>
 
 <button class="learn-more">Print</button>
@@ -81,7 +78,7 @@ if (!isset($_SESSION['role']) || $_SESSION['role'] !== 'admin') {
                     data.forEach(function (item, index) {
                         const tableSource = item.table_source; // Assuming there's a field named table_source in your data
                         let approvalState = item.approval_ict_dir;
-                        let approvalText = "";
+                        let approvalText;
                         let aprv_clr;
 
                         if (approvalState === null) {
@@ -108,10 +105,10 @@ if (!isset($_SESSION['role']) || $_SESSION['role'] !== 'admin') {
                             </td>
                             <td style="align-content: center">
                                 <div class="options_column">
-                                    <button class="options approve"><i class="fa-solid fa-pen-to-square"></i>Update Status</button>
+                                    <button class="options"><i class="fa-solid fa-pen-to-square"></i>Update Status</button>
                                     <div class="options_group">
-                                        <button class="options approve"><i class="fa-solid fa-file"></i>View</button>
-                                        <button class="options approve"><i class="fa-solid fa-print"></i>Print</button>
+                                        <button class="options"><i class="fa-solid fa-file"></i>View</button>
+                                        <button class="options"><i class="fa-solid fa-print"></i>Print</button>
                                     </div>
                                 </div>
                             </td>
@@ -126,47 +123,7 @@ if (!isset($_SESSION['role']) || $_SESSION['role'] !== 'admin') {
         });
     }
 
-    // Calling updateTable the function during initial page load
     updateTable();
-
-    // function approveOrDecline(button, action, tableSource) {
-    //     let recordId = button.getAttribute("data-record-id");
-    //     let confirmationText = action === "approve" ? "Approve!" : "Decline!";
-    //
-    //     Swal.fire({
-    //         title: `Are you sure you want to ${action}?`,
-    //         text: "You won't be able to revert this decision!",
-    //         icon: "warning",
-    //         showCancelButton: true,
-    //         confirmButtonColor: action === "approve" ? "#08a800bf" : "#ff0000bf",
-    //         cancelButtonColor: "#808080",
-    //         confirmButtonText: confirmationText,
-    //     }).then((result) => {
-    //         if (result.isConfirmed) {
-    //             $.ajax({
-    //                 url: "php/update_approval_divisional.php",
-    //                 method: "POST",
-    //                 data: {
-    //                     record_id: recordId,
-    //                     action: action, // Pass the action (approve or decline)
-    //                     table_source: tableSource, // Pass the table source (repair or service)
-    //                 },
-    //                 success: function (response) {
-    //                     if (response === "success") {
-    //                         Swal.fire(action === "approve" ? "Approved!" : "Declined!", "", "success").then(() => {
-    //                             window.location.reload();
-    //                         });
-    //                     } else {
-    //                         Swal.fire("Error", "Failed to update approval status", "error");
-    //                     }
-    //                 },
-    //                 error: function () {
-    //                     Swal.fire("Error", "Failed to update approval status", "error");
-    //                 },
-    //             });
-    //         }
-    //     });
-    // }
 
 </script>
 

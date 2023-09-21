@@ -69,8 +69,7 @@
         <h1 class="logo_text">IT Unit <br/> Service Request Portal</h1>
     </div>
     <div class="help_link">
-        <a href="help.html"><img alt="Help Icon" class="help-png" id="help-icon" src="img/logo_placeholder.png">
-        </a>
+        <a href="help.html"><img alt="Help Icon" class="help-png" id="help-icon" src="img/help.png"></a>
         <a href="help.html"><p class="help_label">Help</p></a>
     </div>
 </header>
@@ -85,10 +84,10 @@
             <div class="tab_button" onclick="showTab('page2')">Service</div>
         </div>
 
-        <table width="1024px">
+        <table style="width: 1024px">
             <tr>
-                <td width="28%">Employee ID: <span class="required_star">*</span></td>
-                <td width="72%"><input autofocus name="emp_id" placeholder="Enter your ID" required type="text">
+                <td style="width: 28%">Employee ID: <span class="required_star">*</span></td>
+                <td style="width: 72%"><input autofocus name="emp_id" placeholder="Enter your ID" required type="text">
                 </td>
             </tr>
 
@@ -188,10 +187,11 @@
             <div class="tab_button active_button" onclick="showTab('page2')">Service</div>
         </div>
 
-        <table width="1024px">
+        <table style="width: 1024px">
             <tr>
-                <td width="28%">Employee ID: <span class="required_star">*</span></td>
-                <td width="72%"><input autofocus name="emp_id" placeholder="Enter your ID" required type="text"></td>
+                <td style="width: 28%">Employee ID: <span class="required_star">*</span></td>
+                <td style="width: 72%"><input autofocus name="emp_id" placeholder="Enter your ID" required type="text">
+                </td>
             </tr>
             <tr>
                 <td>Employee Name <br> <span class="small_msg">(with initials)</span>: <span
@@ -412,7 +412,6 @@ if (isset($_POST['submit'])) {
                     window.location.href = '';
                 });
              </script>";
-
     }
 
 // close connection

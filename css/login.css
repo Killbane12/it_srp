@@ -24,16 +24,16 @@ input.login_input {
 }
 
 h2.login_title {
-    margin-bottom: 2vh;
-    font-weight: 800;
     font-size: xxx-large;
+    font-weight: 800;
+    margin-bottom: 2vh;
 }
 
 form.login_form {
-    border-radius: 20px;
-    padding: 5vh;
     width: 400px;
     height: 450px;
+    padding: 5vh;
+    border-radius: 20px;
 }
 
 label {
@@ -41,7 +41,7 @@ label {
     font-weight: 400;
 }
 
-button[type="submit"]{
+button[type="submit"] {
     font-size: large;
     width: 35%;
     height: 11%;
