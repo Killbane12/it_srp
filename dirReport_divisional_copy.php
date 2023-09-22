@@ -20,9 +20,9 @@ if (!isset($_SESSION['role']) || $_SESSION['role'] !== 'director') {
     <meta content="width=device-width, initial-scale=1.0" name="viewport">
 
     <link href="css/report.css" rel="stylesheet"/>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11.7.27/dist/sweetalert2.min.css">
-    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.7.27/dist/sweetalert2.all.min.js"></script>
-    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <link rel="stylesheet" href="css/sweetalert2.css">
+    <script src="js/sweetalert2.all.js"></script>
+    <script src="js/jquery-3.6.0.js"></script>
 </head>
 <header>
     <div class="logoBx" onclick="window.location.href='index.html';">

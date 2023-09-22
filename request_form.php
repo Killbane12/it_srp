@@ -9,8 +9,9 @@
     <link href="css/request.css" rel="stylesheet">
 
     <!-- Include SweetAlert2 CSS and JavaScript -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11.7.27/dist/sweetalert2.min.css">
-    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.7.27/dist/sweetalert2.all.min.js"></script>
+    <link rel="stylesheet" href="css/sweetalert2.css">
+    <script src="js/sweetalert2.all.js"></script>
+    <script src="js/jquery-3.6.0.js"></script>
     <style>
         /*****TAB LAYOUT*****/
         /*==================*/

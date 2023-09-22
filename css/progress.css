@@ -110,6 +110,7 @@ button:hover {
 
 .progress_section {
     display: flex;
+    align-content: center;
     flex-direction: column;
     flex-wrap: wrap;
     justify-content: space-around;
@@ -117,6 +118,7 @@ button:hover {
 }
 
 ul.nav.nav-pills {
+    width: 1024px;
     margin-top: 50px;
 }
 
@@ -126,7 +128,6 @@ li.nav-item {
 
 
 .nav-pills .nav-link {
-    /*border-radius: var(--bs-nav-pills-border-radius);*/
     position: relative;
     width: 150px;
     height: 150px;
@@ -136,6 +137,86 @@ li.nav-item {
     text-align-last: unset;
     border-radius: 50%;
 }
+
+.abc {
+    position: relative;
+    z-index: 4;
+    right: -30px;
+    bottom: 140px;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    justify-content: center;
+    width: 130px;
+    height: 130px;
+    margin: 0;
+    padding: 22% 10%;
+    text-align: center;
+    text-align-last: unset;
+    text-decoration: none;
+    border-radius: 50%;
+    background-color: #ffffff;
+}
+
+.completed {
+    z-index: 2;
+    color: #fff;
+    background-color: #4CAF50; /* Green color for completed steps */
+}
+
+.processing {
+    z-index: 3;
+    color: #fff;
+    background-color: #2196F3; /* Blue color for processing steps */
+}
+
+.not-started {
+    z-index: 1;
+    color: #000;
+    background-color: #ccc; /* Gray color for not started steps */
+}
+
+.nav-link.not-started::after {
+    position: absolute;
+    right: 145px;
+    bottom: 73px;
+    width: 65px;
+    height: 10px;
+    content: '';
+    background-color: #cccccc;
+}
+
+.nav-link.completed::after {
+    position: absolute;
+    right: -60px;
+    bottom: 73px;
+    width: 65px;
+    height: 10px;
+    content: '';
+    background-color: #4caf50;
+}
+
+.nav-link.processing::after {
+    position: absolute;
+    right: 145px;
+    bottom: 73px;
+    width: 60px;
+    height: 10px;
+    content: '';
+    background-color: #2196f3;
+}
+
+.nav-link.last::after {
+    position: absolute;
+    right: -60px;
+    bottom: 73px;
+    width: 65px;
+    height: 10px;
+    content: '';
+    background-color: rgba(76, 175, 80, 0);
+}
+
 
 @media (max-width: 600px) {
     button {
