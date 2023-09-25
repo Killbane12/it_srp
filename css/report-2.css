@@ -305,6 +305,7 @@ button {
 
     &.learn-more {
         font-weight: 600;
+        display: none;
         padding: 1.25em 2em;
         transition: transform 150ms cubic-bezier(0, 0, 0.58, 1), background 150ms cubic-bezier(0, 0, 0.58, 1);
         text-transform: uppercase;

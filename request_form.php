@@ -9,9 +9,9 @@
     <link href="css/request.css" rel="stylesheet">
 
     <!-- Include SweetAlert2 CSS and JavaScript -->
-    <link rel="stylesheet" href="css/sweetalert2.css">
-    <script src="js/sweetalert2.all.js"></script>
-    <script src="js/jquery-3.6.0.js"></script>
+    <link rel="stylesheet" href="css/libraries/sweetalert2.css">
+    <script src="js/libraries/sweetalert2.all.js"></script>
+    <script src="js/libraries/jquery-3.6.0.js"></script>
     <style>
         /*****TAB LAYOUT*****/
         /*==================*/
@@ -193,6 +193,7 @@
         <br>
     </form>
 </div>
+
 <div class="tab" id="page2">
     <form action="" id="service_form" method="post" name="service_form">
 
@@ -289,13 +290,6 @@
                 tab.classList.remove('active');
             }
         });
-        // tabButtons.forEach(button => {
-        //     if (button.textContent === tabId) {
-        //         button.classList.add('active_button');
-        //     } else {
-        //         button.classList.remove('active_button');
-        //     }
-        // });
     }
 
     // Disabling Datepicker
@@ -308,130 +302,121 @@
 </html>"
 
 
-<!--**** Request submit PHP code -->
+<!--** PHP Request submit code **-->
 <!-- =========================== -->
 
 <?php
-// getting all values from the HTML form
 if (isset($_POST['submit'])) {
-    $empID = $_POST["emp_id"];
-    $empName = $_POST["emp_name"];
-    $designation = $_POST["emp_designation"];
-    $empDivision = $_POST["emp_div"];
+    $empID = $_POST['emp_id'];
+    $empName = $_POST['emp_name'];
+    $designation = $_POST['emp_designation'];
+    $empDivision = $_POST['emp_div'];
     $date = date('Y-m-d');
-//    $deviceType = $_POST["device_type"];
-//    $serialNo = $_POST["device_serial"];
-//    $Issue = trim($_POST["issue"]);
-    $deviceType = isset($_POST["device_type"]) ? $_POST["device_type"] : "";
-    $serialNo = isset($_POST["device_serial"]) ? $_POST["device_serial"] : "";
-    $Issue = isset($_POST["issue"]) ? $_POST["issue"] : "";
+    $deviceType = isset($_POST['device_type']) ? $_POST['device_type'] : '';
+    $serialNo = isset($_POST['device_serial']) ? $_POST['device_serial'] : '';
+    $Issue = isset($_POST['issue']) ? $_POST['issue'] : '';
     $issueTrimmed = trim($Issue);
-    $Service = isset($_POST["service"]) ? $_POST["service"] : "";
+    $Service = isset($_POST['service']) ? $_POST['service'] : '';
     $serviceTextTrimmed = trim($Service);
 
-
-//$currentDate = date('Y-m-d');
-//echo $currentDate;
-
-// database details
-    $host = "localhost";
-    $username = "root";
-    $password = "";
-    $dbname = "ictunitportal";
-
-// creating a connection
+    $host = 'localhost';
+    $username = 'root';
+    $password = '';
+    $dbname = 'ictunitportal';
     $con = mysqli_connect($host, $username, $password, $dbname);
 
-// to ensure that the connection is made
     if (!$con) {
-        die("Connection failed!" . mysqli_connect_error());
+        die('Connection failed!' . mysqli_connect_error());
     }
 
-// using sql to create a data entry query
-//$sql1 = "INSERT INTO employee (emp_id, name_initials, emp_designation, emp_division) VALUES ('$empID', '$empName', '$designation', '$empDivision')";
-//$sql2 = "INSERT INTO repair (device_type, serial_no, issue, date, emp_id) VALUES ('$DeviceType', '$serialNo', '$Issue', '$date', '$empID')";
+    $result1 = false;
+    $result2 = false;
 
-//$checkRepairEntry = "SELECT * FROM repair WHERE emp_id = ? AND device_type = ? AND serial_no = ? AND issue = ? AND date = ?";
-//$checkStmt = mysqli_prepare($con, $checkRepairEntry);
-//mysqli_stmt_bind_param($checkStmt, "sssss", $empID, $deviceType, $serialNo, $issueTrimmed, $date);
-//mysqli_stmt_execute($checkStmt);
-//mysqli_stmt_store_result($checkStmt);
-
-    $result1 = "";
-    $result2 = "";
-
-    if ($serviceTextTrimmed == "") {
-        $checkRepairEntry = "SELECT * FROM repair WHERE emp_id = ? AND device_type = ? AND serial_no = ? AND issue = ? AND date = ?";
+    if ($serviceTextTrimmed == '') {
+        $checkRepairEntry = "SELECT record_id FROM repair WHERE emp_id = ? AND device_type = ? AND serial_no = ? AND issue = ? AND date = ?";
         $checkStmt = mysqli_prepare($con, $checkRepairEntry);
-        mysqli_stmt_bind_param($checkStmt, "sssss", $empID, $deviceType, $serialNo, $issueTrimmed, $date);
+        mysqli_stmt_bind_param($checkStmt, 'sssss', $empID, $deviceType, $serialNo, $issueTrimmed, $date);
         mysqli_stmt_execute($checkStmt);
         mysqli_stmt_store_result($checkStmt);
 
         if (mysqli_stmt_num_rows($checkStmt) > 0) {
-            // Identical record exists, display a message to the user
-            echo "Duplicate entry: This repair request has already been submitted";
+            echo 'Duplicate entry. This repair request has already been submitted.';
         } else {
+            do {
+                // Generate a random 4-digit number with a '0' at the front and Construct the request ID
+                $randomNumber = str_pad(mt_rand(0, 9999), 5, '0', STR_PAD_LEFT);
+                $requestID = 'REP' . date('dmY') . '-' . $randomNumber;
+
+                // Check if the request ID already exists in the repair table
+                $checkRepairEntry = "SELECT record_id FROM repair WHERE request_id = ?";
+                $checkStmt = mysqli_prepare($con, $checkRepairEntry);
+                mysqli_stmt_bind_param($checkStmt, 's', $requestID);
+                mysqli_stmt_execute($checkStmt);
+                mysqli_stmt_store_result($checkStmt);
+            } while (mysqli_stmt_num_rows($checkStmt) > 0);
+
             $sql1 = "INSERT IGNORE INTO employee (emp_id, name_initials, emp_designation, emp_division) VALUES (?, ?, ?, ?)";
             $stmt1 = mysqli_prepare($con, $sql1);
-            mysqli_stmt_bind_param($stmt1, "ssss", $empID, $empName, $designation, $empDivision);
+            mysqli_stmt_bind_param($stmt1, 'ssss', $empID, $empName, $designation, $empDivision);
 
-            $sql2 = "INSERT INTO repair (device_type, serial_no, issue, date, emp_id) VALUES (?, ?, ?, ?, ?)";
+            $sql2 = "INSERT INTO repair (device_type, serial_no, issue, date, emp_id, request_id) VALUES (?, ?, ?, ?, ?, ?)";
             $stmt2 = mysqli_prepare($con, $sql2);
-            mysqli_stmt_bind_param($stmt2, "sssss", $deviceType, $serialNo, $issueTrimmed, $date, $empID);
+            mysqli_stmt_bind_param($stmt2, 'ssssss', $deviceType, $serialNo, $issueTrimmed, $date, $empID, $requestID);
 
-            // send query to the database to add values and confirm if successful
             $result1 = mysqli_stmt_execute($stmt1);
             $result2 = mysqli_stmt_execute($stmt2);
         }
     } else {
-        $checkRepairEntry = "SELECT * FROM service WHERE emp_id = ? AND service = ? AND date = ?";
-        $checkStmt = mysqli_prepare($con, $checkRepairEntry);
-        mysqli_stmt_bind_param($checkStmt, "sss", $empID, $serviceTextTrimmed, $date);
+        $checkServiceEntry = "SELECT record_id FROM service WHERE emp_id = ? AND service = ? AND date = ?";
+        $checkStmt = mysqli_prepare($con, $checkServiceEntry);
+        mysqli_stmt_bind_param($checkStmt, 'sss', $empID, $serviceTextTrimmed, $date);
         mysqli_stmt_execute($checkStmt);
         mysqli_stmt_store_result($checkStmt);
 
         if (mysqli_stmt_num_rows($checkStmt) > 0) {
-            // Identical record exists, display a message to the user
-            echo "Duplicate entry: This repair record already exists.";
+            echo 'Duplicate entry. This service record already exists.';
         } else {
+            do {
+                // Generate a random 4-digit number with a '0' at the front and Construct the request ID
+                $randomNumber = str_pad(mt_rand(0, 9999), 5, '0', STR_PAD_LEFT);
+                $requestID = 'SVC' . date('dmY') . '-' . $randomNumber;
+
+                // Check if the request ID already exists in the repair table
+                $checkRepairEntry = "SELECT record_id FROM service WHERE request_id = ?";
+                $checkStmt = mysqli_prepare($con, $checkRepairEntry);
+                mysqli_stmt_bind_param($checkStmt, 's', $requestID);
+                mysqli_stmt_execute($checkStmt);
+                mysqli_stmt_store_result($checkStmt);
+            } while (mysqli_stmt_num_rows($checkStmt) > 0);
+
             $sql1 = "INSERT IGNORE INTO employee (emp_id, name_initials, emp_designation, emp_division) VALUES (?, ?, ?, ?)";
             $stmt1 = mysqli_prepare($con, $sql1);
-            mysqli_stmt_bind_param($stmt1, "ssss", $empID, $empName, $designation, $empDivision);
+            mysqli_stmt_bind_param($stmt1, 'ssss', $empID, $empName, $designation, $empDivision);
 
-            $sql2 = "INSERT INTO service (service, date, emp_id) VALUES (?, ?, ?)";
+            $sql2 = "INSERT INTO service (service, date, emp_id, request_id) VALUES (?, ?, ?, ?)";
             $stmt2 = mysqli_prepare($con, $sql2);
-            mysqli_stmt_bind_param($stmt2, "sss", $serviceTextTrimmed, $date, $empID);
+            mysqli_stmt_bind_param($stmt2, 'ssss', $serviceTextTrimmed, $date, $empID, $requestID);
 
-            // send query to the database to add values and confirm if successful
             $result1 = mysqli_stmt_execute($stmt1);
             $result2 = mysqli_stmt_execute($stmt2);
         }
     }
 
-//    if ($result1 && $result2) {
-//        echo "Entries added!";
-//    } else {
-//        echo "Error: " . mysqli_error($con);
-//    }
-
     if ($result1 && $result2) {
-        // Entries added, trigger SweetAlert2 popup
-        echo "<script type='text/javascript'>
-                Swal.fire({
-                    title: 'Entries added!' +
-                     'Request ID: Request/01/$empID',
-                    icon: 'success',
-                    confirmButtonText: 'Ok'
-                }).then(function() {
-                    // Redirect or perform any other actions after the user clicks 'Ok'
-                    window.location.href = '';
-                });
-             </script>";
+        echo "<script type='text/javascript'>Swal.fire({
+                title: 'Request submitted!',
+                html: 'Use below request ID to view progress.<br>Request ID: <b>$requestID</b>',
+                icon: 'success',
+                confirmButtonText: 'Ok'
+            }).then(function () {
+                window.location.href = '';
+            });
+            </script>";
     }
 
-// close connection
     mysqli_close($con);
 } else {
     exit();
 }
 ?>
+

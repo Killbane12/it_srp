@@ -19,9 +19,9 @@ if (!isset($_SESSION['role']) || $_SESSION['role'] !== 'admin') {
     <meta content="width=device-width, initial-scale=1.0" name="viewport">
 
     <link href="css/report-2.css" rel="stylesheet"/>
-    <link rel="stylesheet" href="css/sweetalert2.css">
-    <script src="js/sweetalert2.all.js"></script>
-    <script src="js/jquery-3.6.0.js"></script>
+    <link rel="stylesheet" href="css/libraries/sweetalert2.css">
+    <script src="js/libraries/sweetalert2.all.js"></script>
+    <script src="js/libraries/jquery-3.6.0.js"></script>
     <script src="js/http_kit.fontawesome.com_9ff8af40aa.js" crossorigin="anonymous"></script>
 </head>
 <header>
