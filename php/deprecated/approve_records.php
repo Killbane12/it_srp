@@ -94,5 +94,5 @@ $result2 = "";
         $result1 = mysqli_stmt_execute($stmt1);
         $result2 = mysqli_stmt_execute($stmt2);
     }
-}
+
 ?>

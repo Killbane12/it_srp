@@ -110,7 +110,7 @@ if (!isset($_SESSION['role']) || $_SESSION['role'] !== 'admin') {
                                 <div class="options_column">
                                     <button class="options"><i class="fa-solid fa-pen-to-square"></i>Update Status</button>
                                     <div class="options_group">
-                                        <button class="options"><i class="fa-solid fa-file"></i>View</button>
+                                        <button class="options" onclick="window.location.href='php/generate_pdf.php?record_id=${item.record_id}'"><i class="fa-solid fa-file"></i>View</button>
                                         <button class="options"><i class="fa-solid fa-print"></i>Print</button>
                                     </div>
                                 </div>
