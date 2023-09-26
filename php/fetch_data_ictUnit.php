@@ -9,7 +9,7 @@ $stmt = $pdo->query("
         (SELECT repair.record_id, 
                 CASE 
                     WHEN repair.device_type IS NOT NULL AND repair.serial_no IS NOT NULL THEN 
-                        CONCAT(repair.issue, '<br/><p><b>Device type:- </b>', repair.device_type, '<br/><b>Serial no:- </b>', repair.serial_no,'<br/><b>Requested by:- </b>', employee.name_initials, ' (',employee.emp_division, ')<br/><b>Request ID:- </b>', repair.request_id, '</p>') 
+                        CONCAT(repair.issue, '<br/><br/><p><b>Device type:- </b>', repair.device_type, '<br/><b>Serial no:- </b>', repair.serial_no,'<br/><b>Requested by:- </b>', employee.name_initials, ' (',employee.emp_division, ')<br/><b>Request ID:- </b>', repair.request_id, '</p>') 
                     ELSE repair.issue 
                 END as service_issue, 
                 repair.date, repair.emp_id, repair.approval_ict_dir, employee.name_initials, employee.emp_division,
@@ -20,7 +20,7 @@ $stmt = $pdo->query("
     
         UNION ALL 
     
-        (SELECT service.record_id, CONCAT(service.service, '<br/><p><b>Requested by:- </b>', employee.name_initials, ' (',employee.emp_division, ')<br/> <b>Request ID:- </b>', service.request_id, '</p>') as service_issue,
+        (SELECT service.record_id, CONCAT(service.service, '<br/><br/><p><b>Requested by:- </b>', employee.name_initials, ' (',employee.emp_division, ')<br/> <b>Request ID:- </b>', service.request_id, '</p>') as service_issue,
         service.date, service.emp_id, service.approval_ict_dir, employee.name_initials, employee.emp_division,
                 'service' as table_source
         FROM service 

@@ -233,5 +233,9 @@ button:hover {
         transition: 0.2s;
     }
 
+    form {
+        max-width: 90%;
+        margin: 50px auto;
+    }
 
 }

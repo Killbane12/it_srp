@@ -1,6 +1,7 @@
 <?php
 
 require_once('libraries/TCPDF/tcpdf.php');
+
 session_start();
 
 if (!isset($_SESSION['role']) || $_SESSION['role'] !== 'admin') {
@@ -14,14 +15,46 @@ $pdo = new PDO("mysql:host=localhost;dbname=ictunitportal", "root", "");
 if (isset($_GET['record_id'])) {
     $recordData = fetchDataForRecord($_GET['record_id']);
     $pdf = new TCPDF(PDF_PAGE_ORIENTATION, PDF_UNIT, PDF_PAGE_FORMAT, true, 'UTF-8', false);
-    $fontname = TCPDF_FONTS::addTTFfont('./libraries/TCPDF/fonts/iskpota.ttf', 'TrueTypeUnicode', '', 32);
-//    $pdf->SetFont('freef', '', 14, true);
+
+    // set document information
+    $pdf->SetCreator(PDF_CREATOR);
+    $pdf->SetAuthor('Nicola Asuni');
+    $pdf->SetTitle('TCPDF Example 002');
+    $pdf->SetSubject('TCPDF Tutorial');
+    $pdf->SetKeywords('TCPDF, PDF, example, test, guide');
+
+    // remove default header/footer
+    $pdf->setPrintHeader(false);
+    $pdf->setPrintFooter(false);
+
+
+    // set default monospaced font
+    $pdf->SetDefaultMonospacedFont(PDF_FONT_MONOSPACED);
+
+    // set margins
+    $pdf->SetMargins(PDF_MARGIN_LEFT, 15, PDF_MARGIN_RIGHT);
+
+//    $fontname = TCPDF_FONTS::addTTFfont('./libraries/TCPDF/fonts/iskpota.ttf', 'TrueTypeUnicode', '', 32);
+     $pdf->SetFont('freeserif', '', 14, true);
     $pdf->AddPage();
-    $pdf->SetFont('freeserif', '', 14, '', true);
+//    $pdf->SetFont($fontname, '', 14, '', true);
 
 
     $html = '<h1 style="text-align: center">Request for IT related repairs and services <a href="http://www.tcpdf.org" style="text-decoration:none;background-color:#CC0000;color:black;">&nbsp;<span style="color:black;">TC</span><span style="color:white;">PDF</span>&nbsp;</a>!</h1>
-    <i>This is the first example of TCPDF library.</i>
+    <table border="0" style="width: 100%">
+    <tbody>
+        <tr style="font-size: small">
+            <td style="width: 8%">To: </td>
+            <td style="width: 65%">Information & Communication Technology Unit</td>
+            <td rowspan="3" style="width: 26%"> <div style="padding: 15px">&nbsp;ICT/01/12/</div></td>
+        </tr>
+        <tr style="font-size: small">
+            <td>From: </td>
+            <td>Director</td>
+        </tr>
+    </tbody>
+    </table>
+    <br><hr>
     <p>This text is printed using the <i>writeHTMLCell()</i> method but you can also use: <i>Multicell(), writeHTML(), Write(), Cell() and Text()</i>.</p>
     <p>Please check the source code documentation and other examples for further information.</p>
     <p style="color:#CC0000;">TO IMPROVE AND EXPAND TCPDF I NEED YOUR SUPPORT, PLEASE <a href="http://sourceforge.net/donate/index.php?group_id=128076">MAKE A DONATION!</a></p>';
@@ -45,7 +78,7 @@ if (isset($_GET['record_id'])) {
     $pdf->Cell(0, 10, '', 0, 1);
 
 
-    $pdf->writeHTMLCell(0, 0, '', '', '‍ෙගදර ගෙදර ග‍ෙදර මව් ඇ ' . $divApproval . ' above ' . $recordData['table_source'] . ' request.', 0, 1, 0, true, '', true);
+    $pdf->writeHTMLCell(0, 0, '', '', '‍ෙගදර ගෙදර ග‍ෙදර මව් ඇ ඒ වි ටි ඤ ඥ ' . $divApproval . ' above ' . $recordData['table_source'] . ' request.', 0, 1, 0, true, '', true);
 
 
     $pdf->Output('record.pdf', 'I');

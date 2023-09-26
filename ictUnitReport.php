@@ -86,7 +86,7 @@ if (!isset($_SESSION['role']) || $_SESSION['role'] !== 'admin') {
 
                         if (approvalState === null) {
                             approvalText = "Not yet approved by the director.";
-                            aprv_clr = "rgba(56,51,51,0.1)";
+                            aprv_clr = "rgba(56,54,51,0.1)";
                         } else if (approvalState === 1) {
                             approvalText = "Approved!";
                             aprv_clr = "#08A80019";

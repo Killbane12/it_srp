@@ -127,7 +127,6 @@ button.options {
     color: #383333;
     border: 1px solid rgba(8, 168, 0, 0.75);
     border-radius: 5px;
-    background-color: #003366;
     background-color: hsla(117, 100%, 33%, 0.1);
 }
 
@@ -148,8 +147,6 @@ i.fa-solid {
     flex-wrap: wrap;
     justify-content: space-around;
 }
-
-
 
 
 /******TABLE STYLES******/
