@@ -31,48 +31,216 @@ if (isset($_GET['record_id'])) {
     // set default monospaced font
     $pdf->SetDefaultMonospacedFont(PDF_FONT_MONOSPACED);
 
+    // set line height
+//    $pdf->setCellHeightRatio(1);
+
     // set margins
-    $pdf->SetMargins(PDF_MARGIN_LEFT, 15, PDF_MARGIN_RIGHT);
+    $pdf->SetMargins(PDF_MARGIN_LEFT, 9, PDF_MARGIN_RIGHT);
 
 //    $fontname = TCPDF_FONTS::addTTFfont('./libraries/TCPDF/fonts/iskpota.ttf', 'TrueTypeUnicode', '', 32);
-     $pdf->SetFont('freeserif', '', 14, true);
+    $pdf->SetFont('freeserif', '', 14, true);
     $pdf->AddPage();
 //    $pdf->SetFont($fontname, '', 14, '', true);
 
-
-    $html = '<h1 style="text-align: center">Request for IT related repairs and services <a href="http://www.tcpdf.org" style="text-decoration:none;background-color:#CC0000;color:black;">&nbsp;<span style="color:black;">TC</span><span style="color:white;">PDF</span>&nbsp;</a>!</h1>
-    <table border="0" style="width: 100%">
-    <tbody>
-        <tr style="font-size: small">
-            <td style="width: 8%">To: </td>
-            <td style="width: 65%">Information & Communication Technology Unit</td>
-            <td rowspan="3" style="width: 26%"> <div style="padding: 15px">&nbsp;ICT/01/12/</div></td>
-        </tr>
-        <tr style="font-size: small">
-            <td>From: </td>
-            <td>Director</td>
-        </tr>
-    </tbody>
-    </table>
-    <br><hr>
-    <p>This text is printed using the <i>writeHTMLCell()</i> method but you can also use: <i>Multicell(), writeHTML(), Write(), Cell() and Text()</i>.</p>
-    <p>Please check the source code documentation and other examples for further information.</p>
-    <p style="color:#CC0000;">TO IMPROVE AND EXPAND TCPDF I NEED YOUR SUPPORT, PLEASE <a href="http://sourceforge.net/donate/index.php?group_id=128076">MAKE A DONATION!</a></p>';
-
-
-    $pdf->Cell(0, 10, 'Service / Issue: ' . $pdf->writeHTMLCell(0, 0, '', '', $html, 0, 1, 0, true, '', true), 0, 1);
-
-
-    $pdf->Cell(0, 10, 'Date: ' . $recordData['date'], 0, 1);
-
+    $repairHTML = 'aaaaaaaa';
+    $serviceHTML = 'bbbbbbbb';
 
     if ($recordData['approval_ict_dir'] === 1) {
         $divApproval = '<b>approve</b> / <s>decline</s> the';
+        $approvalLabel = 'Approved!';
     } else if ($recordData['approval_ict_dir'] === 0) {
         $divApproval = '<s>approve</s> / <b>decline</b> the';
+        $approvalLabel = 'Declined!';
     } else {
         $divApproval = '<i><b>have not yet approved</b></i>';
+        $approvalLabel = '';
     }
+
+    if ($recordData['table_source'] === 'repair') {
+        $serviceType = 'Repair';
+        $deviceType = $recordData['device_type'];
+        $serialNo = $recordData['serial_no'];
+        $description = $repairHTML;
+    } else {
+        $serviceType = 'Service';
+        $deviceType = '[not a repair]';
+        $serialNo = '[not a repair]';
+        $description = $serviceHTML;
+    }
+    $issue = $recordData['issue'];
+    $empName = $recordData['name_initials'];
+    $empDesignation = $recordData['emp_designation'];
+    $date = $recordData['date'];
+
+    $pdf->Image('libraries/TCPDF/images/logo.jpg', 20, 6, 15, 15, 'JPG', '', 'left', true, 270, '', false, false, 0, false, false, false);
+
+    $html = <<<EOD
+    <h1 style="text-align: center">Request for IT related repairs and services </h1>
+<!--    <a href="http://www.tcpdf.org" style="text-decoration:none;background-color:#CC0000;color:black;">&nbsp;<span style="color:black;">TC</span><span style="color:white;">PDF</span>&nbsp;</a>! -->
+    
+    <table border="0" style="width: 100%">
+    <tbody>
+        <tr style="font-size: 12pt">
+            <td style="width: 8%">To: </td>
+            <td style="width: 65%">Information & Communication Technology Unit</td>
+            <td rowspan="2" style="width:26%; text-align:left;"> <div>&nbsp; ICT/01/12/</div></td>
+        </tr>
+        <tr style="font-size: 12pt">
+            <td>From: </td>
+            <td>Director</td>
+        </tr>
+        <tr style="font-size: 12pt">
+            <td> </td>
+            <td><sub>........................................................................................................................................</sub> division</td>
+        </tr>
+        <tr style="font-size: 3pt; line-height: 2">
+            <td></td>
+            <td></td>
+            <td></td>\
+        </tr>
+    </tbody>
+    </table>
+        <hr>
+    
+    
+<!--    <p>This text is printed using the <i>writeHTMLCell()</i> method but you can also use: <i>Multicell(), writeHTML(), Write(), Cell() and Text()</i>.</p>-->
+<!--    <p>Please check the source code documentation and other examples for further information.</p>-->
+<!--    <p style="color:#CC0000;">TO IMPROVE AND EXPAND TCPDF I NEED YOUR SUPPORT, PLEASE <a href="http://sourceforge.net/donate/index.php?group_id=128076">MAKE A DONATION!</a></p>-->
+EOD;
+
+
+    $repairHTML = <<<EOD
+    <table>
+    <tbody>
+        <tr style="font-size: 6pt">
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+        </tr>
+        <tr style="font-size: 13pt;">
+            <td style="width: 3%; line-height:0.5">1) </td>
+            <td style="width: 97%; line-height:0.5" colspan="3">$serviceType Description <br/> </td>
+        </tr>
+        <tr style="font-size: 12pt; line-height:1">
+            <td></td>
+            <td style="line-height:0" colspan="3"><span style="font-size: 10pt">(The relevant service or repair should be completed by the officer and recommended by the Divisional Head.)</span></td>
+        </tr>
+        <tr style="font-size: 12pt; line-height:1">
+            <td> </td>
+            <td colspan="3">Equipment to be repaired: <span style="font-size: 12pt; font-weight: bold;">$deviceType</span>
+            <br><span style="font-size: 10pt; line-height:1.5">(Laptop/Desktop/Printer/etc.)</span></td>
+        </tr>
+        <tr style="font-size: 12pt; line-height:1">
+            <td style="width: 3%"></td>
+            <td colspan="3">Serial number of the Equipment: <span style="font-size: 12pt; font-weight: bold;">$serialNo</span></td>
+        </tr>
+        <tr style="font-size: 12pt; line-height:1">
+            <td></td>
+            <td style="width: 33%;">Issue of the equipment (in brief): </td>
+            <td style="width: 70%;"><span style="font-size: 12pt; font-weight: bold;">&nbsp;$issue &nbsp;</span></td>
+        </tr>
+        <tr style="font-size: 6pt; line-height: 2">
+            <td></td>
+            <td></td>
+            <td></td>
+        </tr>
+        <tr style="font-size: 12pt; line-height:1">
+            <td style="width: 3%"></td>
+            <td style="width: 68%">Requesting officer's name:&nbsp;&nbsp;<span style="font-size: 12pt; font-weight: bold;">&nbsp;$empName &nbsp;</span></td>
+            <td style="width: 30%">Sign: <sub>...................................................</sub></td>
+        </tr>
+        <tr style="font-size: 12pt; line-height:1.5">
+            <td style="width: 3%"></td>
+            <td style="width: 68%">Designation:&nbsp;&nbsp;<span style="font-size: 12pt; font-weight: bold;">&nbsp;$empDesignation &nbsp;</span></td>
+            <td style="width: 30%">Date:&nbsp;&nbsp;<span style="font-size: 12pt; font-weight: bold;">&nbsp;$date&nbsp;</span></td>
+        </tr>
+        <tr style="font-size: 6pt; line-height: 2">
+            <td></td>
+            <td></td>
+            <td></td>
+        </tr>
+        <tr style="font-size: 12pt; line-height:1.3">
+            <td style="width: 3%"></td>
+            <td style="width: 68%">I hereby $divApproval the above $serviceType. </td>
+            <td style="width: 30%">Sign:&nbsp;&nbsp;<span style="font-size: 12pt; font-weight: bold; color: #fff; background-color: #000; ">&nbsp;$approvalLabel&nbsp;</span></td>
+        </tr>
+        <tr style="font-size: 12pt; line-height:1.5">
+            <td style="width: 3%"></td>
+            <td style="width: 68%">Designation:&nbsp;&nbsp;<span style="font-size: 12pt; font-weight: bold;">&nbsp;Director&nbsp;</span></td>
+            <td style="width: 30%">Date:&nbsp;&nbsp;<span style="font-size: 12pt; font-weight: bold;">&nbsp;$date &nbsp;</span></td>
+        </tr>
+    </tbody>
+    </table>
+    <hr>
+EOD;
+
+    $serviceHTML = <<<EOD
+    <table>
+    <tbody>
+        <tr style="font-size: 6pt">
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+        </tr>
+        <tr style="font-size: 13pt;">
+            <td style="width: 3%; line-height:0.5">1) </td>
+            <td style="width: 97%; line-height:0.5" colspan="3">$serviceType Description <br/> </td>
+        </tr>
+        <tr style="font-size: 12pt; line-height:1">
+            <td></td>
+            <td style="line-height:0" colspan="3"><span style="font-size: 10pt">(The relevant service or repair should be completed by the officer and recommended by the Divisional Head.)</span></td>
+        </tr>
+        <tr style="font-size: 12pt; line-height:1">
+            <td></td>
+            <td style="width: 27%;">Service required (in brief): </td>
+            <td style="width: 70%;"><span style="font-size: 12pt; font-weight: bold;">&nbsp;$issue &nbsp;</span></td>
+        </tr>
+        <tr style="font-size: 6pt; line-height: 2">
+            <td></td>
+            <td></td>
+            <td></td>
+        </tr>
+        <tr style="font-size: 12pt; line-height:1">
+            <td style="width: 3%"></td>
+            <td style="width: 68%">Requesting officer's name:&nbsp;&nbsp;<span style="font-size: 12pt; font-weight: bold;">&nbsp;$empName &nbsp;</span></td>
+            <td style="width: 30%">Sign: <sub>...................................................</sub></td>
+        </tr>
+        <tr style="font-size: 12pt; line-height:1.5">
+            <td style="width: 3%"></td>
+            <td style="width: 68%">Designation:&nbsp;&nbsp;<span style="font-size: 12pt; font-weight: bold;">&nbsp;$empDesignation &nbsp;</span></td>
+            <td style="width: 30%">Date:&nbsp;&nbsp;<span style="font-size: 12pt; font-weight: bold;">&nbsp;$date&nbsp;</span></td>
+        </tr>
+        <tr style="font-size: 6pt; line-height: 2">
+            <td></td>
+            <td></td>
+            <td></td>
+        </tr>
+        <tr style="font-size: 12pt; line-height:1.3">
+            <td style="width: 3%"></td>
+            <td style="width: 68%">I hereby $divApproval the above $serviceType. </td>
+            <td style="width: 30%">Sign:&nbsp;&nbsp;<span style="font-size: 12pt; font-weight: bold; color: #fff; background-color: #000; ">&nbsp;$approvalLabel&nbsp;</span></td>
+        </tr>
+        <tr style="font-size: 12pt; line-height:1.5">
+            <td style="width: 3%"></td>
+            <td style="width: 68%">Designation:&nbsp;&nbsp;<span style="font-size: 12pt; font-weight: bold;">&nbsp;Director&nbsp;</span></td>
+            <td style="width: 30%">Date:&nbsp;&nbsp;<span style="font-size: 12pt; font-weight: bold;">&nbsp;$date &nbsp;</span></td>
+        </tr>
+    </tbody>
+    </table>
+    <hr>
+EOD;
+
+
+
+    if ($recordData['table_source'] === 'repair') {
+        $pdf->Cell(0, 10, 'Service / Issue: ' . $pdf->writeHTMLCell(0, 0, '', '', $html . $repairHTML, 0, 1, 0, true, '', true), 0, 1);
+    } else {
+        $pdf->Cell(0, 10, 'Service / Issue: ' . $pdf->writeHTMLCell(0, 0, '', '', $html . $serviceHTML, 0, 1, 0, true, '', true), 0, 1);
+    }
+
+    $pdf->Cell(0, 10, 'Date: ' . $recordData['date'], 0, 1);
 
 
     $pdf->Cell(0, 10, '', 0, 1);
@@ -97,12 +265,16 @@ function fetchDataForRecord($recordId)
                 WHEN repair.device_type IS NOT NULL AND repair.serial_no IS NOT NULL THEN CONCAT(repair.issue, '<br/><p><b>Device type:- </b>', repair.device_type, '<br/><b>Serial no:- </b>', repair.serial_no,'<br/><b>Requested by:- </b>', employee.name_initials, ' (',employee.emp_division, ')<br/><b>Request ID:- </b>', repair.request_id, '</p>') 
                 ELSE repair.issue 
             END as service_issue, 
+            repair.device_type,
+            repair.serial_no,
+            repair.issue,
             repair.date, 
             repair.emp_id, 
             repair.approval_div_dir, 
             repair.approval_ict_dir, 
             employee.name_initials, 
             employee.emp_division,
+            employee.emp_designation,
             'repair' as table_source
         FROM repair  
         JOIN employee ON repair.emp_id = employee.emp_id 
@@ -113,12 +285,16 @@ function fetchDataForRecord($recordId)
         (SELECT 
             service.record_id, 
             CONCAT(service.service, '<br/><p><b>Requested by:- </b>', employee.name_initials, ' (',employee.emp_division, ')<br/> <b>Request ID:- </b>', service.request_id, '</p>') as service_issue, 
+            NULL as device_type,
+            NULL as serial_no,
+            service.service AS issue,
             service.date, 
             service.emp_id, 
             service.approval_div_dir, 
             service.approval_ict_dir, 
             employee.name_initials, 
             employee.emp_division,
+            employee.emp_designation,
             'service' as table_source
         FROM service 
         JOIN employee ON service.emp_id = employee.emp_id 
