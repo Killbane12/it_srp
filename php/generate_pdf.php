@@ -45,17 +45,31 @@ if (isset($_GET['record_id'])) {
     $repairHTML = 'aaaaaaaa';
     $serviceHTML = 'bbbbbbbb';
 
+    // ICT Director's approval
     if ($recordData['approval_ict_dir'] === 1) {
-        $divApproval = '<b>approve</b> / <s>decline</s> the';
-        $approvalLabel = 'Approved!';
+        $ictApproval = '<b>approve</b> / <s>decline</s> the';
+        $ictApprovalLabel = 'Approved!';
     } else if ($recordData['approval_ict_dir'] === 0) {
-        $divApproval = '<s>approve</s> / <b>decline</b> the';
-        $approvalLabel = 'Declined!';
+        $ictApproval = '<s>approve</s> / <b>decline</b> the';
+        $ictApprovalLabel = 'Declined!';
     } else {
-        $divApproval = '<i><b>have not yet approved</b></i>';
-        $approvalLabel = '';
+        $ictApproval = '<i><b>have not yet approved</b></i>';
+        $ictApprovalLabel = '';
     }
 
+    // Divisional Director's approval
+    if ($recordData['approval_div_dir'] === 1) {
+        $divApproval = '<b>approve</b> / <s>decline</s> the';
+        $divApprovalLabel = 'Approved!';
+    } else if ($recordData['approval_div_dir'] === 0) {
+        $divApproval = '<s>approve</s> / <b>decline</b> the';
+        $divApprovalLabel = 'Declined!';
+    } else {
+        $divApproval = '<i><b>have not yet approved</b></i>';
+        $divApprovalLabel = '';
+    }
+
+    // Value assignment based on the service type
     if ($recordData['table_source'] === 'repair') {
         $serviceType = 'Repair';
         $deviceType = $recordData['device_type'];
@@ -74,19 +88,27 @@ if (isset($_GET['record_id'])) {
 
     $pdf->Image('libraries/TCPDF/images/logo.jpg', 20, 6, 15, 15, 'JPG', '', 'left', true, 270, '', false, false, 0, false, false, false);
 
-    $html = <<<EOD
-    <h1 style="text-align: center">Request for IT related repairs and services </h1>
+    $headerHTML = <<<EOD
+    <h1 style="text-align: center"> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Request for IT related repairs and services </h1>
 <!--    <a href="http://www.tcpdf.org" style="text-decoration:none;background-color:#CC0000;color:black;">&nbsp;<span style="color:black;">TC</span><span style="color:white;">PDF</span>&nbsp;</a>! -->
     
-    <table border="0" style="width: 100%">
+    <style>
+        table.header {
+            width: 90%;
+            display: flex;
+            flex-direction: row;
+            align-content: center;
+        }
+    </style>
+    <table class="header" border="0" style="width: 100%">
     <tbody>
         <tr style="font-size: 12pt">
-            <td style="width: 8%">To: </td>
+            <td style="width: 8%">To : </td>
             <td style="width: 65%">Information & Communication Technology Unit</td>
             <td rowspan="2" style="width:26%; text-align:left;"> <div>&nbsp; ICT/01/12/</div></td>
         </tr>
         <tr style="font-size: 12pt">
-            <td>From: </td>
+            <td>From : </td>
             <td>Director</td>
         </tr>
         <tr style="font-size: 12pt">
@@ -128,16 +150,16 @@ EOD;
         </tr>
         <tr style="font-size: 12pt; line-height:1">
             <td> </td>
-            <td colspan="3">Equipment to be repaired: <span style="font-size: 12pt; font-weight: bold;">$deviceType</span>
+            <td colspan="3">Equipment to be repaired :&nbsp;&nbsp;<span style="font-size: 12pt; font-weight: bold;">&nbsp;$deviceType&nbsp;</span>
             <br><span style="font-size: 10pt; line-height:1.5">(Laptop/Desktop/Printer/etc.)</span></td>
         </tr>
         <tr style="font-size: 12pt; line-height:1">
             <td style="width: 3%"></td>
-            <td colspan="3">Serial number of the Equipment: <span style="font-size: 12pt; font-weight: bold;">$serialNo</span></td>
+            <td colspan="3">Serial number of the Equipment :&nbsp;&nbsp;<span style="font-size: 12pt; font-weight: bold;">&nbsp;$serialNo&nbsp;</span></td>
         </tr>
         <tr style="font-size: 12pt; line-height:1">
             <td></td>
-            <td style="width: 33%;">Issue of the equipment (in brief): </td>
+            <td style="width: 33%;">Issue of the equipment (in brief) : </td>
             <td style="width: 70%;"><span style="font-size: 12pt; font-weight: bold;">&nbsp;$issue &nbsp;</span></td>
         </tr>
         <tr style="font-size: 6pt; line-height: 2">
@@ -147,13 +169,13 @@ EOD;
         </tr>
         <tr style="font-size: 12pt; line-height:1">
             <td style="width: 3%"></td>
-            <td style="width: 68%">Requesting officer's name:&nbsp;&nbsp;<span style="font-size: 12pt; font-weight: bold;">&nbsp;$empName &nbsp;</span></td>
-            <td style="width: 30%">Sign: <sub>...................................................</sub></td>
+            <td style="width: 68%">Requesting officer's name :&nbsp;&nbsp;<span style="font-size: 12pt; font-weight: bold;">&nbsp;$empName &nbsp;</span></td>
+            <td style="width: 30%">Sign : <sub>...................................................</sub></td>
         </tr>
         <tr style="font-size: 12pt; line-height:1.5">
             <td style="width: 3%"></td>
-            <td style="width: 68%">Designation:&nbsp;&nbsp;<span style="font-size: 12pt; font-weight: bold;">&nbsp;$empDesignation &nbsp;</span></td>
-            <td style="width: 30%">Date:&nbsp;&nbsp;<span style="font-size: 12pt; font-weight: bold;">&nbsp;$date&nbsp;</span></td>
+            <td style="width: 68%">Designation :&nbsp;&nbsp;<span style="font-size: 12pt; font-weight: bold;">&nbsp;$empDesignation &nbsp;</span></td>
+            <td style="width: 30%">Date :&nbsp;&nbsp;<span style="font-size: 12pt; font-weight: bold;">&nbsp;$date&nbsp;</span></td>
         </tr>
         <tr style="font-size: 6pt; line-height: 2">
             <td></td>
@@ -163,12 +185,12 @@ EOD;
         <tr style="font-size: 12pt; line-height:1.3">
             <td style="width: 3%"></td>
             <td style="width: 68%">I hereby $divApproval the above $serviceType. </td>
-            <td style="width: 30%">Sign:&nbsp;&nbsp;<span style="font-size: 12pt; font-weight: bold; color: #fff; background-color: #000; ">&nbsp;$approvalLabel&nbsp;</span></td>
+            <td style="width: 30%">Sign :&nbsp;&nbsp;<span style="font-size: 12pt; font-weight: bold; color: #fff; background-color: #000; ">&nbsp;$divApprovalLabel&nbsp;</span></td>
         </tr>
         <tr style="font-size: 12pt; line-height:1.5">
             <td style="width: 3%"></td>
-            <td style="width: 68%">Designation:&nbsp;&nbsp;<span style="font-size: 12pt; font-weight: bold;">&nbsp;Director&nbsp;</span></td>
-            <td style="width: 30%">Date:&nbsp;&nbsp;<span style="font-size: 12pt; font-weight: bold;">&nbsp;$date &nbsp;</span></td>
+            <td style="width: 68%">Designation :&nbsp;&nbsp;<span style="font-size: 12pt; font-weight: bold;">&nbsp;Director&nbsp;</span></td>
+            <td style="width: 30%">Date :&nbsp;&nbsp;<span style="font-size: 12pt; font-weight: bold;">&nbsp;$date &nbsp;</span></td>
         </tr>
     </tbody>
     </table>
@@ -204,13 +226,13 @@ EOD;
         </tr>
         <tr style="font-size: 12pt; line-height:1">
             <td style="width: 3%"></td>
-            <td style="width: 68%">Requesting officer's name:&nbsp;&nbsp;<span style="font-size: 12pt; font-weight: bold;">&nbsp;$empName &nbsp;</span></td>
-            <td style="width: 30%">Sign: <sub>...................................................</sub></td>
+            <td style="width: 68%">Requesting officer's name :&nbsp;&nbsp;<span style="font-size: 12pt; font-weight: bold;">&nbsp;$empName &nbsp;</span></td>
+            <td style="width: 30%">Sign : <sub>...................................................</sub></td>
         </tr>
         <tr style="font-size: 12pt; line-height:1.5">
             <td style="width: 3%"></td>
-            <td style="width: 68%">Designation:&nbsp;&nbsp;<span style="font-size: 12pt; font-weight: bold;">&nbsp;$empDesignation &nbsp;</span></td>
-            <td style="width: 30%">Date:&nbsp;&nbsp;<span style="font-size: 12pt; font-weight: bold;">&nbsp;$date&nbsp;</span></td>
+            <td style="width: 68%">Designation :&nbsp;&nbsp;<span style="font-size: 12pt; font-weight: bold;">&nbsp;$empDesignation &nbsp;</span></td>
+            <td style="width: 30%">Date :&nbsp;&nbsp;<span style="font-size: 12pt; font-weight: bold;">&nbsp;$date&nbsp;</span></td>
         </tr>
         <tr style="font-size: 6pt; line-height: 2">
             <td></td>
@@ -220,12 +242,54 @@ EOD;
         <tr style="font-size: 12pt; line-height:1.3">
             <td style="width: 3%"></td>
             <td style="width: 68%">I hereby $divApproval the above $serviceType. </td>
-            <td style="width: 30%">Sign:&nbsp;&nbsp;<span style="font-size: 12pt; font-weight: bold; color: #fff; background-color: #000; ">&nbsp;$approvalLabel&nbsp;</span></td>
+            <td style="width: 30%">Sign :&nbsp;&nbsp;<span style="font-size: 12pt; font-weight: bold; color: #fff; background-color: #000; ">&nbsp;$divApprovalLabel&nbsp;</span></td>
         </tr>
         <tr style="font-size: 12pt; line-height:1.5">
             <td style="width: 3%"></td>
-            <td style="width: 68%">Designation:&nbsp;&nbsp;<span style="font-size: 12pt; font-weight: bold;">&nbsp;Director&nbsp;</span></td>
-            <td style="width: 30%">Date:&nbsp;&nbsp;<span style="font-size: 12pt; font-weight: bold;">&nbsp;$date &nbsp;</span></td>
+            <td style="width: 68%">Designation :&nbsp;&nbsp;<span style="font-size: 12pt; font-weight: bold;">&nbsp;Director&nbsp;</span></td>
+            <td style="width: 30%">Date :&nbsp;&nbsp;<span style="font-size: 12pt; font-weight: bold;">&nbsp;$date &nbsp;</span></td>
+        </tr>
+    </tbody>
+    </table>
+    <hr>
+EOD;
+
+    $ictDirector = <<<EOD
+    <table>
+    <tbody>
+        <tr style="font-size: 6pt">
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+        </tr>
+        <tr style="font-size: 13pt;">
+            <td style="width: 3%; line-height:0.5">2) </td>
+            <td style="width: 97%; line-height:0.5" colspan="3">Information and Communication Technology Officer<br/></td>
+        </tr>
+        <tr style="font-size: 12pt; line-height:1">
+            <td></td>
+            <td style="width: 97%;">Please arrange for the above $serviceType to be carried out. </td>
+        </tr>
+        <tr style="font-size: 6pt; line-height: 2">
+            <td></td>
+            <td></td>
+            <td></td>
+        </tr>
+        <tr style="font-size: 6pt; line-height: 2">
+            <td></td>
+            <td></td>
+            <td></td>
+        </tr>
+        <tr style="font-size: 12pt; line-height:1">
+            <td style="width: 3%"></td>
+            <td style="width: 68%"><sub>.......................................................................................................</sub></td>
+            <td style="width: 30%">Date :&nbsp;&nbsp;<span style="font-size: 12pt; font-weight: bold;">&nbsp;$date&nbsp;</span></td>
+        </tr>
+        <tr style="font-size: 12pt; line-height:1.5">
+            <td style="width: 3%"></td>
+            <td style="width: 68%">Director&nbsp;<span style="font-size: 11pt;">(Education Training and Research)</span></td>
+            <td style="width: 30%">Sign :&nbsp;&nbsp;<span style="font-size: 12pt; font-weight: bold; color: #fff; background-color: #000; ">&nbsp;$ictApprovalLabel&nbsp;</span></td>
         </tr>
     </tbody>
     </table>
@@ -233,12 +297,12 @@ EOD;
 EOD;
 
 
-
     if ($recordData['table_source'] === 'repair') {
-        $pdf->Cell(0, 10, 'Service / Issue: ' . $pdf->writeHTMLCell(0, 0, '', '', $html . $repairHTML, 0, 1, 0, true, '', true), 0, 1);
+        $pdf->writeHTMLCell(0, 0, '', '', $headerHTML . $repairHTML . $ictDirector, 0, 1, 0, true, '', true);
     } else {
-        $pdf->Cell(0, 10, 'Service / Issue: ' . $pdf->writeHTMLCell(0, 0, '', '', $html . $serviceHTML, 0, 1, 0, true, '', true), 0, 1);
+        $pdf->writeHTMLCell(0, 0, '', '', $headerHTML . $serviceHTML . $ictDirector, 0, 1, 0, true, '', true);
     }
+
 
     $pdf->Cell(0, 10, 'Date: ' . $recordData['date'], 0, 1);
 
@@ -246,7 +310,7 @@ EOD;
     $pdf->Cell(0, 10, '', 0, 1);
 
 
-    $pdf->writeHTMLCell(0, 0, '', '', '‍ෙගදර ගෙදර ග‍ෙදර මව් ඇ ඒ වි ටි ඤ ඥ ' . $divApproval . ' above ' . $recordData['table_source'] . ' request.', 0, 1, 0, true, '', true);
+//    $pdf->writeHTMLCell(0, 0, '', '', '‍ෙගදර ගෙදර ග‍ෙදර මව් ඇ ඒ වි ටි ඤ ඥ ' . $divApproval . ' above ' . $recordData['table_source'] . ' request.', 0, 1, 0, true, '', true);
 
 
     $pdf->Output('record.pdf', 'I');
