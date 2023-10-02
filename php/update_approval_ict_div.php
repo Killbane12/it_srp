@@ -1,4 +1,7 @@
 <?php
+
+$date = date('Y-m-d');
+
 // Assuming you have already established a database connection
 $pdo = new PDO("mysql:host=localhost;dbname=ictunitportal", "root", "");
 
@@ -15,9 +18,10 @@ if (isset($_POST['record_id']) && isset($_POST['action']) && isset($_POST['table
     $approvalValue = ($action === 'approve') ? 1 : 0;
 
     // Update the database using prepared statements
-    $stmt = $pdo->prepare("UPDATE $tableName SET approval_ict_dir = :approval_value WHERE record_id = :record_id");
+    $stmt = $pdo->prepare("UPDATE $tableName SET approval_ict_dir = :approval_value, ict_dir_approval_date = :ict_approval_date WHERE record_id = :record_id");
     $stmt->bindParam(':record_id', $recordId, PDO::PARAM_INT);
     $stmt->bindParam(':approval_value', $approvalValue, PDO::PARAM_INT);
+    $stmt->bindParam(':ict_approval_date', $date, PDO::PARAM_STR);
 
     // Execute the update
     if ($stmt->execute()) {

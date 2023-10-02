@@ -47,26 +47,32 @@ if (isset($_GET['record_id'])) {
 
     // ICT Director's approval
     if ($recordData['approval_ict_dir'] === 1) {
-        $ictApproval = '<b>approve</b> / <s>decline</s> the';
+        $ictApproval = '<b>arrange</b> / <s>do not arrange</s>';
         $ictApprovalLabel = 'APPROVE';
+        $ictApprovalDate = $recordData['ict_dir_approval_date'];
     } else if ($recordData['approval_ict_dir'] === 0) {
-        $ictApproval = '<s>approve</s> / <b>decline</b> the';
+        $ictApproval = '<s>arrange</s> / <b>do not arrange</b>';
         $ictApprovalLabel = 'DECLINE';
+        $ictApprovalDate = $recordData['ict_dir_approval_date'];
     } else {
-        $ictApproval = '<i><b>have not yet approved</b></i>';
+        $ictApproval = '<i><b>do not yet arrange</b></i>';
         $ictApprovalLabel = '';
+        $ictApprovalDate = '';
     }
 
     // Divisional Director's approval
     if ($recordData['approval_div_dir'] === 1) {
         $divApproval = '<b>approve</b> / <s>decline</s> the';
         $divApprovalLabel = 'APPROVE';
+        $divApprovalDate = $recordData['div_dir_approval_date'];
     } else if ($recordData['approval_div_dir'] === 0) {
         $divApproval = '<s>approve</s> / <b>decline</b> the';
         $divApprovalLabel = 'DECLINE';
+        $divApprovalDate = $recordData['div_dir_approval_date'];
     } else {
         $divApproval = '<i><b>have not yet approved</b></i>';
         $divApprovalLabel = '';
+        $divApprovalDate = '';
     }
 
     // Value assignment based on the service type
@@ -86,10 +92,10 @@ if (isset($_GET['record_id'])) {
     $empDesignation = $recordData['emp_designation'];
     $date = $recordData['date'];
 
-    $pdf->Image('libraries/TCPDF/images/logo.jpg', 24, 5, 15, 15, 'JPG', '', 'left', true, 270, '', false, false, 0, false, false, false);
+    $pdf->Image('libraries/TCPDF/images/logo.jpg', 27, 6, 13, 13, 'JPG', '', 'left', true, 270, '', false, false, 0, false, false, false);
 
     $headerHTML_0 = <<<EOD
-    <h1 style="text-align: center"> &nbsp;&nbsp;&nbsp;Request for IT related repairs and services </h1>
+    <h1 style="text-align: center"> &nbsp;&nbsp;&nbsp;&nbsp;Request for IT related repairs and services </h1>
 <!--    <a href="http://www.tcpdf.org" style="text-decoration:none;background-color:#CC0000;color:black;">&nbsp;<span style="color:black;">TC</span><span style="color:white;">PDF</span>&nbsp;</a>! -->
     
     <style>
@@ -165,7 +171,7 @@ EOD;
             <td style="width: 33%;">Issue of the equipment (in brief) : </td>
             <td style="width: 70%;"><span style="font-size: 12pt; font-weight: bold;">&nbsp;$issue &nbsp;</span></td>
         </tr>
-        <tr style="font-size: 6pt; line-height: 2">
+        <tr style="font-size: 6pt; line-height: 1">
             <td></td>
             <td></td>
             <td></td>
@@ -173,7 +179,7 @@ EOD;
         <tr style="font-size: 12pt; line-height:1">
             <td style="width: 3%"></td>
             <td style="width: 65%">Requesting officer's name :&nbsp;&nbsp;<span style="font-size: 12pt; font-weight: bold;">&nbsp;$empName &nbsp;</span></td>
-            <td style="width: 30%">Sign : <sub>..........................................................</sub></td>
+            <td style="width: 30%">Sign&nbsp;&nbsp;  : <sub>........................................................</sub></td>
         </tr>
         <tr style="font-size: 12pt; line-height:1.5">
             <td style="width: 3%"></td>
@@ -193,7 +199,7 @@ EOD;
         <tr style="font-size: 12pt; line-height:1.5">
             <td style="width: 3%"></td>
             <td style="width: 65%">Designation :&nbsp;&nbsp;<span style="font-size: 12pt; font-weight: bold;">&nbsp;Director&nbsp;</span></td>
-            <td style="width: 30%">Date&nbsp;&nbsp; : &nbsp;<span style="font-size: 12pt; font-weight: bold;">&nbsp;$date &nbsp;</span></td>
+            <td style="width: 30%">Date&nbsp;&nbsp; : &nbsp;<span style="font-size: 12pt; font-weight: bold;">&nbsp;$divApprovalDate &nbsp;</span></td>
         </tr>
     </tbody>
     </table>
@@ -251,7 +257,7 @@ EOD;
         <tr style="font-size: 12pt; line-height:1.5">
             <td style="width: 3%"></td>
             <td style="width: 65%">Designation :&nbsp;&nbsp;<span style="font-size: 12pt; font-weight: bold;">&nbsp;Director&nbsp;</span></td>
-            <td style="width: 30%">Date&nbsp;&nbsp; : &nbsp;<span style="font-size: 12pt; font-weight: bold;">&nbsp;$date &nbsp;</span></td>
+            <td style="width: 30%">Date&nbsp;&nbsp; : &nbsp;<span style="font-size: 12pt; font-weight: bold;">&nbsp;$divApprovalDate &nbsp;</span></td>
         </tr>
     </tbody>
     </table>
@@ -274,27 +280,22 @@ EOD;
         </tr>
         <tr style="font-size: 12pt; line-height:1">
             <td></td>
-            <td style="width: 97%;">Please arrange for the above $serviceType to be carried out. </td>
+            <td style="width: 97%;">Please $ictApproval for the above $serviceType to be carried out. </td>
         </tr>
-        <tr style="font-size: 6pt; line-height: 2">
-            <td></td>
-            <td></td>
-            <td></td>
-        </tr>
-        <tr style="font-size: 6pt; line-height: 2">
+        <tr style="font-size: 6pt; line-height: 3">
             <td></td>
             <td></td>
             <td></td>
         </tr>
-        <tr style="font-size: 12pt; line-height:1">
+        <tr style="font-size: 12pt; line-height:1.3">
             <td style="width: 3%"></td>
-            <td style="width: 65%"><sub>..................................................................................................</sub></td>
+            <td style="width: 65%">Director&nbsp;</td>
             <td style="width: 30%">Status :&nbsp;&nbsp;<span style="font-size: 12pt; font-weight: bold; color: #fff; background-color: #000; ">&nbsp;$ictApprovalLabel&nbsp;</span></td>
         </tr>
         <tr style="font-size: 12pt; line-height:1.5">
             <td style="width: 3%"></td>
-            <td style="width: 65%">Director&nbsp;<span style="font-size: 11pt;">(Education Training and Research)</span></td>
-            <td style="width: 30%">Date&nbsp;&nbsp; : &nbsp;<span style="font-size: 12pt; font-weight: bold;">&nbsp;$date&nbsp;</span></td>
+            <td style="width: 65%"><span style="font-size: 11pt; line-height: 0">(Education Training and Research)</span></td>
+            <td style="width: 30%">Date&nbsp;&nbsp; : &nbsp;<span style="font-size: 12pt; font-weight: bold;">&nbsp;$ictApprovalLabel&nbsp;</span></td>
         </tr>
     </tbody>
     </table>
@@ -343,7 +344,7 @@ EOD;
             <td style="width: 65%">Recommendation :&nbsp;&nbsp;<span style="font-size: 12pt; font-weight: bold;">&nbsp;Replace PSU (dummy)&nbsp;</span></td>
             <td style="width: 30%"></td>
         </tr>
-        <tr style="font-size: 6pt; line-height: 2">
+        <tr style="font-size: 6pt; line-height: 1">
             <td></td>
             <td></td>
             <td></td>
@@ -354,20 +355,20 @@ EOD;
             &nbsp;</span></td>
             <td></td>
         </tr>
-        <tr style="font-size: 6pt; line-height: 1">
+        <tr style="font-size: 6pt; line-height: 2">
             <td></td>
             <td></td>
             <td></td>
         </tr>
-        <tr style="font-size: 12pt; line-height:1">
+        <tr style="font-size: 12pt; line-height:1.3">
             <td style="width: 3%"></td>
-            <td style="width: 65%"><sub>...............................................................................................................................</sub></td>
+            <td style="width: 65%"><sub>................................................................................................................................</sub></td>
             <td style="width: 30%">Sign :&nbsp;<sub>..........................................................</sub></td>
         </tr>
         <tr style="font-size: 12pt; line-height:1.5">
             <td style="width: 3%"></td>
             <td style="width: 65%">Information and Communication Technology Officer</td>
-            <td style="width: 30%">Date :&nbsp;&nbsp;<span style="font-size: 12pt; font-weight: bold;">&nbsp;$date&nbsp;</span></td>
+            <td style="width: 30%">Date :&nbsp;<sub>..........................................................</sub></td>
         </tr>
     </tbody>
     </table>
@@ -393,12 +394,7 @@ EOD;
             <td style="width: 95%">The accessories required for this repair are recommended and requested to be provided.&nbsp;&nbsp;</td>
             <td></td>
         </tr>
-        <tr style="font-size: 6pt; line-height: 1">
-            <td></td>
-            <td><span style="font-size: 12pt; font-weight: bold;">&nbsp;&nbsp;$empName&nbsp;</span></td>
-            <td></td>
-        </tr>
-        <tr style="font-size: 6pt; line-height: 1">
+        <tr style="font-size: 6pt; line-height: 3">
             <td></td>
             <td></td>
             <td></td>
@@ -407,15 +403,15 @@ EOD;
             <td style="width: 3%"></td>
             <td style="width: 65%"><sub>...............................................................................................................................</sub></td>
         </tr>
-        <tr style="font-size: 12pt; line-height:1.5">
+        <tr style="font-size: 12pt; line-height:1.3">
             <td style="width: 3%"></td>
             <td style="width: 65%">Director</td>
             <td style="width: 30%">Seal&nbsp; : <sub>..........................................................</sub></td>
         </tr>
-        <tr style="font-size: 12pt; line-height:1">
+        <tr style="font-size: 12pt; line-height:1.5">
             <td style="width: 3%"></td>
             <td style="width: 65%"><sub>...............................................................................................................................</sub>&nbsp;division</td>
-            <td style="width: 30%">Date : &nbsp;<span style="font-size: 12pt; font-weight: bold;">&nbsp;$date&nbsp;</span></td>
+            <td style="width: 30%">Date :&nbsp;<sub>..........................................................</sub></td>
         </tr>
         <tr style="font-size: 6pt; line-height: 0.9">
             <td></td>
@@ -438,7 +434,7 @@ EOD;
             <td></td>
         </tr>
         <tr style="font-size: 13pt;">
-            <td style="width: 3%; line-height:0.5">3) </td>
+            <td style="width: 3%; line-height:0.5">5) </td>
             <td style="width: 97%; line-height:0.5" colspan="3">Completion<br/> </td>
         </tr>
         <tr style="font-size: 12pt; line-height:1.1">
@@ -449,14 +445,14 @@ EOD;
             <td style="width: 3%"></td>
             <td colspan="3">The relevant $serviceType was carried out by the Information and Communication Technology Unit.</td>
         </tr>
-        <tr style="font-size: 6pt; line-height: 2">
+        <tr style="font-size: 6pt; line-height: 3">
             <td></td>
             <td></td>
             <td></td>
         </tr>
         <tr style="font-size: 12pt; line-height:1">
             <td style="width: 3%"></td>
-            <td style="width: 65%"><sub>...............................................................................................................................</sub></td>
+            <td style="width: 65%"><sub>.....................................................................................</sub></td>
             <td style="width: 30%">Date :&nbsp;<sub>..........................................................</sub></td>
         </tr>
         <tr style="font-size: 12pt; line-height:1.5">
@@ -511,7 +507,9 @@ function fetchDataForRecord($recordId)
             repair.date, 
             repair.emp_id, 
             repair.approval_div_dir, 
+            repair.div_dir_approval_date, 
             repair.approval_ict_dir, 
+            repair.ict_dir_approval_date, 
             employee.name_initials, 
             employee.emp_division,
             employee.emp_designation,
@@ -531,7 +529,9 @@ function fetchDataForRecord($recordId)
             service.date, 
             service.emp_id, 
             service.approval_div_dir, 
+            service.div_dir_approval_date, 
             service.approval_ict_dir, 
+            service.ict_dir_approval_date, 
             employee.name_initials, 
             employee.emp_division,
             employee.emp_designation,
