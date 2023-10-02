@@ -95,7 +95,7 @@ if (isset($_GET['record_id'])) {
     $pdf->Image('libraries/TCPDF/images/logo.jpg', 27, 6, 13, 13, 'JPG', '', 'left', true, 270, '', false, false, 0, false, false, false);
 
     $headerHTML_0 = <<<EOD
-    <h1 style="text-align: center"> &nbsp;&nbsp;&nbsp;&nbsp;Request for IT related repairs and services </h1>
+    <h1 style="text-align: center"> &nbsp;&nbsp;&nbsp;&nbsp;Request for IT Related Repairs and Services </h1>
 <!--    <a href="http://www.tcpdf.org" style="text-decoration:none;background-color:#CC0000;color:black;">&nbsp;<span style="color:black;">TC</span><span style="color:white;">PDF</span>&nbsp;</a>! -->
     
     <style>
@@ -295,7 +295,7 @@ EOD;
         <tr style="font-size: 12pt; line-height:1.5">
             <td style="width: 3%"></td>
             <td style="width: 65%"><span style="font-size: 11pt; line-height: 0">(Education Training and Research)</span></td>
-            <td style="width: 30%">Date&nbsp;&nbsp; : &nbsp;<span style="font-size: 12pt; font-weight: bold;">&nbsp;$ictApprovalLabel&nbsp;</span></td>
+            <td style="width: 30%">Date&nbsp;&nbsp; : &nbsp;<span style="font-size: 12pt; font-weight: bold;">&nbsp;$ictApprovalDate&nbsp;</span></td>
         </tr>
     </tbody>
     </table>
