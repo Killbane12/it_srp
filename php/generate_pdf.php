@@ -471,6 +471,7 @@ EOD;
 EOD;
 
 
+    $ictDirector_2 = utf8_decode($ictDirector_2);
 
     if ($recordData['table_source'] === 'repair') {
         $pdf->writeHTMLCell(0, 0, '', '', $headerHTML_0 . $repairHTML_1 . $ictDirector_2 . $ictUnit_3 . $accDiv_4 . $completion_5, 0, 1, 0, true, '', true);

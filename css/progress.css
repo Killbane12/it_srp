@@ -55,6 +55,7 @@ h1.title {
     padding: 40px 40px;
     border-radius: 20px;
     background-color: white;
+    transition: 0.2s;
 }
 
 form.search_form {
@@ -63,6 +64,7 @@ form.search_form {
     flex-wrap: wrap;
     justify-content: space-evenly;
     min-width: 260px;
+    transition: 0.2s;
 }
 
 .input_section {
@@ -103,10 +105,37 @@ button:hover {
     background-color: #555;
 }
 
+.labels {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    width: 105%;
+    justify-content: space-evenly;
+    padding-left: 5%;
+}
 
-/* Step Progress Items */
-/*===========*/
+.lable_table {
+    width: 100%;
+    display: none;
+    margin-top: 30px;
+}
 
+.left, .right {
+    font-weight: 600;
+    width: 50%;
+}
+
+.label {
+}
+
+.value {
+    font-weight: 400;
+}
+
+td.empty_table {
+    line-height: 500%;
+    text-align: center;
+}
 
 .progress_section {
     display: flex;
@@ -115,15 +144,28 @@ button:hover {
     flex-wrap: wrap;
     justify-content: space-around;
     width: 100%;
+    transition: 0.2s;
 }
+
+.progress_steps {
+    display: none;
+}
+
+
+
+
+/* Step Progress Items */
+/*===========*/
+
 
 ul.nav.nav-pills {
     width: 1024px;
-    margin-top: 50px;
+    margin-top: 25px;
 }
 
 li.nav-item {
     margin: 20px auto;
+    height: 250px;
 }
 
 
@@ -157,6 +199,11 @@ li.nav-item {
     text-decoration: none;
     border-radius: 50%;
     background-color: #ffffff;
+}
+.declined {
+    z-index: 2;
+    color: #fff;
+    background-color: rgb(231, 33, 33); /* Green color for completed steps */
 }
 
 .completed {
@@ -218,6 +265,58 @@ li.nav-item {
 }
 
 
+
+
+@media (max-width: 1360px) {
+    .card-content {
+        max-width: 83%;
+        transition: 0.2s;
+    }
+}
+
+@media (max-width: 1300px) {
+    .card-content {
+        max-width: 85%;
+        transition: 0.2s;
+    }
+}
+
+@media (max-width: 1250px) {
+    .card-content {
+        max-width: 87.5%;
+        transition: 0.2s;
+    }
+}
+
+@media (max-width: 1200px) {
+    .card-content {
+        max-width: 90%;
+        transition: 0.2s;
+    }
+}
+
+@media (max-width: 1150px) {
+    .card-content {
+        max-width: 94%;
+        transition: 0.2s;
+    }
+}
+
+@media (max-width: 1100px) {
+    .card-content {
+        max-width: 97%;
+        transition: 0.2s;
+    }
+}
+
+@media (max-width: 1024px) {
+    .card-content {
+        max-width: 99%;
+        align-items: center;
+        transition: 0.2s;
+    }
+}
+
 @media (max-width: 600px) {
     button {
         max-width: 300px;
@@ -233,6 +332,6 @@ li.nav-item {
         flex-direction: column;
         flex-wrap: wrap;
     }
-
 }
+
 

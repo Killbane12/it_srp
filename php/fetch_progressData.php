@@ -3,36 +3,79 @@
 session_start();
 $pdo = new PDO("mysql:host=localhost;dbname=ictunitportal", "root", "");
 
-// Check if the user is logged in and has a division assigned
-if (true) {
-    $stmt = $pdo->query("
-        (SELECT repair.record_id, 
-                CASE 
-                    WHEN repair.device_type IS NOT NULL AND repair.serial_no IS NOT NULL THEN 
-                        CONCAT(repair.issue, '<br/><p><b>Device type:- </b>', repair.device_type, '<br/><b>Serial no:- </b>', repair.serial_no,'</p>') 
-                    ELSE repair.issue 
-                END as service_issue, 
-                repair.date, repair.emp_id, repair.approval_div_dir, employee.name_initials, employee.emp_division,
-                'repair' as table_source
-        FROM repair 
-        JOIN employee ON repair.emp_id = employee.emp_id 
-        WHERE repair.approval_div_dir = 1 AND repair.approval_ict_dir IS NULL) 
-    
-        UNION ALL 
-    
-        (SELECT service.record_id, service.service as service_issue, service.date, service.emp_id, service.approval_div_dir, employee.name_initials, employee.emp_division,
-                'service' as table_source
-        FROM service 
-        JOIN employee ON service.emp_id = employee.emp_id 
-        WHERE service.approval_div_dir = 1 AND service.approval_ict_dir IS NULL) 
-    
-        ORDER BY date");
+if (isset($_GET['request_id'])) {
+    $requestId = $_GET['request_id'];
+    $tableSource = $_GET['table_Source'];
 
-    $data = array();
-    while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
-        $data[] = $row;
+    if ($tableSource === 'repair') {
+
+        $stmt = $pdo->prepare("
+        SELECT 
+            repair.record_id, 
+            repair.device_type, 
+            repair.serial_no, 
+            repair.issue as service_issue, 
+            repair.date, 
+            repair.emp_id, 
+            repair.request_id, 
+            repair.approval_div_dir, 
+            repair.div_dir_approval_date, 
+            repair.approval_ict_dir, 
+            repair.ict_dir_approval_date, 
+            employee.name_initials, 
+            employee.emp_division, 
+            employee.emp_designation, 
+            'repair' as table_source 
+        FROM 
+            repair 
+            JOIN employee ON repair.emp_id = employee.emp_id 
+        WHERE 
+            repair.request_id = :request_id");
+
+        // Bind the request ID parameter
+        $stmt->bindParam(':request_id', $requestId, PDO::PARAM_INT);
+
+        if ($stmt->execute()) {
+            $data = $stmt->fetch(PDO::FETCH_ASSOC);
+            echo json_encode($data);
+        } else {
+            echo json_encode(array());
+            echo "error";
+        }
     }
-    echo json_encode($data);
+    else {
+        $stmt = $pdo->prepare("
+        SELECT  
+            service.record_id , 
+            service.service as service_issue, 
+            service.date, 
+            service.emp_id, 
+            service.request_id,
+            service.approval_div_dir, 
+            service.div_dir_approval_date, 
+            service.approval_ict_dir, 
+            service.ict_dir_approval_date, 
+            employee.name_initials, 
+            employee.emp_division,
+            employee.emp_designation,
+            'service' as table_source 
+        FROM 
+            repair 
+            JOIN employee ON repair.emp_id = employee.emp_id 
+        WHERE 
+            repair.request_id = :request_id");
+
+        // Bind the request ID parameter
+        $stmt->bindParam(':request_id', $requestId, PDO::PARAM_INT);
+
+        if ($stmt->execute()) {
+            $data = $stmt->fetch(PDO::FETCH_ASSOC);
+            echo json_encode($data);
+        } else {
+            echo json_encode(array());
+            echo "error";
+        }
+    }
 } else {
     echo json_encode(array()); // Return an empty JSON array if the user is not authorized
     echo "error";

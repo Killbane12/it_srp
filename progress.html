@@ -32,78 +32,99 @@
     <h1 class="title">View Progress</h1>
 </div>
 
-<div class="card-content">
-    <form action="?" class="search_form" method="GET">
+<div class="card-content" >
+    <form action="#" class="search_form">
         <div class="input_section">
             <label for="searchInput">Search:</label>
-            <input id="searchInput" name="search_input" placeholder="Enter request ID" type="text">
+            <input type="text" id="searchInput" name="search_input" placeholder="Enter request ID">
         </div>
-        <button name="search_btn" type="submit">Search</button>
-
+        <button id="search_btn" type="button">Search</button>
     </form>
 
-    <div class="progress_section">
-        <ul class="nav nav-pills">
-            <li class="nav-item">
-                <a class="nav-link completed" href="#"></a>
-                <a class="abc" href="#">Request Submitted</a>
-            </li>
-            <li class="nav-item">
-                <a class="nav-link completed" href="#"></a>
-                <a class="abc" href="#">Director's Approval <span
-                        style="font-size: small">(Divisional)</span></a>
-            </li>
-            <li class="nav-item">
-                <a class="nav-link processing" href="#"></a>
-                <a class="abc" href="#">Pending Approval <span
-                        style="font-size: small">(ICT)</span></a>
-            </li>
-            <li class="nav-item">
-                <a class="nav-link not-started" href="#"></a>
-                <a class="abc" href="#">Repair or Service Status</a>
-            </li>
-            <li class="nav-item">
-                <a class="nav-link not-started" href="#"></a>
-                <a class="abc" href="#">Completion Status</a>
-            </li>
-        </ul>
+    <div class="progress_section" id="progressSection">
+        <div class="labels" id="labels">
+            <table class="lable_table" id="labelTable" >
+                <tbody valign="top">
+                <tr>
+                    <td class="left">
+                        <span class="label">Request ID: <span id="valueReqId" class="value">request-id</span></span><br>
+                        <span class="label">Name: <span id="valueName" class="value">employee-name + (designation)</span></span><br>
+                        <span class="label">Division: <span id="valueDiv" class="value">employee-division</span></span><br>
+                        <span class="label">Requested Date: <span id="valueDate" class="value">2001-01-01</span></span><br>
+                    </td>
+                    <td class="right">
+                        <span class="label">Repair/Service: <span id="valueServInfo" class="value">
+                            Meeting @ 1:30 2nd floor</span></span><br>
+                        <span class="label">Device type: <span id="valueDevType" class="value">
+                            dummy-device</span></span><br>
+                        <span class="label">Serial No: <span id="valueSerial" class="value">serial-no</span></span><br>
+                    </td>
+                </tr>
+                <tr></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div id="progressSteps" class="progress_steps">
+            <ul class="nav nav-pills">
+                <li class="nav-item">
+                    <a class="nav-link completed" id="req_sub_step" href="#"></a>
+                    <a class="abc" href="#">Request Submitted</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link completed" id="div_dir_step" href="#"></a>
+                    <a class="abc" href="#">Approved by Director<span
+                            style="font-size: small">(Divisional)</span></a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link declined" id="ict_dir_step" href="#"></a>
+                    <a class="abc" href="#">Approval Pending<span
+                            style="font-size: small">(ICT)</span></a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link processing" id="rep_status_step" href="#"></a>
+                    <a class="abc" href="#">Repair or Service Status</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link not-started" id="finish_step" href="#"></a>
+                    <a class="abc" href="#">Completion Status</a>
+                </li>
+            </ul>
+        </div>
+
     </div>
 
 </div>
 
 
 <script>
+    // Trigger updateProgress() when the search button is clicked
+    document.getElementById("search_btn").addEventListener("click", function() {
+        updateProgress();
+    });
+
     function updateProgress() {
+        var requestId = document.getElementById("searchInput").value;
+         if (requestId.substring(0,3) === "REP") {
+             tableSource = repair;
+         } else if (requestId.substring(0,3) === "SVC") {
+             tableSource = service;
+         }
+
         $.ajax({
-            url: 'php/fetch_progressData.php',
+            url: 'php/fetch_progressData_original.php',
             method: 'GET',
-            dataType: 'json', // Expect JSON data
+            data: { request_id: requestId}, // Pass the request ID to PHP
+            dataType: 'json',
             success: function (data) {
-                // Clear existing table data
-                $('#data-table tbody').empty();
-
-                // Populate the table with the new data
+                // Populate the step progress with the new data
+                document.getElementById("login_form").style.display = "flex";
                 if (data.length === 0) {
-                    // If there are no records, display a message in the table body
-                    $('#data-table tbody').append('<tr><td colspan="5" class="empty_table">No records available</td></tr>');
+                    // If there are no records, display a message instead of the progress
+                    $('#labelTable tbody').append('<tr><td class="empty_table">No records available</td></tr>');
                 } else {
-                    // Populate the table with the new data
-                    data.forEach(function (item, index) {
-                        const tableSource = item.table_source; // Assuming there's a field named table_source in data
-
-                        $("#data-table tbody").append(`
-                        <tr>
-                            <td>${index + 1}</td>
-                            <td width=30%>${item.service_issue}</td>
-                            <td>${item.date}</td>
-                            <td>${item.name_initials} <br> <p><b>Division: </b>${item.emp_division}</p></td>
-                            <td class=approval_column>
-                                <button class="approval_option approve" data-record-id="${item.record_id}" onclick="approveOrDecline(this, 'approve', '${tableSource}')">Approve</button>
-                                <button class="approval_option decline" data-record-id="${item.record_id}" onclick="approveOrDecline(this, 'decline', '${tableSource}')">Decline</button>
-                            </td>
-                        </tr>
-                    `);
-                    });
+                    // Display the step progress based on the data fetched from the database
+                    updateStepProgress(data);
                 }
             },
             error: function () {
@@ -112,8 +133,29 @@
         });
     }
 
-    updateProgress();
+    function updateStepProgress(data) {
+        // Write logic to update the step progress based on the data
+        // You can use the data to update each step accordingly
+        // For example, for step 2 (div_dir_step):
+        if (data.approval_div_dir === 1) {
+            // Update the class and text for this step
+            document.getElementById("div_dir_step").className = "nav-link completed";
+            document.getElementById("div_dir_step").textContent = "Approved by Director";
+        } else if (data.approval_div_dir === 0) {
+            // Update the class and text for this step if declined
+            document.getElementById("div_dir_step").className = "nav-link declined";
+            document.getElementById("div_dir_step").textContent = "Declined by Director";
+        } else {
+            // Update the class and text if approval is pending
+            document.getElementById("div_dir_step").className = "nav-link approval-pending";
+            document.getElementById("div_dir_step").textContent = "Approval Pending";
+        }
 
+        // Repeat similar logic for other steps
+    }
+
+    // function noDataMessageDisplay() {
+    // }
 </script>
 
 </body>
