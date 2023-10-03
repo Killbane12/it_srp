@@ -16,34 +16,38 @@ if (isset($_GET['record_id'])) {
     $recordData = fetchDataForRecord($_GET['record_id']);
     $pdf = new TCPDF(PDF_PAGE_ORIENTATION, PDF_UNIT, PDF_PAGE_FORMAT, true, 'UTF-8', false);
 
-    // set document information
+    $reqID = $recordData['request_id'];
+        // set document information
     $pdf->SetCreator(PDF_CREATOR);
-    $pdf->SetAuthor('Nicola Asuni');
-    $pdf->SetTitle('TCPDF Example 002');
+    $pdf->SetAuthor('ICT Unit (Ministry of Environment)');
+    $pdf->SetTitle(ucfirst($recordData['table_source']) . ' Request (ID: ' . $reqID . ')');
     $pdf->SetSubject('TCPDF Tutorial');
     $pdf->SetKeywords('TCPDF, PDF, example, test, guide');
+    $pdf->setAutoPageBreak(true,5);
+
+    // set margins
+    $pdf->setFooterMargin(7);
+    $pdf->SetMargins(PDF_MARGIN_LEFT, 7, PDF_MARGIN_RIGHT,true);
 
     // remove default header/footer
     $pdf->setPrintHeader(false);
     $pdf->setPrintFooter(false);
 
-
     // set default monospaced font
     $pdf->SetDefaultMonospacedFont(PDF_FONT_MONOSPACED);
+
+    // set font used in the document
+    $pdf->SetFont('freeserif', '', 14, true);
+    $pdf->AddPage();
+
+    // set a custom font
+//    $fontname = TCPDF_FONTS::addTTFfont('./libraries/TCPDF/fonts/iskpota.ttf', 'TrueTypeUnicode', '', 32);
+//    $pdf->SetFont($fontname, '', 14, '', true);
 
     // set line height
 //    $pdf->setCellHeightRatio(1);
 
-    // set margins
-    $pdf->SetMargins(PDF_MARGIN_LEFT, 7, PDF_MARGIN_RIGHT,true);
 
-//    $fontname = TCPDF_FONTS::addTTFfont('./libraries/TCPDF/fonts/iskpota.ttf', 'TrueTypeUnicode', '', 32);
-    $pdf->SetFont('freeserif', '', 14, true);
-    $pdf->AddPage();
-//    $pdf->SetFont($fontname, '', 14, '', true);
-
-    $repairHTML_1 = 'aaaaaaaa';
-    $serviceHTML_1 = 'bbbbbbbb';
 
     // ICT Director's approval
     if ($recordData['approval_ict_dir'] === 1) {
@@ -75,17 +79,15 @@ if (isset($_GET['record_id'])) {
         $divApprovalDate = '';
     }
 
-    // Value assignment based on the service type
+    // Value assignment based on the table source
     if ($recordData['table_source'] === 'repair') {
         $serviceType = 'Repair';
         $deviceType = $recordData['device_type'];
         $serialNo = $recordData['serial_no'];
-        $description = $repairHTML_1;
     } else {
         $serviceType = 'Service';
         $deviceType = '[not a repair]';
         $serialNo = '[not a repair]';
-        $description = $serviceHTML_1;
     }
     $issue = $recordData['issue'];
     $empName = $recordData['name_initials'];
@@ -95,7 +97,7 @@ if (isset($_GET['record_id'])) {
     $pdf->Image('libraries/TCPDF/images/logo.jpg', 27, 6, 13, 13, 'JPG', '', 'left', true, 270, '', false, false, 0, false, false, false);
 
     $headerHTML_0 = <<<EOD
-    <h1 style="text-align: center"> &nbsp;&nbsp;&nbsp;&nbsp;Request for IT Related Repairs and Services </h1>
+    <h1 style="text-align: center"> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Request for IT Related Repairs and Services </h1>
 <!--    <a href="http://www.tcpdf.org" style="text-decoration:none;background-color:#CC0000;color:black;">&nbsp;<span style="color:black;">TC</span><span style="color:white;">PDF</span>&nbsp;</a>! -->
     
     <style>
@@ -108,11 +110,11 @@ if (isset($_GET['record_id'])) {
     </style>
     <table class="header" border="0" style="width: 100%">
     <tbody>
-        <tr style="font-size: 12pt">
+        <tr style="font-size: 12pt" >
             <td style="width: 4%"></td>
             <td style="width: 8%">To : </td>
-            <td style="width: 65%">Information & Communication Technology Unit</td>
-            <td rowspan="2" style="width:23%; text-align:left;"> <div>&nbsp; ICT/01/12/</div></td>
+            <td style="width: 64%">Information & Communication Technology Unit</td>
+            <td rowspan="2" style="width:30%; text-align:left; font-size: 11pt; line-height: 0.8"> <div> Req.ID:<span style="font-weight: bold">&nbsp;$reqID</span></div></td>
         </tr>
         <tr style="font-size: 12pt">
             <td style="width: 4%"></td>
@@ -289,12 +291,12 @@ EOD;
         </tr>
         <tr style="font-size: 12pt; line-height:1.3">
             <td style="width: 3%"></td>
-            <td style="width: 65%">Director&nbsp;</td>
+            <td style="width: 65%; text-align: start;">Director&nbsp;</td>
             <td style="width: 30%">Status :&nbsp;&nbsp;<span style="font-size: 12pt; font-weight: bold; color: #fff; background-color: #000; ">&nbsp;$ictApprovalLabel&nbsp;</span></td>
         </tr>
         <tr style="font-size: 12pt; line-height:1.5">
             <td style="width: 3%"></td>
-            <td style="width: 65%"><span style="font-size: 11pt; line-height: 0">(Education Training and Research)</span></td>
+            <td style="width: 65%"><span style="font-size: 11pt;">(Education Training and Research)</span></td>
             <td style="width: 30%">Date&nbsp;&nbsp; : &nbsp;<span style="font-size: 12pt; font-weight: bold;">&nbsp;$ictApprovalDate&nbsp;</span></td>
         </tr>
     </tbody>
@@ -469,6 +471,7 @@ EOD;
 EOD;
 
 
+
     if ($recordData['table_source'] === 'repair') {
         $pdf->writeHTMLCell(0, 0, '', '', $headerHTML_0 . $repairHTML_1 . $ictDirector_2 . $ictUnit_3 . $accDiv_4 . $completion_5, 0, 1, 0, true, '', true);
     } else {
@@ -485,7 +488,7 @@ EOD;
 //    $pdf->writeHTMLCell(0, 0, '', '', '‍ෙගදර ගෙදර ග‍ෙදර මව් ඇ ඒ වි ටි ඤ ඥ ' . $divApproval . ' above ' . $recordData['table_source'] . ' request.', 0, 1, 0, true, '', true);
 
 
-    $pdf->Output('record.pdf', 'I');
+    $pdf->Output($serviceType . ' Request (ID: ' . $reqID . ').pdf', 'I');
 
 } else {
     echo "Record ID is missing.";
@@ -506,6 +509,7 @@ function fetchDataForRecord($recordId)
             repair.issue,
             repair.date, 
             repair.emp_id, 
+            repair.request_id,
             repair.approval_div_dir, 
             repair.div_dir_approval_date, 
             repair.approval_ict_dir, 
@@ -528,6 +532,7 @@ function fetchDataForRecord($recordId)
             service.service AS issue,
             service.date, 
             service.emp_id, 
+            service.request_id,
             service.approval_div_dir, 
             service.div_dir_approval_date, 
             service.approval_ict_dir, 
