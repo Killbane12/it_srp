@@ -13,6 +13,8 @@
     <link href="css/headerSection.css" rel="stylesheet"/>
     <link href="css/progress.css" rel="stylesheet"/>
 
+    <script src="js/libraries/jquery-3.6.0.js"></script>
+
 
 </head>
 
@@ -38,12 +40,12 @@
             <label for="searchInput">Search:</label>
             <input type="text" id="searchInput" name="search_input" placeholder="Enter request ID">
         </div>
-        <button id="search_btn" type="button">Search</button>
+        <button id="search_btn" onclick="updateProgress()" type="button">Search</button>
     </form>
 
     <div class="progress_section" id="progressSection">
         <div class="labels" id="labels">
-            <table class="lable_table" id="labelTable" >
+            <table class="label_table" id="labelTable">
                 <tbody valign="top">
                 <tr>
                     <td class="left">
@@ -99,31 +101,34 @@
 
 <script>
     // Trigger updateProgress() when the search button is clicked
-    document.getElementById("search_btn").addEventListener("click", function() {
-        updateProgress();
-    });
+    // document.getElementById("search_btn").addEventListener("click", function() {
+    //     updateProgress();
+    // });
 
     function updateProgress() {
-        var requestId = document.getElementById("searchInput").value;
-         if (requestId.substring(0,3) === "REP") {
-             tableSource = repair;
-         } else if (requestId.substring(0,3) === "SVC") {
-             tableSource = service;
+        let requestId = document.getElementById("searchInput").value;
+        let requestIdType = requestId.substring(0, 3);
+        let tableSource;
+        if (requestIdType === "REP") {
+            tableSource = "repair";
+        } else {
+            tableSource = "service";
          }
 
         $.ajax({
-            url: 'php/fetch_progressData_original.php',
+            url: 'php/fetch_progressData.php',
             method: 'GET',
-            data: { request_id: requestId}, // Pass the request ID to PHP
+            data: {request_id: requestId, table_source: tableSource}, // Pass the request ID to PHP
             dataType: 'json',
             success: function (data) {
                 // Populate the step progress with the new data
-                document.getElementById("login_form").style.display = "flex";
                 if (data.length === 0) {
                     // If there are no records, display a message instead of the progress
+                    document.getElementById("labelTable").style.display = "block";
                     $('#labelTable tbody').append('<tr><td class="empty_table">No records available</td></tr>');
                 } else {
                     // Display the step progress based on the data fetched from the database
+                    document.getElementById("progressSteps").style.display = "flex";
                     updateStepProgress(data);
                 }
             },
@@ -147,7 +152,7 @@
             document.getElementById("div_dir_step").textContent = "Declined by Director";
         } else {
             // Update the class and text if approval is pending
-            document.getElementById("div_dir_step").className = "nav-link approval-pending";
+            document.getElementById("div_dir_step").className = "nav-link processing";
             document.getElementById("div_dir_step").textContent = "Approval Pending";
         }
 

@@ -3,18 +3,18 @@
 session_start();
 $pdo = new PDO("mysql:host=localhost;dbname=ictunitportal", "root", "");
 
-if (isset($_GET['request_id'])) {
+if (isset($_GET['request_id']) && isset($_GET['table_source'])) {
     $requestId = $_GET['request_id'];
-    $tableSource = $_GET['table_Source'];
+    $tableSource = $_GET['table_source'];
 
-    if ($tableSource === 'repair') {
+    if ($_GET['table_source'] === 'repair') {
 
-        $stmt1 = $pdo->prepare("
+        $stmt = $pdo->prepare("
         SELECT 
             repair.record_id, 
             repair.device_type, 
             repair.serial_no, 
-            repair.issue as service_issue, 
+            repair.issue AS service_issue, 
             repair.date, 
             repair.emp_id, 
             repair.request_id, 
@@ -24,8 +24,7 @@ if (isset($_GET['request_id'])) {
             repair.ict_dir_approval_date, 
             employee.name_initials, 
             employee.emp_division, 
-            employee.emp_designation, 
-            'repair' as table_source 
+            employee.emp_designation
         FROM 
             repair 
             JOIN employee ON repair.emp_id = employee.emp_id 
@@ -33,18 +32,17 @@ if (isset($_GET['request_id'])) {
             repair.request_id = :request_id");
 
         // Bind the request ID parameter
-        $stmt1->bindParam(':request_id', $requestId, PDO::PARAM_INT);
+        $stmt->bindParam(':request_id', $requestId, PDO::PARAM_STR);
 
-        if ($stmt1->execute()) {
-            $data = $stmt1->fetch(PDO::FETCH_ASSOC);
+        if ($stmt->execute()) {
+            $data = $stmt->fetch(PDO::FETCH_ASSOC);
             echo json_encode($data);
         } else {
             echo json_encode(array());
             echo "error";
         }
-    }
-    else {
-        $stmt2 = $pdo->prepare("
+    } else if ($_GET['table_source'] === 'service') {
+        $stmt = $pdo->prepare("
         SELECT  
             service.record_id , 
             service.service as service_issue, 
@@ -57,8 +55,7 @@ if (isset($_GET['request_id'])) {
             service.ict_dir_approval_date, 
             employee.name_initials, 
             employee.emp_division,
-            employee.emp_designation,
-            'service' as table_source 
+            employee.emp_designation 
         FROM 
             service 
             JOIN employee ON service.emp_id = employee.emp_id 
@@ -66,15 +63,18 @@ if (isset($_GET['request_id'])) {
             service.request_id = :request_id");
 
         // Bind the request ID parameter
-        $stmt2->bindParam(':request_id', $requestId, PDO::PARAM_INT);
+        $stmt->bindParam(':request_id', $requestId, PDO::PARAM_STR);
 
-        if ($stmt2->execute()) {
-            $data = $stmt2->fetch(PDO::FETCH_ASSOC);
+        if ($stmt->execute()) {
+            $data = $stmt->fetch(PDO::FETCH_ASSOC);
             echo json_encode($data);
         } else {
             echo json_encode(array());
             echo "error";
         }
+    } else {
+        echo json_encode(array()); // Return an empty JSON array if the table source is not valid
+        echo "invalid";
     }
 } else {
     echo json_encode(array()); // Return an empty JSON array if the user is not authorized
