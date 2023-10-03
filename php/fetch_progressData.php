@@ -9,7 +9,7 @@ if (isset($_GET['request_id'])) {
 
     if ($tableSource === 'repair') {
 
-        $stmt = $pdo->prepare("
+        $stmt1 = $pdo->prepare("
         SELECT 
             repair.record_id, 
             repair.device_type, 
@@ -33,10 +33,10 @@ if (isset($_GET['request_id'])) {
             repair.request_id = :request_id");
 
         // Bind the request ID parameter
-        $stmt->bindParam(':request_id', $requestId, PDO::PARAM_INT);
+        $stmt1->bindParam(':request_id', $requestId, PDO::PARAM_INT);
 
-        if ($stmt->execute()) {
-            $data = $stmt->fetch(PDO::FETCH_ASSOC);
+        if ($stmt1->execute()) {
+            $data = $stmt1->fetch(PDO::FETCH_ASSOC);
             echo json_encode($data);
         } else {
             echo json_encode(array());
@@ -44,7 +44,7 @@ if (isset($_GET['request_id'])) {
         }
     }
     else {
-        $stmt = $pdo->prepare("
+        $stmt2 = $pdo->prepare("
         SELECT  
             service.record_id , 
             service.service as service_issue, 
@@ -60,16 +60,16 @@ if (isset($_GET['request_id'])) {
             employee.emp_designation,
             'service' as table_source 
         FROM 
-            repair 
-            JOIN employee ON repair.emp_id = employee.emp_id 
+            service 
+            JOIN employee ON service.emp_id = employee.emp_id 
         WHERE 
-            repair.request_id = :request_id");
+            service.request_id = :request_id");
 
         // Bind the request ID parameter
-        $stmt->bindParam(':request_id', $requestId, PDO::PARAM_INT);
+        $stmt2->bindParam(':request_id', $requestId, PDO::PARAM_INT);
 
-        if ($stmt->execute()) {
-            $data = $stmt->fetch(PDO::FETCH_ASSOC);
+        if ($stmt2->execute()) {
+            $data = $stmt2->fetch(PDO::FETCH_ASSOC);
             echo json_encode($data);
         } else {
             echo json_encode(array());
