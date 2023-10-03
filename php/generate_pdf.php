@@ -27,7 +27,7 @@ if (isset($_GET['record_id'])) {
 
     // set margins
     $pdf->setFooterMargin(7);
-    $pdf->SetMargins(PDF_MARGIN_LEFT, 8, PDF_MARGIN_RIGHT,true);
+    $pdf->SetMargins(PDF_MARGIN_LEFT, 7, PDF_MARGIN_RIGHT,true);
 
     // remove default header/footer
     $pdf->setPrintHeader(false);
