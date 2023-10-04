@@ -47,6 +47,7 @@
             margin-right: -1px;
             box-shadow: inset 0 0 10px 0 rgba(0, 0, 0, 0.1);
             height: 45px;
+            flex-direction: column;
         }
 
         .active_button {
@@ -69,13 +70,14 @@
         @media (max-width: 540px) {
             .tab_bar {
                 width: 100%;
-                margin: -73px 0 0 -23px;
+                margin: -73px 0 0 0;
             }
 
             .tab_button {
                 width: 50%;
                 margin-right: unset;
                 height: 50px;
+                padding-top: 12px;
             }
         }
 

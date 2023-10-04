@@ -46,7 +46,7 @@
     <div class="progress_section" id="progressSection">
         <div class="labels" id="labels">
             <table class="label_table" id="labelTable">
-                <tbody valign="top">
+                <tbody valign="top" id="tableBody">
                 <tr>
                     <td class="left">
                         <span class="label">Request ID: <span id="valueReqId" class="value">request-id</span></span><br>
@@ -124,11 +124,10 @@
                 // Populate the step progress with the new data
                 if (data.length === 0) {
                     // If there are no records, display a message instead of the progress
-                    document.getElementById("labelTable").style.display = "block";
+                    document.getElementById("labelTable").style.display = "flex";
                     $('#labelTable tbody').append('<tr><td class="empty_table">No records available</td></tr>');
                 } else {
                     // Display the step progress based on the data fetched from the database
-                    document.getElementById("progressSteps").style.display = "flex";
                     updateStepProgress(data);
                 }
             },
@@ -142,6 +141,16 @@
         // Write logic to update the step progress based on the data
         // You can use the data to update each step accordingly
         // For example, for step 2 (div_dir_step):
+
+        if (data.record_id != null) {
+            document.getElementById("progressSteps").style.display = "flex";
+            document.getElementById("labelTable").style.display = "flex";
+            document.getElementById("tableBody").value="hello";
+        } else {
+            document.getElementById("labelTable").style.display = "flex";
+            document.getElementById("labels").style.paddingLeft = "45%";
+            $('#labelTable tbody').replaceWith('<tr><td class="empty_table" align="center">Enter a Request Number</td></tr>');        }
+
         if (data.approval_div_dir === 1) {
             // Update the class and text for this step
             document.getElementById("div_dir_step").className = "nav-link completed";
@@ -150,10 +159,12 @@
             // Update the class and text for this step if declined
             document.getElementById("div_dir_step").className = "nav-link declined";
             document.getElementById("div_dir_step").textContent = "Declined by Director";
-        } else {
+        } else if (data.approval_div_dir === null) {
             // Update the class and text if approval is pending
             document.getElementById("div_dir_step").className = "nav-link processing";
             document.getElementById("div_dir_step").textContent = "Approval Pending";
+        } else {
+
         }
 
         // Repeat similar logic for other steps

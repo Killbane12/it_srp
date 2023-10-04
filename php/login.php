@@ -2,10 +2,9 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title></title>
+    <title>Login</title>
 </head>
 <body>
-
 <?php
 $servername = "localhost";
 $username = "root";
@@ -16,10 +15,16 @@ $conn = new mysqli($servername, $username, $password, $dbname);
 if ($conn->connect_error) {
     die("Connection failed: " . $conn->connect_error);
 }
-
+// Get username and password from the form
 $username = $_POST['username'];
-$sql = "SELECT * FROM user WHERE username = '$username'";
-$result = $conn->query($sql);
+$password = $_POST['password'];
+
+// Use prepared statement to prevent SQL injection
+$sql = "SELECT * FROM user WHERE username = ? AND password = ?";
+$stmt = $conn->prepare($sql);
+$stmt->bind_param("ss", $username, $password);
+$stmt->execute();
+$result = $stmt->get_result();
 
 if ($result->num_rows == 1) {
     $row = $result->fetch_assoc();
@@ -39,9 +44,10 @@ if ($result->num_rows == 1) {
         echo "Invalid role!";
     }
 } else {
-    echo "Invalid username!";
+    echo "Invalid username or password!";
 }
 
+$stmt->close();
 $conn->close();
 ?>
 </body>
