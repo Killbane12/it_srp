@@ -53,9 +53,9 @@ h1.title {
     height: fit-content;
     margin: 0 auto 25px auto;
     padding: 40px 40px;
+    transition: 0.2s;
     border-radius: 20px;
     background-color: white;
-    transition: 0.2s;
 }
 
 form.search_form {
@@ -109,19 +109,19 @@ button:hover {
     display: flex;
     flex-direction: row;
     flex-wrap: wrap;
-    width: 105%;
     justify-content: space-evenly;
+    width: 105%;
     padding-left: 5%;
 }
 
 .label_table {
-    width: 100%;
     display: none;
+    width: 100%;
     margin-top: 30px;
 }
 
 .left, .right {
-    font-weight: 600;
+    font-weight: 400;
     width: 50%;
 }
 
@@ -129,7 +129,7 @@ button:hover {
 }
 
 .value {
-    font-weight: 400;
+    font-weight: 600;
 }
 
 td.empty_table {
@@ -140,12 +140,12 @@ td.empty_table {
 .progress_section {
     display: flex;
     align-content: center;
+    align-items: center;
     flex-direction: column;
     flex-wrap: wrap;
     justify-content: space-around;
     width: 100%;
     transition: 0.2s;
-    align-items: center;
 }
 
 .progress_steps {
@@ -163,8 +163,8 @@ ul.nav.nav-pills {
 }
 
 li.nav-item {
-    margin: 20px auto;
     height: 250px;
+    margin: 20px auto;
 }
 
 
@@ -319,8 +319,8 @@ li.nav-item {
 
 @media (max-width: 1024px) {
     .card-content {
-        max-width: 99%;
         align-items: center;
+        max-width: 99%;
         transition: 0.2s;
     }
 }
@@ -341,5 +341,7 @@ li.nav-item {
         flex-wrap: wrap;
     }
 }
+
+
 
 

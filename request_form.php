@@ -25,29 +25,29 @@
         }
 
         .tab_bar {
+            position: relative;
+            z-index: 1;
             display: flex;
+            align-content: center;
+            align-items: flex-end;
             flex-direction: row;
             flex-wrap: nowrap;
-            align-content: center;
             justify-content: flex-start;
-            align-items: flex-end;
-            margin: -68px 0 0 -23px;
             width: fit-content;
+            margin: -68px 0 0 -23px;
             box-shadow: 0 0 11px 0 rgba(0, 0, 0, 0.1);
-            z-index: 1;
-            position: relative;
         }
 
         .tab_button {
-            cursor: pointer;
-            padding: 10px 20px;
-            text-align: center;
-            background-color: hsl(218 100% 95% / 1);
-            border-radius: 0;
-            margin-right: -1px;
-            box-shadow: inset 0 0 10px 0 rgba(0, 0, 0, 0.1);
-            height: 45px;
             flex-direction: column;
+            height: 45px;
+            margin-right: -1px;
+            padding: 10px 20px;
+            cursor: pointer;
+            text-align: center;
+            border-radius: 0;
+            background-color: hsl(218 100% 95% / 1);
+            box-shadow: inset 0 0 10px 0 rgba(0, 0, 0, 0.1);
         }
 
         .active_button {
@@ -75,8 +75,8 @@
 
             .tab_button {
                 width: 50%;
-                margin-right: unset;
                 height: 50px;
+                margin-right: unset;
                 padding-top: 12px;
             }
         }
@@ -183,7 +183,8 @@
                 <td><input name="device_serial" placeholder="Product serial number" type="text"></td>
             </tr>
             <tr>
-                <td><label for="issue">Issue: <span class="required_star">*</span></label></td>
+                <td><label for="issue">Issue: <span class="required_star">*</span> <br> <span class="small_msg">(in brief)</span></label>
+                </td>
                 <td rowspan="3"><textarea id="issue" name="issue" placeholder="Your issue/required service" required
                                           rows="6"></textarea></td>
             </tr>
@@ -265,7 +266,7 @@
                 <td><input id="datePicker2" name="date" type="date" width="50px"></td>
             </tr>
             <tr>
-                <td>Service: <span class="required_star">*</span></td>
+                <td>Service: <span class="required_star">*</span> <br> <span class="small_msg">(in brief)</span></td>
                 <td rowspan="3"><textarea name="service" placeholder="Your issue/required service" required
                                           rows="8"></textarea></td>
             </tr>
@@ -321,9 +322,11 @@ if (isset($_POST['submit'])) {
     $deviceType = isset($_POST['device_type']) ? $_POST['device_type'] : '';
     $serialNo = isset($_POST['device_serial']) ? $_POST['device_serial'] : '';
     $Issue = isset($_POST['issue']) ? $_POST['issue'] : '';
-    $issueTrimmed = trim($Issue);
+    $issueTrimmed = nl2br(htmlspecialchars($Issue));
+//    $issueTrimmed = trim($escapedIssue);
     $Service = isset($_POST['service']) ? $_POST['service'] : '';
-    $serviceTextTrimmed = trim($Service);
+    $serviceTextTrimmed = nl2br(htmlspecialchars($Issue));
+//    $serviceTextTrimmed = trim($Service);
 
     $host = 'localhost';
     $username = 'root';
@@ -337,6 +340,7 @@ if (isset($_POST['submit'])) {
 
     $result1 = false;
     $result2 = false;
+    $requestID = '';
 
     if ($serviceTextTrimmed == '') {
         $checkRepairEntry = "SELECT record_id FROM repair WHERE emp_id = ? AND device_type = ? AND serial_no = ? AND issue = ? AND date = ?";
@@ -350,7 +354,7 @@ if (isset($_POST['submit'])) {
         } else {
             do {
                 // Generate a random 4-digit number with a '0' at the front and Construct the request ID
-                $randomNumber = str_pad(mt_rand(0, 9999), 5, '0', STR_PAD_LEFT);
+                $randomNumber = str_pad(mt_rand(0, 9999), 4, '', STR_PAD_LEFT);
                 $requestID = 'REP' . date('dmY') . '-' . $randomNumber;
 
                 // Check if the request ID already exists in the repair table

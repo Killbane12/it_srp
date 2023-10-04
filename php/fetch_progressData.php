@@ -24,7 +24,8 @@ if (isset($_GET['request_id']) && isset($_GET['table_source'])) {
             repair.ict_dir_approval_date, 
             employee.name_initials, 
             employee.emp_division, 
-            employee.emp_designation
+            employee.emp_designation,
+            'Repair' as table_source
         FROM 
             repair 
             JOIN employee ON repair.emp_id = employee.emp_id 
@@ -55,7 +56,8 @@ if (isset($_GET['request_id']) && isset($_GET['table_source'])) {
             service.ict_dir_approval_date, 
             employee.name_initials, 
             employee.emp_division,
-            employee.emp_designation 
+            employee.emp_designation, 
+            'Service' as table_source
         FROM 
             service 
             JOIN employee ON service.emp_id = employee.emp_id 
@@ -74,7 +76,7 @@ if (isset($_GET['request_id']) && isset($_GET['table_source'])) {
         }
     } else {
         echo json_encode(array()); // Return an empty JSON array if the table source is not valid
-        echo "invalid";
+        echo "error";
     }
 } else {
     echo json_encode(array()); // Return an empty JSON array if the user is not authorized
