@@ -322,11 +322,12 @@ if (isset($_POST['submit'])) {
     $deviceType = isset($_POST['device_type']) ? $_POST['device_type'] : '';
     $serialNo = isset($_POST['device_serial']) ? $_POST['device_serial'] : '';
     $Issue = isset($_POST['issue']) ? $_POST['issue'] : '';
-    $issueFormatted = nl2br(htmlspecialchars($Issue));
+//    $issueFormatted = nl2br(htmlspecialchars($Issue));
+    $issueFormatted = preg_replace("/(^[\r\n]*|[\r\n]+)[\s\t]*[\r\n]+/", " <br/>", $Issue);   //Remove blank lines and preserve line separation for viewing in html documents
     $issueTrimmed = trim($issueFormatted);
     $Service = isset($_POST['service']) ? $_POST['service'] : '';
 //    $serviceFormatted = nl2br(htmlspecialchars($Service));
-    $serviceFormatted = preg_replace("/(^[\r\n]*|[\r\n]+)[\s\t]*[\r\n]+/", " <br/>", $Service);
+    $serviceFormatted = preg_replace("/(^[\r\n]*|[\r\n]+)[\s\t]*[\r\n]+/", " <br/>", $Service);   //Remove blank lines and preserve line separation for viewing in html documents
     $serviceTextTrimmed = trim($serviceFormatted);
 
     $host = 'localhost';

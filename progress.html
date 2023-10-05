@@ -41,7 +41,7 @@
             <label for="searchInput">Search:</label>
             <input id="searchInput" name="search_input" placeholder="Enter request ID" value="" type="text">
         </div>
-        <button id="search_btn" onclick="updateProgress()" type="button">Search</button>
+        <button id="search_btn" onclick="updateProgress()" type="submit">Search</button>
     </form>
 
     <div class="progress_section" id="progressSection">
@@ -196,16 +196,16 @@
     // });
 
     let requestId;
-    let requestIdType = requestId.substring(0, 3);
-    let tableSource;
-    if (requestIdType === "REP") {
-        tableSource = "repair";
-    } else {
-        tableSource = "service";
-    }
 
     function updateProgress() {
         requestId = document.getElementById("searchInput").value;
+        let requestIdType = requestId.substring(0, 3);
+        let tableSource;
+        if (requestIdType === "REP") {
+            tableSource = "repair";
+        } else {
+            tableSource = "service";
+        }
 
 
         if (requestId !== "" ) {
@@ -351,14 +351,14 @@
                 // Update the class and text for this step
                 document.getElementById("finish_step").className = "nav-link completed";
                 document.getElementById("finish_text").textContent = "Approval Pending";
-            } else if (data.is_finished != null) {
-                // Update the class and text for this step if declined
-                document.getElementById("finish_step").className = "nav-link working";
-                document.getElementById("finish_text").textContent = "Started " + data.table_source;
-            } else if (data.is_finished === null && data.approval_ict_dir != null) {
+            // } else if (data.is_finished === 0) {
+            //     // Update the class and text for this step if declined
+            //     document.getElementById("finish_step").className = "nav-link working";
+            //     document.getElementById("finish_text").textContent = "Started " + data.table_source;
+            } else if (data.is_finished === null && data.status === 1) {
                 // Update the class and text if approval is pending
                 document.getElementById("finish_step").className = "nav-link processing";
-                document.getElementById("finish_text").textContent = "Approval Pending";
+                document.getElementById("finish_text").textContent = "Ready to return";
             } else {
                 document.getElementById("finish_step").className = "nav-link not-started";
                 document.getElementById("finish_text").textContent = "Director's Approval";

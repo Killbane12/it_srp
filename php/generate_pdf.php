@@ -94,6 +94,12 @@ if (isset($_GET['record_id'])) {
     $empDesignation = $recordData['emp_designation'];
     $date = $recordData['date'];
 
+    if ($recordData['completed_date'] != null){
+        $completedDate = $recordData['completed_date'];
+    } else {
+        $completedDate = "";
+    }
+
     $pdf->Image('libraries/TCPDF/images/logo.jpg', 27, 6, 13, 13, 'JPG', '', 'left', true, 270, '', false, false, 0, false, false, false);
 
     $headerHTML_0 = <<<EOD
@@ -441,7 +447,7 @@ EOD;
         </tr>
         <tr style="font-size: 12pt; line-height:1.1">
             <td> </td>
-            <td colspan="3">Date on which the relevant $serviceType was performed :&nbsp;&nbsp;<span style="font-size: 12pt; font-weight: bold;">&nbsp;$date&nbsp;</span></td>
+            <td colspan="3">Date on which the relevant $serviceType was performed :&nbsp;&nbsp;<span style="font-size: 12pt; font-weight: bold;">&nbsp;$completedDate&nbsp;</span></td>
         </tr>
         <tr style="font-size: 12pt; line-height:1.1">
             <td style="width: 3%"></td>
@@ -515,6 +521,7 @@ function fetchDataForRecord($recordId)
             repair.div_dir_approval_date, 
             repair.approval_ict_dir, 
             repair.ict_dir_approval_date, 
+            repair.completed_date, 
             employee.name_initials, 
             employee.emp_division,
             employee.emp_designation,
@@ -538,6 +545,7 @@ function fetchDataForRecord($recordId)
             service.div_dir_approval_date, 
             service.approval_ict_dir, 
             service.ict_dir_approval_date, 
+            service.completed_date, 
             employee.name_initials, 
             employee.emp_division,
             employee.emp_designation,
