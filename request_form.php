@@ -322,11 +322,12 @@ if (isset($_POST['submit'])) {
     $deviceType = isset($_POST['device_type']) ? $_POST['device_type'] : '';
     $serialNo = isset($_POST['device_serial']) ? $_POST['device_serial'] : '';
     $Issue = isset($_POST['issue']) ? $_POST['issue'] : '';
-    $issueTrimmed = nl2br(htmlspecialchars($Issue));
-//    $issueTrimmed = trim($escapedIssue);
+    $issueFormatted = nl2br(htmlspecialchars($Issue));
+    $issueTrimmed = trim($issueFormatted);
     $Service = isset($_POST['service']) ? $_POST['service'] : '';
-    $serviceTextTrimmed = nl2br(htmlspecialchars($Issue));
-//    $serviceTextTrimmed = trim($Service);
+//    $serviceFormatted = nl2br(htmlspecialchars($Service));
+    $serviceFormatted = preg_replace("/(^[\r\n]*|[\r\n]+)[\s\t]*[\r\n]+/", " <br/>", $Service);
+    $serviceTextTrimmed = trim($serviceFormatted);
 
     $host = 'localhost';
     $username = 'root';
@@ -388,7 +389,7 @@ if (isset($_POST['submit'])) {
         } else {
             do {
                 // Generate a random 4-digit number with a '0' at the front and Construct the request ID
-                $randomNumber = str_pad(mt_rand(0, 9999), 5, '0', STR_PAD_LEFT);
+                $randomNumber = str_pad(mt_rand(0, 9999), 4, '0', STR_PAD_LEFT);
                 $requestID = 'SVC' . date('dmY') . '-' . $randomNumber;
 
                 // Check if the request ID already exists in the repair table

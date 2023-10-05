@@ -111,18 +111,42 @@ button:hover {
     flex-wrap: wrap;
     justify-content: space-evenly;
     width: 105%;
-    padding-left: 5%;
+    padding: 0 5%;
+    transition: 0.2s;
 }
 
 .label_table {
     display: none;
     width: 100%;
     margin-top: 30px;
+    font-size: 0.9em;
+    transition: 0.2s;
 }
 
-.left, .right {
+.left_left {
     font-weight: 400;
-    width: 50%;
+    width: 15%;
+    height: 1.8em;
+    transition: 0.2s;
+}
+
+.left_right {
+    width: 30%;
+    padding-right: 1em;
+    transition: 0.2s;
+}
+
+.right_left {
+    font-weight: 400;
+    width: 22%;
+    height: 1em;
+    transition: 0.2s;
+}
+
+.right_right {
+    font-weight: 400;
+    width: 68%;
+    transition: 0.2s;
 }
 
 .label {
@@ -212,6 +236,12 @@ li.nav-item {
     background-color: #4CAF50; /* Green color for completed steps */
 }
 
+.working {
+    z-index: 3;
+    color: #fff;
+    background-color: #f3d721; /* Blue color for processing steps */
+}
+
 .processing {
     z-index: 3;
     color: #fff;
@@ -275,6 +305,36 @@ li.nav-item {
 }
 
 
+@media (max-width: 1920px) {
+    .card-content {
+        max-width: 70%;
+        align-items: center;
+    }
+
+    .labels {
+        padding: 0 10% 0 12%;
+    }
+}
+
+@media (max-width: 1600px) {
+    .card-content {
+        max-width: 80%;
+        align-items: center;
+    }
+
+}
+
+@media (max-width: 1440px) {
+    .card-content {
+        max-width: 80%;
+        align-items: center;
+    }
+
+    .labels {
+        padding: 0 5% 0 7%;
+    }
+}
+
 @media (max-width: 1360px) {
     .card-content {
         max-width: 83%;
@@ -314,6 +374,10 @@ li.nav-item {
     .card-content {
         max-width: 97%;
         transition: 0.2s;
+    }
+
+    .labels {
+        padding: 0 3.5% 0 5.5%;
     }
 }
 

@@ -39,7 +39,7 @@
     <form action="#" class="search_form">
         <div class="input_section">
             <label for="searchInput">Search:</label>
-            <input id="searchInput" name="search_input" placeholder="Enter request ID" type="text">
+            <input id="searchInput" name="search_input" placeholder="Enter request ID" value="" type="text">
         </div>
         <button id="search_btn" onclick="updateProgress()" type="button">Search</button>
     </form>
@@ -66,82 +66,120 @@
 
                 <tbody id="tableBody" valign="top">
                 <tr>
-                    <td class="" style="width: 15%">
+                    <td class="left_left">
                         <span class="label">Request ID : &ensp; </span>
                     </td>
-                    <td class="" style="width: 35%">
+                    <td class="left_right">
                         <span class="value" id="valueReqId">dummy-request-id</span>
                     </td>
-                    <td class="" style="width: 15%">
-                        <span class="label" id="ServInfo">Repair/Service : </span>
-                    </td>
-                    <td class="" rowspan="2" style="height: fit-content; width: 35%">
-                        <span class="value" id="valueServInfo">dummy-service</span>
+                    <td class="" rowspan="10" style="height: fit-content; width: auto">
+                        <table>
+                            <tr>
+                                <td class="right_left" style="vertical-align: top">
+                                    <span class="label" id="ServInfo">Repair/Service : </span>
+                                </td>
+                                <td class="right_right">
+                                    <span class="value" id="valueServInfo">dummy-service</span>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="right_left">
+                                    <span class="label" id="devType">Device type : </span>
+                                </td>
+                                <td class="right_right">
+                                    <span class="value" id="valueDevType">dummy-device</span>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="right_left">
+                                    <span class="label" id="serialNo">Serial No : </span>
+                                </td>
+                                <td class="right_right">
+                                    <span class="value" id="valueSerial">dummy-serial</span>
+                                </td>
+                            </tr>
+                            <tr>
+                        </table>
                     </td>
                 </tr>
                 <tr>
-                    <td class="" style="width: 15%">
+                    <td class="left_left">
                         <span class="label">Name : &ensp; </span>
                     </td>
-                    <td class="" style="width: 35%">
+                    <td class="left_right">
                         <span class="value" id="valueName">dummy-name + (designation)</span>
                     </td>
-
                 </tr>
                 <tr>
-                    <td class="" style="width: 15%">
+                    <td class="left_left">
                         <span class="label">Division : &ensp; </span>
                     </td>
-                    <td class="" style="width: 35%">
+                    <td class="left_right">
                         <span class="value" id="valueDiv">dummy-division</span>
                     </td>
-                    <td class="" style="width: 15%">
-                        <span class="label" id="devType">Device type : </span>
+                </tr>
+                <tr>
+                    <td class="left_left">
+                        <span class="label">Requested Date : &ensp; </span>
                     </td>
-                    <td class="" style="width: 35%">
-                        <span class="value" id="valueDevType">dummy-device</span>
+                    <td class="left_right">
+                        <span class="value" id="valueDate">dummy-2001-01-01</span><br>
                     </td>
                 </tr>
-                <td class="" style="width: 15%">
-                    <span class="label">Requested Date : &ensp; </span>
-                </td>
-                <td class="" style="width: 35%">
-                    <span class="value" id="valueDate">dummy-2001-01-01</span><br>
-                </td>
-                <td class="" style="width: 15%">
-                    <span class="label" id="serialNo">Serial No : </span>
-                </td>
-                <td class="" style="width: 35%">
-                    <span class="value" id="valueSerial">dummy-serial</span>
-                </td>
+                <tr><td>&nbsp;</td></tr>
+                </tbody>
+            </table>
+
+            <table class="label_table" id="noReqIdTable">
+                <tbody valign="top">
+                <tr>
+                    <td class="empty_table" align="center">Enter your request ID to see the progress.
+                    </td>
                 </tr>
                 </tbody>
             </table>
+
+            <table class="label_table" id="noLabelsTable">
+                <tbody valign="top">
+                <tr>
+                    <td class="empty_table" align="center">No records available.
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+
+            <table class="label_table" id="noValidReqIdTable">
+                <tbody valign="top">
+                <tr>
+                    <td class="empty_table" align="center">Request ID does not exist.
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+
         </div>
 
         <div class="progress_steps" id="progressSteps">
             <ul class="nav nav-pills">
                 <li class="nav-item">
                     <a class="nav-link completed" href="#" id="req_sub_step"></a>
-                    <a class="abc" href="#">Request Submitted</a>
+                    <a class="abc" href="#" id="req_sub_text">Request Submitted</a>
                 </li>
                 <li class="nav-item">
                     <a class="nav-link completed" href="#" id="div_dir_step"></a>
-                    <a class="abc" href="#">Approved by Director<span
-                            style="font-size: small">(Divisional)</span></a>
+                    <a class="abc" href="#" id="div_dir_text">Director's Approval<span style="font-size: small">(Divisional)</span></a>
                 </li>
                 <li class="nav-item">
                     <a class="nav-link declined" href="#" id="ict_dir_step"></a>
-                    <a class="abc" href="#">Approval Pending<span
-                            style="font-size: small">(ICT)</span></a>
+                    <a class="abc" href="#" id="ict_dir_text">Director's Approval<span style="font-size: small">(ICT)</span></a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link processing" href="#" id="rep_status_step"></a>
-                    <a class="abc" href="#">Repair or Service Status</a>
+                    <a class="nav-link not-started" href="#" id="rep_status_step"></a>
+                    <a class="abc" href="#" id="rep_status_text">Repair or Service Status</a>
                 </li>
                 <li class="nav-item">
                     <a class="nav-link not-started" href="#" id="finish_step"></a>
-                    <a class="abc" href="#">Completion Status</a>
+                    <a class="abc" href="#" id="finish_text">Completion Status</a>
                 </li>
             </ul>
         </div>
@@ -157,36 +195,57 @@
     //     updateProgress();
     // });
 
+    let requestId;
+    let requestIdType = requestId.substring(0, 3);
+    let tableSource;
+    if (requestIdType === "REP") {
+        tableSource = "repair";
+    } else {
+        tableSource = "service";
+    }
+
     function updateProgress() {
-        let requestId = document.getElementById("searchInput").value;
-        let requestIdType = requestId.substring(0, 3);
-        let tableSource;
-        if (requestIdType === "REP") {
-            tableSource = "repair";
+        requestId = document.getElementById("searchInput").value;
+
+
+        if (requestId !== "" ) {
+            document.getElementById("noReqIdTable").style.display = "none";
+            document.getElementById("noLabelsTable").style.display = "none";
+            document.getElementById("noValidReqIdTable").style.display = "none";
+
+            $.ajax({
+                url: 'php/fetch_progressData.php',
+                method: 'GET',
+                data: {request_id: requestId, table_source: tableSource}, // Pass the request ID to PHP
+                dataType: 'json',
+                success: function (data) {
+                    // Populate the step progress with the new data
+                    if (data.length === 0) {
+                        // If there are no records, display a message instead of the progress
+                        document.getElementById("labelTable").style.display = "none";
+                        document.getElementById("noReqIdTable").style.display = "none";
+                        document.getElementById("noValidReqIdTable").style.display = "none";
+                        document.getElementById("progressSteps").style.display = "none";
+                        document.getElementById("noLabelsTable").style.display = "table";
+
+                    } else {
+                        // Display the step progress based on the data fetched from the database
+                        updateStepProgress(data);
+                    }
+                },
+                error: function () {
+                    console.log("Failed to fetch new data");
+                }
+            });
         } else {
-            tableSource = "service";
+            console.log("test"+requestId+"ing");
+            document.getElementById("noReqIdTable").style.display = "table";
+            document.getElementById("labelTable").style.display = "none";
+            document.getElementById("noLabelsTable").style.display = "none";
+            document.getElementById("noValidReqIdTable").style.display = "none";
+            document.getElementById("progressSteps").style.display = "none";
         }
 
-        $.ajax({
-            url: 'php/fetch_progressData.php',
-            method: 'GET',
-            data: {request_id: requestId, table_source: tableSource}, // Pass the request ID to PHP
-            dataType: 'json',
-            success: function (data) {
-                // Populate the step progress with the new data
-                if (data.length === 0) {
-                    // If there are no records, display a message instead of the progress
-                    document.getElementById("labelTable").style.display = "flex";
-                    $('#labelTable tbody').replaceWith('<tr><td class="empty_table">No records available</td></tr>');
-                } else {
-                    // Display the step progress based on the data fetched from the database
-                    updateStepProgress(data);
-                }
-            },
-            error: function () {
-                console.log("Failed to fetch new data");
-            }
-        });
     }
 
     function updateStepProgress(data) {
@@ -201,17 +260,21 @@
         //     return string[0].toUpperCase() + string.slice(1);
         // }
 
-        if (data.record_id != null) {
-            document.getElementById("progressSteps").style.display = "flex";
+
+        if (requestId != null && data.record_id != null) {
+            document.getElementById("noReqIdTable").style.display = "none";
+            document.getElementById("noLabelsTable").style.display = "none";
+            document.getElementById("noValidReqIdTable").style.display = "none";
+
             document.getElementById("labelTable").style.display = "table";
+            document.getElementById("progressSteps").style.display = "flex";
 
             document.getElementById("valueReqId").textContent = data.request_id;
             document.getElementById("valueName").textContent = data.name_initials + " (" + data.emp_designation + ")";
             document.getElementById("valueDiv").textContent = data.emp_division;
             document.getElementById("valueDate").textContent = data.date;
 
-
-            document.getElementById("ServInfo").textContent = "Requested " + data.table_source + ": ";
+            document.getElementById("ServInfo").textContent = data.table_source + " info : ";
             // document.getElementById("valueServInfo").textContent = data.service_issue;
             //display multi lined text as multi lines.
             const valueServInfo = document.getElementById("valueServInfo");
@@ -225,31 +288,99 @@
                 document.getElementById("valueSerial").textContent = "-not a repair-";
             }
 
+            const div_dir_text = document.getElementById("div_dir_text");
+            const ict_dir_text = document.getElementById("ict_dir_text");
+
+            //Step 2 logic
             if (data.approval_div_dir === 1) {
                 // Update the class and text for this step
                 document.getElementById("div_dir_step").className = "nav-link completed";
-                document.getElementById("div_dir_step").textContent = "Approved by Director";
+                div_dir_text.innerHTML = 'Approved by the Director<span style="font-size: small">(Divisional)</span>'
             } else if (data.approval_div_dir === 0) {
                 // Update the class and text for this step if declined
                 document.getElementById("div_dir_step").className = "nav-link declined";
-                document.getElementById("div_dir_step").textContent = "Declined by Director";
-            } else if (data.approval_div_dir === null) {
+                div_dir_text.innerHTML = 'Declined by the Director<span style="font-size: small">(Divisional)</span>'
+            } else if (data.approval_div_dir === null && data.request_id != null) {
                 // Update the class and text if approval is pending
                 document.getElementById("div_dir_step").className = "nav-link processing";
-                document.getElementById("div_dir_step").textContent = "Approval Pending";
+                document.getElementById("div_dir_text").textContent = "Approval Pending";
             } else {
+                document.getElementById("div_dir_step").className = "nav-link not-started";
+                div_dir_text.innerHTML = 'Director\'s Approval<span style="font-size: small">(Divisional)</span>'
+                document.getElementById("div_dir_text").textContent = "Director's Approval";
+            }
 
+            //Step 3 logic
+            if (data.approval_ict_dir === 1) {
+                // Update the class and text for this step
+                document.getElementById("ict_dir_step").className = "nav-link completed";
+                ict_dir_text.innerHTML = 'Approved by the Director<span style="font-size: small">(Divisional)</span>'
+            } else if (data.approval_ict_dir === 0) {
+                // Update the class and text for this step if declined
+                document.getElementById("ict_dir_step").className = "nav-link declined";
+                div_dir_text.innerHTML = 'Declined by the Director<span style="font-size: small">(Divisional)</span>'
+            } else if (data.approval_ict_dir === null && data.approval_div_dir != null) {
+                // Update the class and text if approval is pending
+                document.getElementById("ict_dir_step").className = "nav-link processing";
+                document.getElementById("ict_dir_text").textContent = "Approval Pending";
+            } else {
+                document.getElementById("ict_dir_step").className = "nav-link not-started";
+                document.getElementById("ict_dir_text").textContent = "Director's Approval";
+            }
+
+            //Step 4 logic
+            if (data.status === 1) {
+                // Update the class and text for this step
+                document.getElementById("rep_status_step").className = "nav-link completed";
+                document.getElementById("rep_status_text").textContent = data.table_source + " Completed";
+            } else if (data.status != null) {
+                // Update the class and text for this step if declined
+                document.getElementById("rep_status_step").className = "nav-link working";
+                document.getElementById("rep_status_text").textContent = "Started " + data.table_source;
+            } else if (data.status === null && data.approval_ict_dir != null) {
+                // Update the class and text if approval is pending
+                document.getElementById("rep_status_step").className = "nav-link processing";
+                document.getElementById("rep_status_text").textContent = "Approval Pending";
+            } else {
+                document.getElementById("rep_status_step").className = "nav-link not-started";
+                document.getElementById("rep_status_text").textContent = "Director's Approval";
+            }
+
+            //Step 5 logic
+            if (data.is_finished === 1) {
+                // Update the class and text for this step
+                document.getElementById("finish_step").className = "nav-link completed";
+                document.getElementById("finish_text").textContent = "Approval Pending";
+            } else if (data.is_finished != null) {
+                // Update the class and text for this step if declined
+                document.getElementById("finish_step").className = "nav-link working";
+                document.getElementById("finish_text").textContent = "Started " + data.table_source;
+            } else if (data.is_finished === null && data.approval_ict_dir != null) {
+                // Update the class and text if approval is pending
+                document.getElementById("finish_step").className = "nav-link processing";
+                document.getElementById("finish_text").textContent = "Approval Pending";
+            } else {
+                document.getElementById("finish_step").className = "nav-link not-started";
+                document.getElementById("finish_text").textContent = "Director's Approval";
             }
 
         } else {
-            document.getElementById("labelTable").style.display = "flex";
-            document.getElementById("labels").style.paddingLeft = "45%";
-            $('#labelTable tbody').replaceWith('<tr><td class="empty_table" align="center">Enter a valid request ID</td></tr>');
-        }
+            // document.getElementById("labelTable").style.display = "flex";
+            document.getElementById("noReqIdTable").style.display = "none";
+            document.getElementById("noLabelsTable").style.display = "none";
+            document.getElementById("labelTable").style.display = "none";
+            document.getElementById("progressSteps").style.display = "none";
+            document.getElementById("noValidReqIdTable").style.display = "table";
 
+        }
 
         // Repeat similar logic for other steps
     }
+
+    // function drawInfoTable() {
+    //     document.getElementById("labelTable").style.display = "table";
+    //     $('#labelTable tbody').replaceWith('<tr><td class="left_left"><span class="label">Request ID : &ensp;</span></td><td class="left_right"><span class="value" id="valueReqId">dummy-request-id</span></td><td class="" rowspan="10" style="height:fit-content;width:auto"><table><tr><td class="right_left" style="vertical-align:top"><span class="label" id="ServInfo">Repair/Service :</span></td><td class="right_right"><span class="value" id="valueServInfo">dummy-service</span></td></tr><tr><td class="right_left"><span class="label" id="devType">Device type :</span></td><td class="right_right"><span class="value" id="valueDevType">dummy-device</span></td></tr><tr><td class="right_left"><span class="label" id="serialNo">Serial No :</span></td><td class="right_right"><span class="value" id="valueSerial">dummy-serial</span></td></tr><tr></table></td></tr><tr><td class="left_left"><span class="label">Name : &ensp;</span></td><td class="left_right"><span class="value" id="valueName">dummy-name + (designation)</span></td></tr><tr><td class="left_left"><span class="label">Division : &ensp;</span></td><td class="left_right"><span class="value" id="valueDiv">dummy-division</span></td></tr><tr><td class="left_left"><span class="label">Requested Date : &ensp;</span></td><td class="left_right"><span class="value" id="valueDate">dummy-2001-01-01</span><br></td></tr><tr><td>&nbsp;</td></tr>');
+    // }
 
     // function noDataMessageDisplay() {
     // }
