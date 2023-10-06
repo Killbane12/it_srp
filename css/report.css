@@ -37,6 +37,10 @@ body {
     background-color: white;
 }
 
+span.title_division {
+    margin-top: -25px;
+}
+
 .logout_btn {
     display: flex;
     align-content: center;

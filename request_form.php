@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Submit Request - IT Unit Service Request Portal - Ministry of Environment</title>
+    <title>Service Request Form - IT Unit Service Request Portal - Ministry of Environment</title>
     <meta charset="UTF-8">
     <meta content="width=device-width, initial-scale=1.0" name="viewport">
 
@@ -14,6 +14,7 @@
     <link rel="stylesheet" href="css/libraries/sweetalert2.css">
     <script src="js/libraries/sweetalert2.all.js"></script>
     <script src="js/libraries/jquery-3.6.0.js"></script>
+
     <style>
         /*****TAB LAYOUT*****/
         /*==================*/

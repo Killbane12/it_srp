@@ -13,7 +13,7 @@ if (!isset($_SESSION['role']) || $_SESSION['role'] !== 'director') {
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Report - IT Unit Service Request Portal - Ministry of Environment</title>
+    <title>Divisional Directors Report - IT Unit Service Request Portal - Ministry of Environment</title>
     <meta charset="UTF-8">
     <meta content="width=device-width, initial-scale=1.0" name="viewport">
 
@@ -24,6 +24,7 @@ if (!isset($_SESSION['role']) || $_SESSION['role'] !== 'director') {
 
     <script src="js/libraries/sweetalert2.all.js"></script>
     <script src="js/libraries/jquery-3.6.0.js"></script>
+
 </head>
 <header>
     <div class="logoBx" onclick="window.location.href='index.html';">
@@ -38,7 +39,7 @@ if (!isset($_SESSION['role']) || $_SESSION['role'] !== 'director') {
 <body>
 
 <div class="titleBox">
-    <h1 class="title">Divisional Director's Approval</h1>
+    <h1 class="title">Divisional Director's Approval</h1><br><span class="title_division" id="titleDivision">dummy div</span>
 </div>
 
 <div class="logout_btn" onclick="window.location.href='php/logout.php';">
@@ -78,6 +79,16 @@ if (!isset($_SESSION['role']) || $_SESSION['role'] !== 'director') {
                     // Populate the table with the new data
                     data.forEach(function (item, index) {
                         const tableSource = item.table_source; // Assuming there's a field named table_source in data
+
+                        <?php ?>
+
+                        <?php
+                        //somewhere set a value
+                        $division = $_SESSION['division'];
+                        ?>
+                            // then echo it into the js/html stream
+                            // and assign to a js variable
+                        document.getElementById("titleDivision").textContent = '<?php echo $division ;?>';
 
                         $("#data-table tbody").append(`
                         <tr>
