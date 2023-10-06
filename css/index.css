@@ -65,73 +65,6 @@ body {
     transition: 0.2s;
 }
 
-header {
-    position: relative;
-    z-index: 3;
-    display: flex;
-    align-content: flex-start;
-    align-items: center;
-    flex-direction: row;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    width: 100%;
-    height: 10vh;
-    padding: 0 10vw 0 10vw;
-    transition: 0.2s;
-    background-color: rgba(255, 255, 255, 0.62);
-    backdrop-filter: blur(30px);
-
-}
-
-img.logo_png {
-    height: 7.5vh;
-    transition: 0.2s;
-}
-
-.logoBx {
-    z-index: 3;
-    display: flex;
-    align-items: center;
-    flex-direction: row;
-    justify-content: flex-start;
-    padding: 1vh;
-    cursor: pointer;
-    transition: 0.2s;
-}
-
-.logo_text {
-    font-size: 2.7vh;
-    margin-left: 15px;
-    transition: 0.2s;
-    color: #151515;
-}
-
-.help_link {
-    display: flex;
-    align-content: center;
-    align-items: center;
-    flex-direction: row;
-    justify-content: space-between;
-    /* flex-wrap: nowrap; */
-    padding: 2vh;
-    transition: 0.2s;
-}
-
-.help-png {
-    height: 2.5vh;
-    margin: 1vh;
-    transition: 0.2s;
-}
-
-.help_label, .help-png {
-    cursor: pointer;
-}
-
-.help_link a {
-    display: flex;
-    text-decoration: none;
-}
-
 .home_page {
     position: relative;
     z-index: 1;
@@ -328,10 +261,6 @@ label.email_label, .password_label {
 }
 
 @media (max-width: 1280px) {
-    header {
-        padding: 0 2vh;
-    }
-
     .col50_right {
         padding: 15vh 9vw;
     }
@@ -377,15 +306,6 @@ label.email_label, .password_label {
         margin-bottom: 3vh;
     }
 
-    header {
-        height: 10vh;
-        transition: 0.2s;
-    }
-
-    /*body {*/
-    /*    height: 100vh;*/
-    /*    transition: 0.2s;*/
-    /*}*/
     .big {
         font-size: 3.5em;
         font-weight: 600;
@@ -417,33 +337,12 @@ label.email_label, .password_label {
         margin-top: 0;
         padding: 20px;
         transition: 0.2s;
-        border: 0px solid #f1f1f1;
+        border: 0 solid #f1f1f1;
     }
 
 }
 
 @media (max-width: 540px) {
-    img.logo_png {
-        height: 5.5vh;
-        transition: 0.2s;
-    }
-
-    .logoBx {
-        padding: 0.8vh;
-        transition: 0.2s;
-    }
-
-    .logo_text {
-        font-size: 2vh;
-        margin-left: 12px;
-        transition: 0.2s;
-    }
-
-    header {
-        height: 8vh;
-        transition: 0.2s;
-    }
-
     .home_page {
         margin-top: -8vh;
         transition: 0.2s;

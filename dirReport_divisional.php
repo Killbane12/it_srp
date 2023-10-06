@@ -18,6 +18,7 @@ if (!isset($_SESSION['role']) || $_SESSION['role'] !== 'director') {
     <meta content="width=device-width, initial-scale=1.0" name="viewport">
 
     <link href="css/font-family.css" rel="stylesheet"/>
+    <link href="css/headerSection.css" rel="stylesheet"/>
     <link href="css/report.css" rel="stylesheet"/>
     <link rel="stylesheet" href="css/libraries/sweetalert2.css">
 

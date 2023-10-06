@@ -19,6 +19,7 @@ if (!isset($_SESSION['role']) || $_SESSION['role'] !== 'admin') {
     <meta content="width=device-width, initial-scale=1.0" name="viewport">
 
     <link href="css/font-family.css" rel="stylesheet"/>
+    <link href="css/headerSection.css" rel="stylesheet"/>
     <link href="css/report-2.css" rel="stylesheet"/>
     <link rel="stylesheet" href="css/libraries/sweetalert2.css">
 
@@ -51,12 +52,12 @@ if (!isset($_SESSION['role']) || $_SESSION['role'] !== 'admin') {
     <table id="data-table">
         <thead>
         <tr>
-            <th style="width:5%">No.</th>
+            <th style="width:5%; text-align: center"">No.</th>
             <th style="width:40%">Service / Issue</th>
-            <th style="width:20%">Date</th>
+            <th style="width:20%; text-align: center"">Date</th>
             <!--            <th style="width:15%">Requested by</th>-->
-            <th style="width:20%">Approval</th>
-            <th style="width:fit-content">Options</th>
+            <th style="width:20%; text-align: center">ICT Director's Approval</th>
+            <th style="width:fit-content; text-align: center"">Options</th>
         </tr>
         </thead>
         <tbody></tbody>
@@ -99,9 +100,9 @@ if (!isset($_SESSION['role']) || $_SESSION['role'] !== 'admin') {
 
                         $("#data-table tbody").append(`
                         <tr>
-                            <td>${index + 1}</td>
+                            <td style="text-align: center">${index + 1}</td>
                             <td width=30%>${item.service_issue}</td>
-                            <td>${item.date}</td>
+                            <td style="text-align: center">${item.date}</td>
                             <!-- <td>${item.name_initials}</td> -->
                             <td class=approval_column style="background-color: ${aprv_clr}">
                                 <!-- <button class="approval_option approve" data-record-id="${item.record_id}" onclick="approveOrDecline(this, 'approve', '${tableSource}')">Approve</button>
@@ -113,7 +114,7 @@ if (!isset($_SESSION['role']) || $_SESSION['role'] !== 'admin') {
                                     <button class="options"><i class="fa-solid fa-pen-to-square"></i>Update Status</button>
                                     <div class="options_group">
                                         <button class="options" onclick="window.location.href='php/generate_pdf.php?record_id=${item.record_id}'"><i class="fa-solid fa-file"></i>View</button>
-                                        <button class="options"><i class="fa-solid fa-print"></i>Print</button>
+                                        <button class="options"><i class="fa-solid fa-print"></i>Print<br><span style="font-size: 0.7em">(Firefox only)</span> </button>
                                     </div>
                                 </div>
                             </td>

@@ -5,7 +5,7 @@ require_once('libraries/TCPDF/tcpdf.php');
 session_start();
 
 if (!isset($_SESSION['role']) || $_SESSION['role'] !== 'admin') {
-    header("Location: login.html");
+    header("Location: ../login.html");
     exit();
 }
 
@@ -17,17 +17,17 @@ if (isset($_GET['record_id'])) {
     $pdf = new TCPDF(PDF_PAGE_ORIENTATION, PDF_UNIT, PDF_PAGE_FORMAT, true, 'UTF-8', false);
 
     $reqID = $recordData['request_id'];
-        // set document information
+    // set document information
     $pdf->SetCreator(PDF_CREATOR);
     $pdf->SetAuthor('ICT Unit (Ministry of Environment)');
     $pdf->SetTitle(ucfirst($recordData['table_source']) . ' Request (ID: ' . $reqID . ')');
     $pdf->SetSubject('TCPDF Tutorial');
     $pdf->SetKeywords('TCPDF, PDF, example, test, guide');
-    $pdf->setAutoPageBreak(true,5);
+    $pdf->setAutoPageBreak(true, 5);
 
     // set margins
     $pdf->setFooterMargin(7);
-    $pdf->SetMargins(PDF_MARGIN_LEFT, 7, PDF_MARGIN_RIGHT,true);
+    $pdf->SetMargins(PDF_MARGIN_LEFT, 7, PDF_MARGIN_RIGHT, true);
 
     // remove default header/footer
     $pdf->setPrintHeader(false);
@@ -46,7 +46,6 @@ if (isset($_GET['record_id'])) {
 
     // set line height
 //    $pdf->setCellHeightRatio(1);
-
 
 
     // ICT Director's approval
@@ -94,7 +93,7 @@ if (isset($_GET['record_id'])) {
     $empDesignation = $recordData['emp_designation'];
     $date = $recordData['date'];
 
-    if ($recordData['completed_date'] != null){
+    if ($recordData['completed_date'] != null) {
         $completedDate = $recordData['completed_date'];
     } else {
         $completedDate = "";
@@ -494,6 +493,7 @@ EOD;
 
 //    $pdf->writeHTMLCell(0, 0, '', '', '‍ෙගදර ගෙදර ග‍ෙදර මව් ඇ ඒ වි ටි ඤ ඥ ' . $divApproval . ' above ' . $recordData['table_source'] . ' request.', 0, 1, 0, true, '', true);
 
+    $pdf->IncludeJS("print();");
 
     $pdf->Output($serviceType . ' Request (ID: ' . $reqID . ').pdf', 'I');
 

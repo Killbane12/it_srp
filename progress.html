@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <title>Progress</title>
-<!--    TODO -> Change titles across all pages -->
+    <!--    TODO -> Change titles across all pages -->
     <meta charset="UTF-8">
     <meta content="width=device-width, initial-scale=1.0" name="viewport">
 
@@ -15,8 +15,6 @@
     <link href="css/progress.css" rel="stylesheet"/>
 
     <script src="js/libraries/jquery-3.6.0.js"></script>
-
-
 </head>
 
 <header>
@@ -26,7 +24,7 @@
     </div>
     <div class="help_link">
         <a href="help.html"><img alt="Help Icon" class="help-png" id="help-icon" src="img/help.png"></a>
-        <a href="help.html"><label class="help_label" for="help-icon">Help</label></a>
+        <a href="help.html"><label class="help_label">Help</label></a>
     </div>
 </header>
 
@@ -39,30 +37,30 @@
     <form action="#" class="search_form">
         <div class="input_section">
             <label for="searchInput">Search:</label>
-            <input id="searchInput" name="search_input" placeholder="Enter request ID" value="" type="text">
+            <input id="searchInput" name="search_input" placeholder="Enter request ID" type="text" value="">
         </div>
-        <button id="search_btn" onclick="updateProgress()" type="submit">Search</button>
+        <button id="search_btn" type="button">Search</button>
     </form>
 
     <div class="progress_section" id="progressSection">
         <div class="labels" id="labels">
             <table class="label_table" id="labelTable">
-<!--                <tbody id="tableBody" valign="top">-->
-<!--                <tr>-->
-<!--                    <td class="left">-->
-<!--                        <span class="label">Request ID : &ensp; </span><span class="value" id="valueReqId">dummy-request-id</span><br>-->
-<!--                        <span class="label">Name : &ensp; </span> <span class="value" id="valueName">dummy-name + (designation)</span><br>-->
-<!--                        <span class="label">Division : &ensp; </span> <span class="value" id="valueDiv">dummy-division</span><br>-->
-<!--                        <span class="label">Requested Date : &ensp; </span> <span class="value" id="valueDate">dummy-2001-01-01</span><br>-->
-<!--                    </td>-->
-<!--                    <td class="right">-->
-<!--                        <span class="label" id="ServInfo">Repair/Service : </span> <span class="value" id="valueServInfo">dummy-service</span><br>-->
-<!--                        <span class="label" id="devType">Device type : </span> <span class="value" id="valueDevType">dummy-device</span><br>-->
-<!--                        <span class="label" id="serialNo">Serial No : </span> <span class="value" id="valueSerial">dummy-serial</span><br>-->
-<!--                    </td>-->
-<!--                </tr>-->
-<!--                <tr></tr>-->
-<!--                </tbody>-->
+                <!--                <tbody id="tableBody" valign="top">-->
+                <!--                <tr>-->
+                <!--                    <td class="left">-->
+                <!--                        <span class="label">Request ID : &ensp; </span><span class="value" id="valueReqId">dummy-request-id</span><br>-->
+                <!--                        <span class="label">Name : &ensp; </span> <span class="value" id="valueName">dummy-name + (designation)</span><br>-->
+                <!--                        <span class="label">Division : &ensp; </span> <span class="value" id="valueDiv">dummy-division</span><br>-->
+                <!--                        <span class="label">Requested Date : &ensp; </span> <span class="value" id="valueDate">dummy-2001-01-01</span><br>-->
+                <!--                    </td>-->
+                <!--                    <td class="right">-->
+                <!--                        <span class="label" id="ServInfo">Repair/Service : </span> <span class="value" id="valueServInfo">dummy-service</span><br>-->
+                <!--                        <span class="label" id="devType">Device type : </span> <span class="value" id="valueDevType">dummy-device</span><br>-->
+                <!--                        <span class="label" id="serialNo">Serial No : </span> <span class="value" id="valueSerial">dummy-serial</span><br>-->
+                <!--                    </td>-->
+                <!--                </tr>-->
+                <!--                <tr></tr>-->
+                <!--                </tbody>-->
 
                 <tbody id="tableBody" valign="top">
                 <tr>
@@ -126,14 +124,16 @@
                         <span class="value" id="valueDate">dummy-2001-01-01</span><br>
                     </td>
                 </tr>
-                <tr><td>&nbsp;</td></tr>
+                <tr>
+                    <td>&nbsp;</td>
+                </tr>
                 </tbody>
             </table>
 
             <table class="label_table" id="noReqIdTable">
                 <tbody valign="top">
                 <tr>
-                    <td class="empty_table" align="center">Enter your request ID to see the progress.
+                    <td align="center" class="empty_table">Enter your request ID to see the progress.
                     </td>
                 </tr>
                 </tbody>
@@ -142,7 +142,7 @@
             <table class="label_table" id="noLabelsTable">
                 <tbody valign="top">
                 <tr>
-                    <td class="empty_table" align="center">No records available.
+                    <td align="center" class="empty_table">No records available.
                     </td>
                 </tr>
                 </tbody>
@@ -151,7 +151,7 @@
             <table class="label_table" id="noValidReqIdTable">
                 <tbody valign="top">
                 <tr>
-                    <td class="empty_table" align="center">Request ID does not exist.
+                    <td align="center" class="empty_table">Request ID does not exist.
                     </td>
                 </tr>
                 </tbody>
@@ -171,7 +171,8 @@
                 </li>
                 <li class="nav-item">
                     <a class="nav-link declined" href="#" id="ict_dir_step"></a>
-                    <a class="abc" href="#" id="ict_dir_text">Director's Approval<span style="font-size: small">(ICT)</span></a>
+                    <a class="abc" href="#" id="ict_dir_text">Director's Approval<span
+                            style="font-size: small">(ICT)</span></a>
                 </li>
                 <li class="nav-item">
                     <a class="nav-link not-started" href="#" id="rep_status_step"></a>
@@ -190,14 +191,24 @@
 
 
 <script>
-    // Trigger updateProgress() when the search button is clicked
-    // document.getElementById("search_btn").addEventListener("click", function() {
-    //     updateProgress();
-    // });
+    // Trigger updateProgress() when search button is clicked
+    document.getElementById("search_btn").addEventListener("click", function (event) {
+        updateProgress();
+    });
+
+    // Add an event listener for key press events on the input field
+    document.getElementById("searchInput").addEventListener("keydown", function (event) {
+        if (event.key === "Enter") {
+            event.preventDefault(); // Prevent the default Enter key behavior (e.g., form submission)
+            // Trigger the updateProgress function
+            updateProgress();
+        }
+    });
 
     let requestId;
 
     function updateProgress() {
+        // event.preventDefault();
         requestId = document.getElementById("searchInput").value;
         let requestIdType = requestId.substring(0, 3);
         let tableSource;
@@ -207,8 +218,7 @@
             tableSource = "service";
         }
 
-
-        if (requestId !== "" ) {
+        if (requestId !== "") {
             document.getElementById("noReqIdTable").style.display = "none";
             document.getElementById("noLabelsTable").style.display = "none";
             document.getElementById("noValidReqIdTable").style.display = "none";
@@ -238,7 +248,7 @@
                 }
             });
         } else {
-            console.log("test"+requestId+"ing");
+            console.log("test" + requestId + "ing");
             document.getElementById("noReqIdTable").style.display = "table";
             document.getElementById("labelTable").style.display = "none";
             document.getElementById("noLabelsTable").style.display = "none";
@@ -253,15 +263,7 @@
         // You can use the data to update each step accordingly
         // For example, for step 2 (div_dir_step):
 
-        //Capitalize table source name
-        // let table_source = data.table_source;
-        // let capTableSource = capitalizeFirstLetter(table_source);
-        // function capitalizeFirstLetter(string) {
-        //     return string[0].toUpperCase() + string.slice(1);
-        // }
-
-
-        if (requestId != null && data.record_id != null) {
+        if (data.record_id != null) {
             document.getElementById("noReqIdTable").style.display = "none";
             document.getElementById("noLabelsTable").style.display = "none";
             document.getElementById("noValidReqIdTable").style.display = "none";
@@ -351,10 +353,10 @@
                 // Update the class and text for this step
                 document.getElementById("finish_step").className = "nav-link completed";
                 document.getElementById("finish_text").textContent = "Approval Pending";
-            // } else if (data.is_finished === 0) {
-            //     // Update the class and text for this step if declined
-            //     document.getElementById("finish_step").className = "nav-link working";
-            //     document.getElementById("finish_text").textContent = "Started " + data.table_source;
+                // } else if (data.is_finished === 0) {
+                //     // Update the class and text for this step if declined
+                //     document.getElementById("finish_step").className = "nav-link working";
+                //     document.getElementById("finish_text").textContent = "Started " + data.table_source;
             } else if (data.is_finished === null && data.status === 1) {
                 // Update the class and text if approval is pending
                 document.getElementById("finish_step").className = "nav-link processing";
@@ -371,16 +373,10 @@
             document.getElementById("labelTable").style.display = "none";
             document.getElementById("progressSteps").style.display = "none";
             document.getElementById("noValidReqIdTable").style.display = "table";
-
         }
 
         // Repeat similar logic for other steps
     }
-
-    // function drawInfoTable() {
-    //     document.getElementById("labelTable").style.display = "table";
-    //     $('#labelTable tbody').replaceWith('<tr><td class="left_left"><span class="label">Request ID : &ensp;</span></td><td class="left_right"><span class="value" id="valueReqId">dummy-request-id</span></td><td class="" rowspan="10" style="height:fit-content;width:auto"><table><tr><td class="right_left" style="vertical-align:top"><span class="label" id="ServInfo">Repair/Service :</span></td><td class="right_right"><span class="value" id="valueServInfo">dummy-service</span></td></tr><tr><td class="right_left"><span class="label" id="devType">Device type :</span></td><td class="right_right"><span class="value" id="valueDevType">dummy-device</span></td></tr><tr><td class="right_left"><span class="label" id="serialNo">Serial No :</span></td><td class="right_right"><span class="value" id="valueSerial">dummy-serial</span></td></tr><tr></table></td></tr><tr><td class="left_left"><span class="label">Name : &ensp;</span></td><td class="left_right"><span class="value" id="valueName">dummy-name + (designation)</span></td></tr><tr><td class="left_left"><span class="label">Division : &ensp;</span></td><td class="left_right"><span class="value" id="valueDiv">dummy-division</span></td></tr><tr><td class="left_left"><span class="label">Requested Date : &ensp;</span></td><td class="left_right"><span class="value" id="valueDate">dummy-2001-01-01</span><br></td></tr><tr><td>&nbsp;</td></tr>');
-    // }
 
     // function noDataMessageDisplay() {
     // }

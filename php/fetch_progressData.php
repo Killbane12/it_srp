@@ -1,6 +1,5 @@
 <?php
 // Start a session
-session_start();
 $pdo = new PDO("mysql:host=localhost;dbname=ictunitportal", "root", "");
 
 if (isset($_GET['request_id']) && isset($_GET['table_source'])) {

@@ -116,10 +116,10 @@ button:hover {
 }
 
 .label_table {
+    font-size: 0.9em;
     display: none;
     width: 100%;
     margin-top: 30px;
-    font-size: 0.9em;
     transition: 0.2s;
 }
 
@@ -307,8 +307,8 @@ li.nav-item {
 
 @media (max-width: 1920px) {
     .card-content {
-        max-width: 70%;
         align-items: center;
+        max-width: 70%;
     }
 
     .labels {
@@ -318,16 +318,16 @@ li.nav-item {
 
 @media (max-width: 1600px) {
     .card-content {
-        max-width: 80%;
         align-items: center;
+        max-width: 80%;
     }
 
 }
 
 @media (max-width: 1440px) {
     .card-content {
-        max-width: 80%;
         align-items: center;
+        max-width: 80%;
     }
 
     .labels {
