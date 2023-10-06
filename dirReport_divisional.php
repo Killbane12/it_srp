@@ -1,6 +1,8 @@
 <?php
 // Start a session
 session_start();
+$division = $_SESSION['division'];
+
 // Check if the user is logged in as a director
 if (!isset($_SESSION['role']) || $_SESSION['role'] !== 'director') {
     // Redirect to the login page
@@ -39,7 +41,7 @@ if (!isset($_SESSION['role']) || $_SESSION['role'] !== 'director') {
 <body>
 
 <div class="titleBox">
-    <h1 class="title">Divisional Director's Approval</h1><br><span class="title_division" id="titleDivision">dummy div</span>
+    <h1 class="title">Divisional Directors Report</h1><br><span class="title_division" id="titleDivision">directors-division</span>
 </div>
 
 <div class="logout_btn" onclick="window.location.href='php/logout.php';">
@@ -62,6 +64,8 @@ if (!isset($_SESSION['role']) || $_SESSION['role'] !== 'director') {
 </div>
 
 <script>
+    document.getElementById("titleDivision").textContent = "(" + '<?php echo $division;?>' + " Division)";
+
     function updateTable() {
         $.ajax({
             url: 'php/fetch_data_divisional.php',
@@ -79,16 +83,6 @@ if (!isset($_SESSION['role']) || $_SESSION['role'] !== 'director') {
                     // Populate the table with the new data
                     data.forEach(function (item, index) {
                         const tableSource = item.table_source; // Assuming there's a field named table_source in data
-
-                        <?php ?>
-
-                        <?php
-                        //somewhere set a value
-                        $division = $_SESSION['division'];
-                        ?>
-                            // then echo it into the js/html stream
-                            // and assign to a js variable
-                        document.getElementById("titleDivision").textContent = '<?php echo $division ;?>';
 
                         $("#data-table tbody").append(`
                         <tr>

@@ -35,7 +35,7 @@ if ($result->num_rows == 1) {
     if ($_SESSION['role'] === 'admin') {
         header("Location: ../ictUnitReport.php");
     } elseif ($_SESSION['role'] === 'director') {
-        if ($_SESSION['division'] != 'ICT Unit') {
+        if ($_SESSION['division'] != 'ICT') {
             header("Location: ../dirReport_divisional.php");
         } else {
             header("Location: ../dirReport_ict.php");

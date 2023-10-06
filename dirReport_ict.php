@@ -1,6 +1,7 @@
 <?php
 // Start a session
 session_start();
+$division = $_SESSION['division'];
 // Check if the user is logged in as a director
 if (!isset($_SESSION['role']) || $_SESSION['role'] !== 'director') {
     // Redirect to the login page
@@ -38,7 +39,7 @@ if (!isset($_SESSION['role']) || $_SESSION['role'] !== 'director') {
 <body>
 
 <div class="titleBox">
-    <h1 class="title">ICT Unit Director's Approval</h1>
+    <h1 class="title">ICT Director's Report</h1><br><span class="title_division" id="titleDivision">dummy div</span>
 </div>
 
 <div class="logout_btn" onclick="window.location.href='php/logout.php';">
@@ -63,6 +64,8 @@ if (!isset($_SESSION['role']) || $_SESSION['role'] !== 'director') {
 
 <!--<button class="learn-more">Print</button>-->
 <script>
+    document.getElementById("titleDivision").textContent = "(" + '<?php echo $division;?>' + " Division)";
+
     function updateTable() {
         $.ajax({
             url: 'php/fetch_data_ict_div.php',

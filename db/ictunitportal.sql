@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Oct 05, 2023 at 12:05 PM
+-- Generation Time: Oct 06, 2023 at 11:45 AM
 -- Server version: 10.4.28-MariaDB
 -- PHP Version: 8.2.4
 
@@ -148,7 +148,7 @@ INSERT INTO `user` (`user_id`, `username`, `password`, `role`, `division`) VALUE
 (14, 'dir8', 'abc', 'director', 'Environmental Pollution Control and Chemical Management'),
 (15, 'dir9', 'abc', 'director', 'Environmental Planning and Economic'),
 (16, 'dir10', 'abc', 'director', 'Human Resource Development'),
-(17, 'dir11', 'abc', 'director', 'ICT Unit'),
+(17, 'dir11', 'abc', 'director', 'ICT'),
 (18, 'dir12', 'abc', 'director', 'Internal Audit'),
 (19, 'dir13', 'abc', 'director', 'International Relation'),
 (20, 'dir14', 'abc', 'director', 'Investigation'),

@@ -14,13 +14,15 @@ if (!isset($_SESSION['role']) || $_SESSION['role'] !== 'admin') {
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Report - IT Unit Service Request Portal - Ministry of Environment</title>
+    <title>ICT Unit Admin Panel - IT Unit Service Request Portal - Ministry of Environment</title>
     <meta charset="UTF-8">
     <meta content="width=device-width, initial-scale=1.0" name="viewport">
 
     <link href="css/font-family.css" rel="stylesheet"/>
     <link href="css/headerSection.css" rel="stylesheet"/>
+    <link href="css/report.css" rel="stylesheet"/>
     <link href="css/report-2.css" rel="stylesheet"/>
+<!--    <link href="css/report-2-original.css" rel="stylesheet"/>-->
     <link rel="stylesheet" href="css/libraries/sweetalert2.css">
 
     <script src="js/libraries/sweetalert2.all.js"></script>
@@ -41,7 +43,8 @@ if (!isset($_SESSION['role']) || $_SESSION['role'] !== 'admin') {
 <body>
 
 <div class="titleBox">
-    <h1 class="title">ICT UNIT Admin Panel</h1>
+    <h1 class="title">ICT Unit Admin Panel</h1>
+<!--    <br><span class="title_division" id="titleDivision">(ICT Unit)</span>-->
 </div>
 
 <div class="logout_btn" onclick="window.location.href='php/logout.php';">
@@ -55,7 +58,6 @@ if (!isset($_SESSION['role']) || $_SESSION['role'] !== 'admin') {
             <th style="width:5%; text-align: center"">No.</th>
             <th style="width:40%">Service / Issue</th>
             <th style="width:20%; text-align: center"">Date</th>
-            <!--            <th style="width:15%">Requested by</th>-->
             <th style="width:20%; text-align: center">ICT Director's Approval</th>
             <th style="width:fit-content; text-align: center"">Options</th>
         </tr>
@@ -64,7 +66,6 @@ if (!isset($_SESSION['role']) || $_SESSION['role'] !== 'admin') {
     </table>
 </div>
 
-<button class="learn-more">Print</button>
 <script>
     function updateTable() {
         $.ajax({

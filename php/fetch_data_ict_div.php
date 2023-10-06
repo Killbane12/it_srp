@@ -4,7 +4,7 @@ session_start();
 $pdo = new PDO("mysql:host=localhost;dbname=ictunitportal", "root", "");
 
 // Check if the user is logged in and has a division assigned
-if (isset($_SESSION['role']) && $_SESSION['role'] === 'director' && isset($_SESSION['division']) && $_SESSION['division'] === 'ICT Unit') {
+if (isset($_SESSION['role']) && $_SESSION['role'] === 'director' && isset($_SESSION['division']) && $_SESSION['division'] === 'ICT') {
     $stmt = $pdo->query("
         (SELECT repair.record_id, 
                 CASE 
