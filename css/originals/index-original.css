@@ -417,7 +417,7 @@ label.email_label, .password_label {
         margin-top: 0;
         padding: 20px;
         transition: 0.2s;
-        border: 0px solid #f1f1f1;
+        border: 0 solid #f1f1f1;
     }
 
 }

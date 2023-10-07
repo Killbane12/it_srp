@@ -34,7 +34,7 @@
 //}
 //
 //// Redirect back to your original page or perform any other actions
-//header("Location: dirReport_divisional.php");
+//header("Location: dirReportDivisional.php");
 ////
 
 

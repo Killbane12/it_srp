@@ -22,7 +22,7 @@ if (!isset($_SESSION['role']) || $_SESSION['role'] !== 'admin') {
     <link href="css/headerSection.css" rel="stylesheet"/>
     <link href="css/report.css" rel="stylesheet"/>
     <link href="css/report-2.css" rel="stylesheet"/>
-<!--    <link href="css/report-2-original.css" rel="stylesheet"/>-->
+    <!--    <link href="css/originals/report-2-original.css" rel="stylesheet"/>-->
     <link rel="stylesheet" href="css/libraries/sweetalert2.css">
 
     <script src="js/libraries/sweetalert2.all.js"></script>
@@ -55,11 +55,11 @@ if (!isset($_SESSION['role']) || $_SESSION['role'] !== 'admin') {
     <table id="data-table">
         <thead>
         <tr>
-            <th style="width:5%; text-align: center"">No.</th>
+            <th style="width:5%; text-align: center">No.</th>
             <th style="width:40%">Service / Issue</th>
-            <th style="width:20%; text-align: center"">Date</th>
+            <th style="width:20%; text-align: center">Date</th>
             <th style="width:20%; text-align: center">ICT Director's Approval</th>
-            <th style="width:fit-content; text-align: center"">Options</th>
+            <th style="width:fit-content; text-align: center">Options</th>
         </tr>
         </thead>
         <tbody></tbody>

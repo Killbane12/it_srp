@@ -36,9 +36,9 @@ if ($result->num_rows == 1) {
         header("Location: ../ictUnitReport.php");
     } elseif ($_SESSION['role'] === 'director') {
         if ($_SESSION['division'] != 'ICT') {
-            header("Location: ../dirReport_divisional.php");
+            header("Location: ../dirReportDivisional.php");
         } else {
-            header("Location: ../dirReport_ict.php");
+            header("Location: ../dirReportICT.php");
         }
     } else {
         echo "Invalid role!";
