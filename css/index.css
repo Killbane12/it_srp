@@ -197,8 +197,14 @@ button:hover {
     }
 }
 
-label.email_label, .password_label {
-    font-size: 1.2em;
+label.username_label, .password_label {
+    font-size: 1.8em;
+    margin-top: 10px;
+}
+
+.login_label {
+    font-size: 2em;
+    padding-bottom: 30px;
     margin-top: 10px;
 }
 

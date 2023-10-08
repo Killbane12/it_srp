@@ -264,7 +264,7 @@ button:hover {
     }
 }
 
-label.email_label, .password_label {
+label.username_label, .password_label {
     font-size: 1.2em;
     margin-top: 10px;
 }

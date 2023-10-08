@@ -134,18 +134,18 @@
 
 @font-face {
     font-family: Poppins;
-    src: url('../fonts/poppins/Poppins-Black.woff2') format('woff2'),
-        url('../fonts/poppins/Poppins-Black.woff') format('woff'),
-        url('../fonts/poppins/Poppins-Black.ttf') format('truetype');
+    src: url('../fonts/poppins/Poppins-BlackItalic.woff2') format('woff2'),
+    url('../fonts/poppins/Poppins-BlackItalic.woff') format('woff'),
+    url('../fonts/poppins/Poppins-BlackItalic.ttf') format('truetype');
     font-weight: 900;
     font-style: italic;
 }
 
 @font-face {
     font-family: Poppins;
-    src: url('../fonts/poppins/Poppins-BlackItalic.woff2') format('woff2'),
-        url('../fonts/poppins/Poppins-BlackItalic.woff') format('woff'),
-        url('../fonts/poppins/Poppins-BlackItalic.ttf') format('truetype');
+    src: url('../fonts/poppins/Poppins-Black.woff2') format('woff2'),
+    url('../fonts/poppins/Poppins-Black.woff') format('woff'),
+    url('../fonts/poppins/Poppins-Black.ttf') format('truetype');
     font-weight: 900;
 }
 

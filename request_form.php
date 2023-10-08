@@ -308,7 +308,7 @@
     document.getElementById("datePicker2").disabled = true;
 </script>
 </body>
-</html>"
+</html>
 
 
 <!--** PHP Request submit code **-->
