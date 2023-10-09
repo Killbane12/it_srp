@@ -316,11 +316,11 @@
             if (data.approval_ict_dir === 1) {
                 // Update the class and text for this step
                 document.getElementById("ict_dir_step").className = "nav-link completed";
-                ict_dir_text.innerHTML = 'Approved by the Director<span style="font-size: small">(Divisional)</span>'
+                ict_dir_text.innerHTML = 'Approved by the Director<span style="font-size: small">(ICT)</span>'
             } else if (data.approval_ict_dir === 0) {
                 // Update the class and text for this step if declined
                 document.getElementById("ict_dir_step").className = "nav-link declined";
-                div_dir_text.innerHTML = 'Declined by the Director<span style="font-size: small">(Divisional)</span>'
+                div_dir_text.innerHTML = 'Declined by the Director<span style="font-size: small">(ICT)</span>'
             } else if (data.approval_ict_dir === null && data.approval_div_dir != null) {
                 // Update the class and text if approval is pending
                 document.getElementById("ict_dir_step").className = "nav-link processing";
