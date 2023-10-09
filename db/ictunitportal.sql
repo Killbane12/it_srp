@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Oct 06, 2023 at 11:45 AM
+-- Generation Time: Oct 09, 2023 at 10:59 AM
 -- Server version: 10.4.28-MariaDB
 -- PHP Version: 8.2.4
 
@@ -110,7 +110,7 @@ CREATE TABLE `service` (
 
 INSERT INTO `service` (`record_id`, `service`, `date`, `emp_id`, `request_id`, `approval_div_dir`, `div_dir_approval_date`, `approval_ict_dir`, `ict_dir_approval_date`, `status`, `completed_date`, `is_finished`) VALUES
 (0012, 'Meeting @ 1:30 \r\n2nd floor', '2023-09-21', 'EMP003', 'SVC21092023-03343', 1, '2023-09-22', 0, '2023-09-25', NULL, NULL, NULL),
-(0018, 'Test Service 1', '2023-09-25', 'EMP003', 'SVC25092023-04570', 1, '2023-09-25', NULL, NULL, NULL, NULL, NULL),
+(0018, 'Test Service 1', '2023-09-25', 'EMP003', 'SVC25092023-04570', 1, '2023-09-25', 1, '2023-10-09', NULL, NULL, NULL),
 (0019, 'Test service 2\nservice 2', '2023-09-27', 'EMP003', 'SVC27092023-04955', NULL, NULL, NULL, NULL, NULL, NULL, NULL),
 (0023, 'When i get older, i will be stronger, they call me freedom<br />\nJust like a waving flag<br />\n<br />\nAnd then it goes back<br />\nAnd then it goes back<br />\nAnd then it goes back', '2023-10-05', 'EMP001', 'SVC05102023-00527', NULL, NULL, NULL, NULL, NULL, NULL, NULL),
 (0024, 'When i get older, i will be stronger, they call me freedom<br>Just like a waving flag<br>And then it goes back<br>And then it goes back<br>And then it goes back', '2023-10-05', 'EMP002', 'SVC05102023-05363', NULL, NULL, NULL, NULL, NULL, NULL, NULL);
@@ -197,13 +197,13 @@ ALTER TABLE `user`
 -- AUTO_INCREMENT for table `repair`
 --
 ALTER TABLE `repair`
-  MODIFY `record_id` int(4) UNSIGNED ZEROFILL NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=54;
+  MODIFY `record_id` int(4) UNSIGNED ZEROFILL NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=63;
 
 --
 -- AUTO_INCREMENT for table `service`
 --
 ALTER TABLE `service`
-  MODIFY `record_id` int(4) UNSIGNED ZEROFILL NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=25;
+  MODIFY `record_id` int(4) UNSIGNED ZEROFILL NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=38;
 
 --
 -- AUTO_INCREMENT for table `user`

@@ -202,54 +202,68 @@ label.username_label, .password_label {
     margin-top: 10px;
 }
 
-.login_label {
+div.login_label {
     font-size: 2em;
     padding-bottom: 30px;
     margin-top: 10px;
 }
 
-.form_container input[type=text], .form_container input[type=password] {
+input[type=text], input[type=password] {
     font-size: 1em;
     width: 100%;
     height: 5vh;
     margin: 10px 0 20px 0;
     padding: 15px;
     border: none;
-    border-radius: 5px;
+    border-radius: 7px;
     background: white;
 }
 
-.form_container input[type=text]:focus, .form_container input[type=password]:focus {
-    outline: none;
+input[type=text]:hover, input[type=password]:hover {
+    outline: 3px solid rgb(255 101 101 / 75%);
     background-color: #f1f1f1;
+}
+
+input[type=text]:focus, input[type=password]:focus {
+    outline: 2px solid #ff0000;
+    background-color: #ffffff;
 }
 
 .login_popup button {
     width: 60%;
     height: 4.5vh;
     margin: 10px 0;
-    color: #333333;
-    background-color: rgba(255, 255, 255, 0.65);
+    color: #0055ff;
+    border: 2px solid rgba(97, 141, 250, 0.35);
+    background-color: rgba(97, 141, 250, 0.35);
+    transition: 0.3s;
 }
 
 .login_popup .close_btn {
     color: red;
-    border: 1px solid red;
-    background-color: rgba(255, 255, 255, 0.35);
+    border: 2px solid #ff5e5e59;
+    background-color: #ff5e5e59;
+    transition: 0.3s;
 }
 
-.form_container .close_btn:hover {
+.login_popup .close_btn:hover {
     color: #ffffff;
     border: 1px solid red;
     background-color: red;
+    transition: 0.3s;
 }
 
 .login_popup button:hover {
     cursor: pointer;
     text-decoration: none;
-    color: white;
-    border-color: white;
-    background-color: rgba(0, 68, 255, 0.6);
+    color: #ffffff;
+    border: 2px solid rgb(97, 141, 250);
+    background-color: rgb(97, 141, 250);
+    transition: 0.3s;
+}
+
+.login_popup button:focus {
+    outline: 3px solid #ff6200;
 }
 
 .hidden {
