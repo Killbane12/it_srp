@@ -33,22 +33,22 @@ form {
     max-width: 1088px;
     margin: 45px auto;
     padding: 23px;
+    transition: 0.2s;
     border-radius: 0 20px 20px 20px;
     background-color: #fff;
     box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-    transition: 0.2s;
 }
 
 .titleBox {
     display: flex;
-    justify-content: center;
     flex-direction: row;
+    justify-content: center;
 }
 
 table {
     width: 100%;
-    padding-top: 23px;
     margin-top: 70px;
+    padding-top: 23px;
     transition: 0.2s;
 }
 
@@ -84,8 +84,8 @@ input[type="date"] {
     width: 100%;
     margin-bottom: 10px;
     padding: 10px;
-    border: 1px solid #ccc;
     color: black;
+    border: 1px solid #ccc;
     border-radius: 4px;
     background-color: hsl(223 100% 98.5% / 1);
 }
@@ -105,8 +105,8 @@ input[type="date"]:focus {
 }
 
 input[type="date"] {
-    background-color: hsla(210, 5%, 77%, 0.32);
     border: 1px solid rgba(204, 204, 204, 0);
+    background-color: hsla(210, 5%, 77%, 0.32);
 }
 
 .form_buttons {
@@ -119,14 +119,14 @@ input[type="date"] {
 
 button[type="submit"],
 button[type="reset"] {
+    margin: 0 5px;
     padding: 10px 20px;
     cursor: pointer;
+    transition: 0.2s;
     color: #fff;
     border: none;
-    margin: 0 5px;
     border-radius: 4px;
     background-color: #333;
-    transition: 0.2s;
 }
 
 button {
@@ -174,8 +174,8 @@ button:hover {
     form {
         max-width: 90%;
         margin: 50px auto;
-        border-radius: 20px 20px 20px 20px;
         transition: 0.2s;
+        border-radius: 20px 20px 20px 20px;
     }
 
 }
