@@ -85,18 +85,29 @@ if (!isset($_SESSION['role']) || $_SESSION['role'] !== 'admin') {
                     data.forEach(function (item, index) {
                         const tableSource = item.table_source; // Assuming there's a field named table_source in your data
                         let approvalState = item.approval_ict_dir;
+                        let requestId = item.request_id;
                         let approvalText;
-                        let aprv_clr;
+                        let approvalBgClr;
+                        let statusButton;
+                        console.log(requestId);
 
                         if (approvalState === null) {
                             approvalText = "Not yet approved by the director.";
-                            aprv_clr = "rgba(56,54,51,0.1)";
+                            approvalBgClr = "rgba(56,54,51,0.1)";
                         } else if (approvalState === 1) {
                             approvalText = "Approved!";
-                            aprv_clr = "#08A80019";
+                            approvalBgClr = "#08A80019";
                         } else {
                             approvalText = "Declined!";
-                            aprv_clr = "#FF000019";
+                            approvalBgClr = "#FF000019";
+                        }
+
+                        // TODO : Check for any more bugs
+
+                        if (item.status === null) {
+                            statusButton = `<button class="options" id="startRepairBtn"  onclick="startRepair('${item.request_id}','${item.table_source}');"><i class="fa-solid fa-pen-to-square"></i>Start Repair</button>`;
+                        } else {
+                            statusButton = `<button class="options" id="statusBtnBtn"><i class="fa-solid fa-pen-to-square"></i>Update Status</button>`;
                         }
 
                         $("#data-table tbody").append(`
@@ -105,22 +116,22 @@ if (!isset($_SESSION['role']) || $_SESSION['role'] !== 'admin') {
                             <td width=30%>${item.service_issue}</td>
                             <td style="text-align: center">${item.date}</td>
                             <!-- <td>${item.name_initials}</td> -->
-                            <td class=approval_column style="background-color: ${aprv_clr}">
+                            <td class=approval_column style="background-color: ${approvalBgClr}">
                                 <!-- <button class="approval_option approve" data-record-id="${item.record_id}" onclick="approveOrDecline(this, 'approve', '${tableSource}')">Approve</button>
                                 <button class="approval_option decline" data-record-id="${item.record_id}" onclick="approveOrDecline(this, 'decline', '${tableSource}')">Decline</button> -->
                                 <p class="default"> ${approvalText}</p>
                             </td>
                             <td style="align-content: center">
                                 <div class="options_column">
-                                    <button class="options"><i class="fa-solid fa-pen-to-square"></i>Update Status</button>
+                                    ${statusButton}
                                     <div class="options_group">
-                                        <button class="options" onclick="window.location.href='php/generate_pdf.php?record_id=${item.record_id}'"><i class="fa-solid fa-file"></i>View</button>
+                                        <button class="options" onclick="window.location.href='php/generate_pdf.php?record_id=${requestId}'"><i class="fa-solid fa-file"></i>View</button>
                                         <button class="options"><i class="fa-solid fa-print"></i>Print<br><span style="font-size: 0.7em">(Firefox only)</span> </button>
                                     </div>
                                 </div>
                             </td>
                         </tr>
-                    `);
+                        `);
                     });
                 }
             },
@@ -128,9 +139,47 @@ if (!isset($_SESSION['role']) || $_SESSION['role'] !== 'admin') {
                 console.log("Failed to fetch new data");
             }
         });
+        // document.getElementById("startRepairBtn").setAttribute('onclick','writeLED(1,1)')
     }
 
     updateTable();
+
+
+    function startRepair(reqId, tableSource) {
+        console.log(reqId);
+        Swal.fire({
+            title: 'Are you certain you wish to label this request as "Repair Started"?',
+            text: "yes",
+            icon: "warning",
+            showCancelButton: true,
+            // confirmButtonColor: action === "approve" ? "#08a800bf" : "#ff0000bf",
+            // cancelButtonColor: "#808080",
+            confirmButtonText: "Yes",
+        }).then((result) => {
+            if (result.isConfirmed) {
+                $.ajax({
+                    url: "php/update_request_status.php",
+                    method: "POST",
+                    data: {
+                        request_id: reqId,
+                        table_source: tableSource,
+                    },
+                    success: function (response) {
+                        if (response === "success") {
+                            Swal.fire("Updated", "", "success").then(() => {
+                                window.location.reload();
+                            });
+                        } else {
+                            Swal.fire("Error", "Failed to update request status", "error");
+                        }
+                    },
+                    error: function () {
+                        Swal.fire("Error", "Failed to update request status", "error");
+                    },
+                });
+            }
+        });
+    }
 
 </script>
 

@@ -163,20 +163,24 @@
             <ul class="nav nav-pills">
                 <li class="nav-item">
                     <a class="nav-link completed" href="#" id="req_sub_step"></a>
-                    <a class="abc" href="#" id="req_sub_text">Request Submitted</a>
+                    <a class="abc" href="#" id="req_sub_icon"><img src="img/complete.png"></a><br>
+                    <span id="req_sub_text"></span>
                 </li>
                 <li class="nav-item">
                     <a class="nav-link completed" href="#" id="div_dir_step"></a>
-                    <a class="abc" href="#" id="div_dir_text">Director's Approval<span style="font-size: small">(Divisional)</span></a>
+                    <a class="abc" href="#" id="div_dir_icon"></a><br>
+                    <div id="div_dir_text">Director's Approval<span style="font-size: small">(Divisional)</span></div>
                 </li>
                 <li class="nav-item">
                     <a class="nav-link declined" href="#" id="ict_dir_step"></a>
-                    <a class="abc" href="#" id="ict_dir_text">Director's Approval<span
-                            style="font-size: small">(ICT)</span></a>
+                    <a class="abc" href="#" id="ict_dir_icon">Director's Approval<span
+                            style="font-size: small">(ICT)</span></a><br>
+                    <span id="ict_dir_text"></span>
                 </li>
                 <li class="nav-item">
                     <a class="nav-link not-started" href="#" id="rep_status_step"></a>
-                    <a class="abc" href="#" id="rep_status_text">Repair or Service Status</a>
+                    <a class="abc" href="#" id="rep_status_icon">Repair or Service Status</a><br>
+                    <span id="rep_status_text"></span>
                 </li>
                 <li class="nav-item">
                     <a class="nav-link not-started" href="#" id="finish_step"></a>
@@ -290,63 +294,103 @@
                 document.getElementById("valueSerial").textContent = "-not a repair-";
             }
 
-            const div_dir_text = document.getElementById("div_dir_text");
+            const div_dir_icon = document.getElementById("div_dir_icon");
+            const div_dir_text = document.getElementById("div_dir_icon");
+            const ict_dir_icon = document.getElementById("ict_dir_icon");
             const ict_dir_text = document.getElementById("ict_dir_text");
+            const rep_status_icon = document.getElementById("rep_status_icon");
+            const rep_status_text = document.getElementById("rep_status_text");
+            const finish_text = document.getElementById("finish_text");
+            // const finish_text = document.getElementById("finish_text");
+
 
             //Step 2 logic
             if (data.approval_div_dir === 1) {
                 // Update the class and text for this step
                 document.getElementById("div_dir_step").className = "nav-link completed";
-                div_dir_text.innerHTML = 'Approved by the Director<span style="font-size: small">(Divisional)</span>'
+                div_dir_icon.innerHTML = '<img src="img/complete.png">'
+                // div_dir_text.innerHTML = 'Approved by the Director<span style="font-size: small">(Divisional)</span>'
+
             } else if (data.approval_div_dir === 0) {
                 // Update the class and text for this step if declined
                 document.getElementById("div_dir_step").className = "nav-link declined";
-                div_dir_text.innerHTML = 'Declined by the Director<span style="font-size: small">(Divisional)</span>'
+                div_dir_icon.innerHTML = '<img src="img/decline.gif">'
+                // div_dir_text.innerHTML = 'Declined by the Director<span style="font-size: small">(Divisional)</span>';
+
             } else if (data.approval_div_dir === null && data.request_id != null) {
                 // Update the class and text if approval is pending
                 document.getElementById("div_dir_step").className = "nav-link processing";
-                document.getElementById("div_dir_text").textContent = "Approval Pending";
+                div_dir_icon.innerHTML = '<img src="img/processing.gif">'
+                // document.getElementById("div_dir_text").textContent = "Approval Pending";
+
             } else {
                 document.getElementById("div_dir_step").className = "nav-link not-started";
-                div_dir_text.innerHTML = 'Director\'s Approval<span style="font-size: small">(Divisional)</span>'
-                document.getElementById("div_dir_text").textContent = "Director's Approval";
+                div_dir_text.innerHTML = 'Director\'s Approval<span style="font-size: small">(Divisional)</span>';
             }
+
+            // TODO : Update other progress steps
+
 
             //Step 3 logic
             if (data.approval_ict_dir === 1) {
                 // Update the class and text for this step
                 document.getElementById("ict_dir_step").className = "nav-link completed";
-                ict_dir_text.innerHTML = 'Approved by the Director<span style="font-size: small">(ICT)</span>'
+                ict_dir_icon.innerHTML = '<img src="img/complete.png">'
+                // ict_dir_text.innerHTML = 'Approved by the Director<span style="font-size: small">(ICT)</span>';
+
             } else if (data.approval_ict_dir === 0) {
                 // Update the class and text for this step if declined
                 document.getElementById("ict_dir_step").className = "nav-link declined";
-                div_dir_text.innerHTML = 'Declined by the Director<span style="font-size: small">(ICT)</span>'
+                ict_dir_icon.innerHTML = '<img src="img/decline.gif">'
+                // ict_dir_text.innerHTML = 'Declined by the Director<span style="font-size: small">(ICT)</span>';
+
             } else if (data.approval_ict_dir === null && data.approval_div_dir != null) {
                 // Update the class and text if approval is pending
                 document.getElementById("ict_dir_step").className = "nav-link processing";
-                document.getElementById("ict_dir_text").textContent = "Approval Pending";
+                ict_dir_icon.innerHTML = '<img src="img/processing.gif">'
+                // document.getElementById("ict_dir_text").textContent = "Approval Pending";
+
             } else {
                 document.getElementById("ict_dir_step").className = "nav-link not-started";
-                document.getElementById("ict_dir_text").textContent = "Director's Approval";
+                ict_dir_text.innerHTML = 'Director\'s Approval<span style="font-size: small">(ICT)</span>';
             }
+
 
             //Step 4 logic
             if (data.status === 1) {
                 // Update the class and text for this step
                 document.getElementById("rep_status_step").className = "nav-link completed";
-                document.getElementById("rep_status_text").textContent = data.table_source + " Completed";
+                rep_status_icon.innerHTML = '<img src="img/complete.png">'
+                // document.getElementById("rep_status_text").textContent = data.table_source + " Completed";
+
+            } else if (data.status === 0) {
+                // Update the class and text for this step
+                document.getElementById("rep_status_step").className = "nav-link declined";
+                if (data.table_source === 'Repair'){
+                    rep_status_icon.innerHTML = '<img src="img/repair_failed.gif">'
+                    // document.getElementById("rep_status_text").textContent = "Cannot be repaired";
+                } else {
+                    rep_status_icon.innerHTML = '<img src="img/service_declined.gif">'
+                    // document.getElementById("rep_status_text").textContent = "The service cannot be fulfilled";
+                }
+
             } else if (data.status != null) {
                 // Update the class and text for this step if declined
                 document.getElementById("rep_status_step").className = "nav-link working";
-                document.getElementById("rep_status_text").textContent = "Started " + data.table_source;
+                rep_status_icon.innerHTML = '<img src="img/working.png">'
+                // document.getElementById("rep_status_text").textContent = "Started " + data.table_source;
+
             } else if (data.status === null && data.approval_ict_dir != null) {
                 // Update the class and text if approval is pending
                 document.getElementById("rep_status_step").className = "nav-link processing";
-                document.getElementById("rep_status_text").textContent = "Approval Pending";
+                rep_status_icon.innerHTML = '<img src="img/processing.gif">'
+                // document.getElementById("rep_status_text").textContent = "Approval Pending";
+
             } else {
                 document.getElementById("rep_status_step").className = "nav-link not-started";
                 document.getElementById("rep_status_text").textContent = "Director's Approval";
             }
+
 
             //Step 5 logic
             if (data.is_finished === 1) {
@@ -357,10 +401,12 @@
                 //     // Update the class and text for this step if declined
                 //     document.getElementById("finish_step").className = "nav-link working";
                 //     document.getElementById("finish_text").textContent = "Started " + data.table_source;
+
             } else if (data.is_finished === null && data.status === 1) {
                 // Update the class and text if approval is pending
                 document.getElementById("finish_step").className = "nav-link processing";
                 document.getElementById("finish_text").textContent = "Ready to return";
+
             } else {
                 document.getElementById("finish_step").className = "nav-link not-started";
                 document.getElementById("finish_text").textContent = "Director's Approval";

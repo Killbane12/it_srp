@@ -6,28 +6,58 @@ $pdo = new PDO("mysql:host=localhost;dbname=ictunitportal", "root", "");
 // Check if the user is logged in and has a division assigned
 //if (isset($_SESSION['role']) && $_SESSION['role'] === 'director' && isset($_SESSION['division']) && $_SESSION['division'] === 'ICT Unit') {
 $stmt = $pdo->query("
-        (SELECT repair.record_id, 
-                CASE 
-                    WHEN repair.device_type IS NOT NULL AND repair.serial_no IS NOT NULL THEN 
-                        CONCAT(repair.issue, '<br/><br/><p><b>Device type:- </b>', repair.device_type, '<br/><b>Serial no:- </b>', repair.serial_no,'<br/><b>Requested by:- </b>', employee.name_initials, ' (',employee.emp_division, ')<br/><b>Request ID:- </b>', repair.request_id, '</p>') 
-                    ELSE repair.issue 
-                END as service_issue, 
-                repair.date, repair.emp_id, repair.approval_ict_dir, employee.name_initials, employee.emp_division,
-                'repair' as table_source
-        FROM repair 
+    
+    SELECT 
+        repair.record_id, 
+        CASE WHEN repair.device_type IS NOT NULL 
+        AND repair.serial_no IS NOT NULL THEN CONCAT(
+            repair.issue, '<br/><br/><p><b>Device type:- </b>', 
+            repair.device_type, '<br/><b>Serial no:- </b>', 
+            repair.serial_no, '<br/><b>Requested by:- </b>', 
+            employee.name_initials, ' (', employee.emp_division, 
+            ')<br/><b>Request ID:- </b>', repair.request_id, 
+            ' </p>', repair.record_id
+            ) ELSE repair.issue END as service_issue, 
+                repair.date, 
+                repair.emp_id, 
+                repair.request_id, 
+                repair.approval_ict_dir, 
+                repair.status, 
+                employee.name_initials, 
+                employee.emp_division, 
+                'repair' as table_source 
+    FROM 
+        repair 
         JOIN employee ON repair.emp_id = employee.emp_id 
-        WHERE repair.approval_div_dir = 1) 
+    WHERE 
+        repair.approval_div_dir = 1
     
-        UNION ALL 
+    UNION ALL
     
-        (SELECT service.record_id, CONCAT(service.service, '<br/><br/><p><b>Requested by:- </b>', employee.name_initials, ' (',employee.emp_division, ')<br/> <b>Request ID:- </b>', service.request_id, '</p>') as service_issue,
-        service.date, service.emp_id, service.approval_ict_dir, employee.name_initials, employee.emp_division,
-                'service' as table_source
-        FROM service 
+    SELECT 
+        service.record_id, 
+        CONCAT(
+            service.service, '<br/><br/><p><b>Requested by:- </b>', 
+            employee.name_initials, ' (', employee.emp_division, 
+            ')<br/> <b>Request ID:- </b>', 
+            service.request_id, ' </p>', service.record_id
+            ) as service_issue, 
+                service.date, 
+                service.emp_id, 
+                service.request_id, 
+                service.approval_ict_dir, 
+                service.status, 
+                employee.name_initials, 
+                employee.emp_division, 
+                'service' as table_source 
+    FROM 
+        service 
         JOIN employee ON service.emp_id = employee.emp_id 
-        WHERE service.approval_div_dir = 1) 
+        WHERE 
+        service.approval_div_dir = 1
     
-        ORDER BY date");
+    ORDER BY date DESC;
+");
 
 $data = array();
 while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {

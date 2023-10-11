@@ -16,7 +16,9 @@ if (isset($_GET['record_id'])) {
     $recordData = fetchDataForRecord($_GET['record_id']);
     $pdf = new TCPDF(PDF_PAGE_ORIENTATION, PDF_UNIT, PDF_PAGE_FORMAT, true, 'UTF-8', false);
 
+//    echo ($_GET['record_id']);
     $reqID = $recordData['request_id'];
+//    echo ($reqID);
     // set document information
     $pdf->SetCreator(PDF_CREATOR);
     $pdf->SetAuthor('ICT Unit (Ministry of Environment)');
@@ -394,7 +396,7 @@ EOD;
         </tr>
         <tr style="font-size: 13pt;">
             <td style="width: 3%; line-height:0.5">4) </td>
-            <td style="width: 97%; line-height:0.5" colspan="3">Accountant (Supplies)<br/> </td>
+            <td style="width: 97%; line-height:0.5" colspan="3">Accounts / Admin division<br/> </td>
         </tr>
         <tr style="font-size: 12pt; line-height:1">
             <td style="width: 3%"></td>
@@ -412,7 +414,7 @@ EOD;
         </tr>
         <tr style="font-size: 12pt; line-height:1.3">
             <td style="width: 3%"></td>
-            <td style="width: 65%">Director</td>
+            <td style="width: 65%">Director / Senior Assistant Secretary (Admin)</td>
             <td style="width: 30%">Seal&nbsp; : <sub>..........................................................</sub></td>
         </tr>
         <tr style="font-size: 12pt; line-height:1.5">
@@ -505,7 +507,7 @@ function fetchDataForRecord($recordId)
 {
     global $pdo;
     $stmt = $pdo->prepare("
-        (SELECT 
+        SELECT 
             repair.record_id, 
             CASE 
                 WHEN repair.device_type IS NOT NULL AND repair.serial_no IS NOT NULL THEN CONCAT(repair.issue, '<br/><p><b>Device type:- </b>', repair.device_type, '<br/><b>Serial no:- </b>', repair.serial_no,'<br/><b>Requested by:- </b>', employee.name_initials, ' (',employee.emp_division, ')<br/><b>Request ID:- </b>', repair.request_id, '</p>') 
@@ -528,11 +530,11 @@ function fetchDataForRecord($recordId)
             'repair' as table_source
         FROM repair  
         JOIN employee ON repair.emp_id = employee.emp_id 
-        WHERE repair.record_id = :recordId)
+        WHERE repair.request_id = :recordId
         
         UNION ALL 
         
-        (SELECT 
+        SELECT 
             service.record_id, 
             CONCAT(service.service, '<br/><p><b>Requested by:- </b>', employee.name_initials, ' (',employee.emp_division, ')<br/> <b>Request ID:- </b>', service.request_id, '</p>') as service_issue, 
             NULL as device_type,
@@ -552,9 +554,9 @@ function fetchDataForRecord($recordId)
             'service' as table_source
         FROM service 
         JOIN employee ON service.emp_id = employee.emp_id 
-        WHERE service.record_id = :recordId)");
+        WHERE service.request_id = :recordId");
 
-    $stmt->bindParam(':recordId', $recordId, PDO::PARAM_INT);
+    $stmt->bindParam(':recordId', $recordId, PDO::PARAM_STR);
     $stmt->execute();
     $recordData = $stmt->fetch(PDO::FETCH_ASSOC);
     return $recordData;

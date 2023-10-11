@@ -186,8 +186,8 @@ ul.nav.nav-pills {
 li.nav-item {
     height: 250px;
     margin: 20px auto;
+    text-align: center;
 }
-
 
 .nav-pills .nav-link {
     position: relative;
@@ -219,6 +219,10 @@ li.nav-item {
     text-decoration: none;
     border-radius: 50%;
     background-color: #ffffff;
+}
+
+img {
+    width: inherit;
 }
 
 .declined {
@@ -310,6 +314,15 @@ li.nav-item {
     content: '';
     background-color: rgba(76, 175, 80, 0);
 }
+
+div#div_dir_text {
+    word-wrap: break-word;
+    width: 150px;
+    margin: -100px auto;
+    display: flex;
+    flex-direction: column;
+}
+
 
 
 @media (max-width: 1920px) {

@@ -1,0 +1,92 @@
+
+Step 1 - Submission
+==================
+statue 1 - Completed:
+	• Checkmark
+	• Request Submitted.
+
+*No failed, declined, processing or not started stated for this*
+
+
+
+
+Step 2 - Divisional
+==================
+status 1 - Completed:
+	• Checkmark
+	• "Approved by the Director (requester's division)"
+	• Approved date
+
+status 2 - Declined:
+	• Denied gif
+	• "Declined by the director (requester's division)"
+	• Declined date
+
+status 3 - waiting:
+	• waiting/processing gif
+	• "Waiting for director's approval (requester's division)"
+
+status 4 - Pending step
+	• Pending icon
+	• "Director's Approval (requester's division)" (in different color)
+
+
+
+
+Step 3 - Divisional
+==================
+status 1 - Completed:
+	• Checkmark
+	• "Approved by the Director (ICT)"
+	• Approved date
+
+status 2 - Declined:
+	• Denied gif
+	• "Declined by the director (ICT)"
+	• Declined date
+
+status 3 - waiting:
+	• waiting/processing gif
+	• "Waiting for director's approval (ICT)"
+
+status 4 - Pending step
+	• Pending icon
+	• "Director's Approval (ICT)" (in different color)
+
+
+
+
+Step 4 - ICT Unit
+==================
+status 1 - Completed (value 1):
+	• Checkmark
+	• "Repair Complete"
+	• Remark (partial repairs)
+	• Completed date
+
+
+status 2 - Failed/Cannot Repair (value 0):
+	• Repair failed gif
+	• "Cannot be repaired" 
+	• Reason/Remark
+	• repair fail date
+
+status 3 - Working (value 2-9):
+	• Working gif
+	• "Being repaird"
+
+status 3 - Waiting (value null && prev step=null):
+	• Waiting/processing gif
+	• "The request has not yet been processed by the ICT unit."
+
+status 4 - Pending step (value null)
+	• Pending icon
+	• "ICT Unit" (in different color)
+
+
+
+
+Step 5 - Final/Finished
+==================
+	• 
+
