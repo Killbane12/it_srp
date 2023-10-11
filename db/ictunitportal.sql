@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Oct 09, 2023 at 12:30 PM
+-- Generation Time: Oct 11, 2023 at 12:43 PM
 -- Server version: 10.4.28-MariaDB
 -- PHP Version: 8.2.4
 
@@ -74,9 +74,9 @@ CREATE TABLE `repair` (
 
 INSERT INTO `repair` (`record_id`, `device_type`, `serial_no`, `issue`, `date`, `emp_id`, `request_id`, `approval_div_dir`, `div_dir_approval_date`, `approval_ict_dir`, `ict_dir_approval_date`, `status`, `completed_date`, `is_finished`) VALUES
 (0001, 'Laptop', '123456', 'Battery Issue', '2023-09-19', 'EMP001', 'REP21092023-07419', NULL, NULL, NULL, NULL, NULL, NULL, NULL),
-(0002, 'Printer', '789132', 'Toner not working', '2023-09-19', 'EMP003', 'REP21092023-04229', NULL, NULL, NULL, NULL, NULL, NULL, NULL),
+(0002, 'Printer', '789132', 'Toner not working', '2023-09-19', 'EMP003', 'REP21092023-04229', 1, '2023-10-11', 0, '2023-10-11', NULL, NULL, NULL),
 (0003, 'Scanner', '885369841', 'Won\'t scan', '2023-09-20', 'EMP005', 'REP22092023-05059', NULL, NULL, NULL, NULL, NULL, NULL, NULL),
-(0004, 'Desktop', '456789', 'Power supply<br/>fried', '2023-09-21', 'EMP002', 'REP21092023-05392', 1, '2023-09-22', 1, '2023-09-23', 2, NULL, NULL),
+(0004, 'Desktop', '456789', 'Power supply<br/>\nfried', '2023-09-21', 'EMP002', 'REP21092023-05392', 1, '2023-09-22', 1, '2023-09-23', 2, NULL, NULL),
 (0005, 'Laptop', '6969420iio2', 'Display damage', '2023-09-22', 'EMP004', 'REP22092023-01612', NULL, NULL, NULL, NULL, NULL, NULL, NULL),
 (0006, 'Laptop', '00214576523', 'Test issue', '2023-09-27', 'EMP003', 'REP27092023-01922', 1, '2023-10-02', NULL, NULL, NULL, NULL, NULL),
 (0007, 'Scanner', '45678912', 'Test repair 2', '2023-10-02', 'EMP003', 'REP02102023-02262', NULL, NULL, NULL, NULL, NULL, NULL, NULL),
