@@ -206,6 +206,7 @@ div.login_label {
     font-size: 2em;
     padding-bottom: 30px;
     margin-top: 10px;
+    color: #151515;
 }
 
 input[type=text], input[type=password] {
@@ -243,23 +244,23 @@ input[type=text]:focus, input[type=password]:focus {
     color: red;
     border: 2px solid #ff5e5e59;
     background-color: #ff5e5e59;
-    transition: 0.3s;
+    transition: 0.2s;
 }
 
 .login_popup .close_btn:hover {
     color: #ffffff;
-    border: 1px solid red;
-    background-color: red;
-    transition: 0.3s;
+    border: 1px solid #ff3333;
+    background-color: #ff3333;
+    transition: 0.2s;
 }
 
 .login_popup button:hover {
     cursor: pointer;
     text-decoration: none;
     color: #ffffff;
-    border: 2px solid rgb(97, 141, 250);
+    border: 2px solid rgb(97, 138, 242);
     background-color: rgb(97, 141, 250);
-    transition: 0.3s;
+    transition: 0.2s;
 }
 
 .login_popup button:focus {
@@ -364,7 +365,7 @@ input[type=text]:focus, input[type=password]:focus {
 
 @media (max-width: 540px) {
     .home_page {
-        margin-top: -8vh;
+        /*margin-top: -8vh;*/
         transition: 0.2s;
     }
 

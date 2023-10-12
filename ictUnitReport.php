@@ -30,7 +30,7 @@ if (!isset($_SESSION['role']) || $_SESSION['role'] !== 'admin') {
     <script src="js/http_kit.fontawesome.com_9ff8af40aa.js" crossorigin="anonymous"></script>
 </head>
 <header>
-    <div class="logoBx" onclick="window.location.href='index.html';">
+    <div class="logoBx sticky" id="pageHeader" onclick="window.location.href='index.html';">
         <img alt="image" class="logo_png" src="./img/logo_placeholder.png"/>
         <h1 class="logo_text">IT Unit <br/> Service Request Portal</h1>
     </div>
@@ -40,6 +40,7 @@ if (!isset($_SESSION['role']) || $_SESSION['role'] !== 'admin') {
         <a href="help.html"><label class="help_label" for="help-icon">Help</label></a>
     </div>
 </header>
+
 <body>
 
 <div class="titleBox">
@@ -89,44 +90,49 @@ if (!isset($_SESSION['role']) || $_SESSION['role'] !== 'admin') {
                         let approvalText;
                         let approvalBgClr;
                         let statusButton;
-                        console.log(requestId);
 
                         if (approvalState === null) {
-                            approvalText = "Not yet approved by the director.";
+                            approvalText = "Not yet approved by the director";
                             approvalBgClr = "rgba(56,54,51,0.1)";
                         } else if (approvalState === 1) {
-                            approvalText = "Approved!";
+                            approvalText = "Approved";
                             approvalBgClr = "#08A80019";
                         } else {
-                            approvalText = "Declined!";
+                            approvalText = "Declined";
                             approvalBgClr = "#FF000019";
                         }
 
+                        console.log(requestId + " " + approvalText);
+
                         // TODO : Check for any more bugs
 
-                        if (item.status === null) {
-                            statusButton = `<button class="options" id="startRepairBtn"  onclick="startRepair('${item.request_id}','${item.table_source}');"><i class="fa-solid fa-pen-to-square"></i>Start Repair</button>`;
+                        if (item.status === null && approvalState === 1) {
+                            statusButton = `<button class="options enabled startRepair" id="startRepairBtn"  onclick="startRepair('${item.request_id}','${item.table_source}');"><i class="fa-solid fa-pen-to-square"></i>Start Repair</button>`;
+
+                        } else if (item.status === null && approvalState === null || approvalState === 0) {
+                            statusButton = `<button class="options disabled" id="disabledStatusBtn" disabled><i class="fa-solid fa-pen-to-square"></i>Start Repair</button>`;
+
                         } else {
-                            statusButton = `<button class="options" id="statusBtnBtn"><i class="fa-solid fa-pen-to-square"></i>Update Status</button>`;
+                            statusButton = `<button class="options enabled updateStatus" id="statusBtnBtn"><i class="fa-solid fa-pen-to-square"></i>Update Status</button>`;
                         }
 
                         $("#data-table tbody").append(`
                         <tr>
                             <td style="text-align: center">${index + 1}</td>
                             <td width=30%>${item.service_issue}</td>
-                            <td style="text-align: center">${item.date}</td>
+                            <td style="text-align: center; vertical-align: middle">${item.date}</td>
                             <!-- <td>${item.name_initials}</td> -->
-                            <td class=approval_column style="background-color: ${approvalBgClr}">
+                            <td valign="middle" class=approval_column style="background-color: ${approvalBgClr}; vertical-align: middle">
                                 <!-- <button class="approval_option approve" data-record-id="${item.record_id}" onclick="approveOrDecline(this, 'approve', '${tableSource}')">Approve</button>
                                 <button class="approval_option decline" data-record-id="${item.record_id}" onclick="approveOrDecline(this, 'decline', '${tableSource}')">Decline</button> -->
                                 <p class="default"> ${approvalText}</p>
                             </td>
-                            <td style="align-content: center">
+                            <td style="align-content: center; vertical-align: middle">
                                 <div class="options_column">
                                     ${statusButton}
                                     <div class="options_group">
-                                        <button class="options" onclick="window.location.href='php/generate_pdf.php?record_id=${requestId}'"><i class="fa-solid fa-file"></i>View</button>
-                                        <button class="options"><i class="fa-solid fa-print"></i>Print<br><span style="font-size: 0.7em">(Firefox only)</span> </button>
+                                        <button class="options enabled" onclick="window.location.href='php/generate_pdf.php?record_id=${requestId}'"><i class="fa-solid fa-file"></i>View</button>
+                                        <button class="options enabled"><i class="fa-solid fa-print"></i>Print<br><span style="font-size: 0.7em">(Firefox only)</span> </button>
                                     </div>
                                 </div>
                             </td>
@@ -148,13 +154,15 @@ if (!isset($_SESSION['role']) || $_SESSION['role'] !== 'admin') {
     function startRepair(reqId, tableSource) {
         console.log(reqId);
         Swal.fire({
-            title: 'Are you certain you wish to label this request as "Repair Started"?',
-            text: "yes",
+            title: 'Confirm marking as "Repair Started"?',
+            text: 'Are you sure you wish to label this request as "Repair Started"?',
             icon: "warning",
             showCancelButton: true,
-            // confirmButtonColor: action === "approve" ? "#08a800bf" : "#ff0000bf",
-            // cancelButtonColor: "#808080",
+            confirmButtonColor: "#08a800bf",
+            cancelButtonColor: "#f54444",
             confirmButtonText: "Yes",
+            cancelButtonText: "No",
+            backdrop: 'rgba(0,0,0,0.6)',
         }).then((result) => {
             if (result.isConfirmed) {
                 $.ajax({
@@ -180,6 +188,22 @@ if (!isset($_SESSION['role']) || $_SESSION['role'] !== 'admin') {
             }
         });
     }
+
+    // When the user scrolls the page, execute myFunction
+    // window.onscroll = function() {myFunction()};
+    //
+    // // Get the header
+    // var header = document.getElementById("pageHeader");
+    //
+    // // Add the sticky class to the header when you reach its scroll position. Remove "sticky" when you leave the scroll position
+    // function myFunction() {
+    //     if (window.pageYOffset > 0) {
+    //         header.classList.add("sticky");
+    //     } else {
+    //         header.classList.remove("sticky");
+    //     }
+    // }
+
 
 </script>
 

@@ -120,6 +120,7 @@ if (!isset($_SESSION['role']) || $_SESSION['role'] !== 'director') {
             confirmButtonColor: action === "approve" ? "#08a800bf" : "#ff0000bf",
             cancelButtonColor: "#808080",
             confirmButtonText: confirmationText,
+            backdrop: 'rgba(0,0,0,0.6)',
         }).then((result) => {
             if (result.isConfirmed) {
                 $.ajax({

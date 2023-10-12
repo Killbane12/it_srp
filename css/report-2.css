@@ -5,8 +5,9 @@ button.options {
     align-items: center;
     flex-direction: row;
     flex-wrap: wrap;
-    justify-content: space-around;
+    justify-content: space-evenly;
     width: 100px;
+    max-width: 100px;
     margin: 5px;
     padding: 5px;
     cursor: pointer;
@@ -14,11 +15,53 @@ button.options {
     border: 1px solid rgba(8, 168, 0, 0.75);
     border-radius: 5px;
     background-color: hsla(117, 100%, 33%, 0.1);
+    transition: 0.1s;
+}
+
+button.options.disabled {
+    cursor: unset;
+    color: rgba(56, 51, 51, 0.5);
+    border: 1px solid rgba(153, 153, 153, 0.75);
+    background-color: hsla(0, 0%, 60%, 0.1);
+}
+
+button.startRepair {
+    color: rgb(56, 51, 51);
+    border: 1px solid rgba(115, 46, 9, 0.75);
+    background-color: rgba(115, 46, 9, 0.10);
+    transition: 0.1s;
 }
 
 button.options:hover {
-    border: 1px solid rgba(8, 168, 0, 0.3);
+    border: 1px solid rgba(7, 168, 0, 0.4);
     background-color: hsla(117, 100%, 33%, 0.3);
+    transition: 0.1s;
+}
+
+button.startRepair:hover {
+    border: 1px solid rgba(115, 46, 9, 0.4);
+    background-color: rgba(115, 46, 9, 0.3);
+    transition: 0.1s;
+}
+
+button.options.disabled:hover {
+    border: 1px solid rgba(153, 153, 153, 0.75);
+    background-color: hsla(0, 0%, 60%, 0.1);
+    transition: 0.1s;
+}
+
+button.options.enabled:active {
+    width: 95px;
+    margin: 5pt 2pt 5pt 4.25pt;
+    padding: 2.5pt;
+    border: 1px solid rgba(8, 168, 0, 0.6);
+    background-color: hsla(117, 100%, 33%, 0.5);
+}
+
+button.options.startRepair:active {
+    color: black;
+    border: 1px solid rgba(115, 46, 9, 0.6);
+    background-color: rgba(115, 46, 9, 0.5);
 }
 
 i.fa-solid {

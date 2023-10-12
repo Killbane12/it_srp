@@ -20,6 +20,7 @@
         /*==================*/
         .tab {
             display: none;
+            /*margin: 130px auto 40px auto;*/
         }
 
         .active {
@@ -84,7 +85,7 @@
         @media (max-width: 540px) {
             .tab_bar {
                 width: 100%;
-                margin: -121px 0 0 0;
+                margin: -120px 0 0 0;
                 transition: 0.2s;
             }
 
@@ -476,7 +477,8 @@
                         title: "Request submitted!",
                         html: "Use below request ID to view progress.<br>Request ID: <b>" + data.requestID + "</b>",
                         icon: "success",
-                        confirmButtonText: "Ok"
+                        confirmButtonText: "Ok",
+                        backdrop: 'rgba(0,0,0,0.6)'
                     }).then(function () {
                         window.location.href = "";
                     });
@@ -487,7 +489,8 @@
                         text: "This request has already been submitted.",
                         html: "Use below request ID to view progress.<br>Request ID: <b>" + data.requestID + "</b>",
                         icon: "error",
-                        confirmButtonText: "Ok"
+                        confirmButtonText: "Ok",
+                        backdrop: 'rgba(0,0,0,0.6)'
                     });
                 }
             },

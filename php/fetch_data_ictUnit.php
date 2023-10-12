@@ -16,7 +16,7 @@ $stmt = $pdo->query("
             repair.serial_no, '<br/><b>Requested by:- </b>', 
             employee.name_initials, ' (', employee.emp_division, 
             ')<br/><b>Request ID:- </b>', repair.request_id, 
-            ' </p>', repair.record_id
+            ' </p>'
             ) ELSE repair.issue END as service_issue, 
                 repair.date, 
                 repair.emp_id, 
@@ -26,9 +26,8 @@ $stmt = $pdo->query("
                 employee.name_initials, 
                 employee.emp_division, 
                 'repair' as table_source 
-    FROM 
-        repair 
-        JOIN employee ON repair.emp_id = employee.emp_id 
+    FROM repair JOIN employee 
+        ON repair.emp_id = employee.emp_id 
     WHERE 
         repair.approval_div_dir = 1
     
@@ -40,7 +39,7 @@ $stmt = $pdo->query("
             service.service, '<br/><br/><p><b>Requested by:- </b>', 
             employee.name_initials, ' (', employee.emp_division, 
             ')<br/> <b>Request ID:- </b>', 
-            service.request_id, ' </p>', service.record_id
+            service.request_id, ' </p>'
             ) as service_issue, 
                 service.date, 
                 service.emp_id, 
@@ -50,12 +49,12 @@ $stmt = $pdo->query("
                 employee.name_initials, 
                 employee.emp_division, 
                 'service' as table_source 
-    FROM 
-        service 
-        JOIN employee ON service.emp_id = employee.emp_id 
-        WHERE 
-        service.approval_div_dir = 1
+    FROM service JOIN employee 
+        ON service.emp_id = employee.emp_id
+    WHERE 
+    service.approval_div_dir = 1
     
+    GROUP BY approval_ict_dir
     ORDER BY date DESC;
 ");
 

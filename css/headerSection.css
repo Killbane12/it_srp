@@ -24,8 +24,9 @@ body {
 }
 
 header {
-    position: relative;
-    z-index: 3;
+    position: sticky;
+    z-index: 999;
+    top: 0;
     display: flex;
     align-content: flex-start;
     align-items: center;
@@ -33,9 +34,11 @@ header {
     flex-wrap: wrap;
     justify-content: space-between;
     width: 100%;
+    /*margin-top: -40px;*/
     height: 10vh;
     padding: 0 10vw 0 10vw;
     transition: 0.2s;
+    border-bottom: 2px solid hsl(0deg 8% 43% / 5%);
     background-color: rgba(255, 255, 255, 0.62);
     backdrop-filter: blur(30px);
 }

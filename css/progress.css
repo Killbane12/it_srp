@@ -315,10 +315,11 @@ img {
     background-color: rgba(76, 175, 80, 0);
 }
 
-div#div_dir_text {
+div.step_description {
+    font-size: 0.9em;
     word-wrap: break-word;
     width: 150px;
-    margin: -100px auto;
+    margin: -110px auto;
     display: flex;
     flex-direction: column;
 }
