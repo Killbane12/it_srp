@@ -300,6 +300,8 @@
                 document.getElementById("valueSerial").textContent = "-not a repair-";
             }
 
+            const req_sub_icon = document.getElementById("req_sub_icon");
+            const req_sub_text = document.getElementById("req_sub_text");
             const div_dir_icon = document.getElementById("div_dir_icon");
             const div_dir_text = document.getElementById("div_dir_text");
             const ict_dir_icon = document.getElementById("ict_dir_icon");
@@ -319,6 +321,7 @@
             const PendingImg = "pending.gif";
 
             let disabledStepColor = 'rgba(128,128,128,0.7)';
+            let completedStepsColor = 'rgba(0,0,0,0.55)';
 
             //Step 2 logic
             if (data.request_id === null) {
@@ -334,21 +337,23 @@
                 document.getElementById("div_dir_step").className = "nav-link completed";
                 div_dir_icon.innerHTML = '<img src="img/' + completeImg + '">';
                 div_dir_text.innerHTML = '<b>Approved by the Director</b><span style="font-size: small">(' + emp_division + ' division)</span>';
+                req_sub_text.style.color = completedStepsColor;
 
             } else if (data.approval_div_dir === 0) {
                 document.getElementById("div_dir_step").className = "nav-link declined";
                 div_dir_icon.innerHTML = '<img src="img/' + declineImg + '">';
                 div_dir_text.innerHTML = '<b>Declined by the Director</b><span style="font-size: small">(' + emp_division + ' division)</span>';
+                req_sub_text.style.color = completedStepsColor;
 
             } else if (data.approval_div_dir === null && data.request_id != null) {
                 document.getElementById("div_dir_step").className = "nav-link processing";
                 div_dir_icon.innerHTML = '<img src="img/' + processingImg + '">';
                 div_dir_text.innerHTML = '</b>Waiting for director\'s approval</b><span style="font-size: small">(' + emp_division + ' division)</span>';
-                // document.getElementById("div_dir_text").textContent = "Approval Pending";
+                req_sub_text.style.color = completedStepsColor;
 
             } else {
                 document.getElementById("div_dir_step").className = "nav-link not-started";
-                ict_dir_icon.innerHTML = '<img src="img/' + PendingImg + '">';
+                div_dir_icon.innerHTML = '<img src="img/' + PendingImg + '">';
                 div_dir_text.innerHTML = 'Director\'s Approval<span style="font-size: small">(' + emp_division + ' division)</span>';
             }
 
@@ -368,16 +373,19 @@
                 document.getElementById("ict_dir_step").className = "nav-link completed";
                 ict_dir_icon.innerHTML = '<img src="img/' + completeImg + '">';
                 ict_dir_text.innerHTML = '<b>Approved by the Director</b><span style="font-size: small">(ICT)</span>';
+                div_dir_text.style.color = completedStepsColor;
 
             } else if (data.approval_ict_dir === 0) {
                 document.getElementById("ict_dir_step").className = "nav-link declined";
                 ict_dir_icon.innerHTML = '<img src="img/' + declineImg + '">';
                 ict_dir_text.innerHTML = '<b>Declined by the Director</b><span style="font-size: small">(ICT)</span>';
+                div_dir_text.style.color = completedStepsColor;
 
             } else if (data.approval_ict_dir === null && data.approval_div_dir != null) {
                 document.getElementById("ict_dir_step").className = "nav-link processing";
                 ict_dir_icon.innerHTML = '<img src="img/' + processingImg + '">';
                 ict_dir_text.innerHTML = '<b>Waiting for director\'s approval</b><span style="font-size: small">(ICT)</span>';
+                div_dir_text.style.color = completedStepsColor;
 
             } else {
                 document.getElementById("ict_dir_step").className = "nav-link not-started";
@@ -398,6 +406,7 @@
                 document.getElementById("rep_status_step").className = "nav-link completed";
                 rep_status_icon.innerHTML = '<img src="img/' + completeImg + '">';
                 rep_status_text.innerHTML = '<b>Repair Complete</b>';
+                ict_dir_text.style.color = completedStepsColor;
 
             } else if (data.status === 0) {
                 // Update the class and text for this step
@@ -412,15 +421,19 @@
                     //     TODO : Display the remark msg on mouse hover
                 }
 
+                ict_dir_text.style.color = completedStepsColor;
+
             } else if (data.status != null) {
                 document.getElementById("rep_status_step").className = "nav-link working";
                 rep_status_icon.innerHTML = '<img src="img/' + workingImg + '">';
                 rep_status_text.innerHTML = '<b>' + tableSource + ' in Progress</b>';
+                ict_dir_text.style.color = completedStepsColor;
 
             } else if (data.status === null && data.approval_ict_dir != null) {
                 document.getElementById("rep_status_step").className = "nav-link processing";
                 rep_status_icon.innerHTML = '<img src="img/' + processingImg + '">';
                 rep_status_text.innerHTML = '</b>The ' + tableSource + 'is yet to be addressed by the ICT Unit</b>';
+                ict_dir_text.style.color = completedStepsColor;
 
             } else {
                 document.getElementById("rep_status_step").className = "nav-link not-started";

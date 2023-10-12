@@ -104,7 +104,8 @@ if (!isset($_SESSION['role']) || $_SESSION['role'] !== 'admin') {
 
                         console.log(requestId + " " + approvalText);
 
-                        // TODO : Check for any more bugs
+                        // TODO : Service and repair should have 2 different start buttons
+                        // TODO : For services : After clicked on 'Start Service' it should update to 'Service Complete'. Then it can be disabled.
 
                         if (item.status === null && approvalState === 1) {
                             statusButton = `<button class="options enabled startRepair" id="startRepairBtn"  onclick="startRepair('${item.request_id}','${item.table_source}');"><i class="fa-solid fa-pen-to-square"></i>Start Repair</button>`;
