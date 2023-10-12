@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Oct 11, 2023 at 12:43 PM
+-- Generation Time: Oct 12, 2023 at 12:42 PM
 -- Server version: 10.4.28-MariaDB
 -- PHP Version: 8.2.4
 
@@ -65,6 +65,7 @@ CREATE TABLE `repair` (
   `ict_dir_approval_date` date DEFAULT NULL,
   `status` tinyint(1) DEFAULT NULL,
   `completed_date` date DEFAULT NULL,
+  `remarks` varchar(1024) CHARACTER SET utf8 COLLATE utf8_general_ci DEFAULT NULL,
   `is_finished` tinyint(1) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
 
@@ -72,16 +73,16 @@ CREATE TABLE `repair` (
 -- Dumping data for table `repair`
 --
 
-INSERT INTO `repair` (`record_id`, `device_type`, `serial_no`, `issue`, `date`, `emp_id`, `request_id`, `approval_div_dir`, `div_dir_approval_date`, `approval_ict_dir`, `ict_dir_approval_date`, `status`, `completed_date`, `is_finished`) VALUES
-(0001, 'Laptop', '123456', 'Battery Issue', '2023-09-19', 'EMP001', 'REP21092023-07419', NULL, NULL, NULL, NULL, NULL, NULL, NULL),
-(0002, 'Printer', '789132', 'Toner not working', '2023-09-19', 'EMP003', 'REP21092023-04229', 1, '2023-10-11', 0, '2023-10-11', NULL, NULL, NULL),
-(0003, 'Scanner', '885369841', 'Won\'t scan', '2023-09-20', 'EMP005', 'REP22092023-05059', NULL, NULL, NULL, NULL, NULL, NULL, NULL),
-(0004, 'Desktop', '456789', 'Power supply<br/>\nfried', '2023-09-21', 'EMP002', 'REP21092023-05392', 1, '2023-09-22', 1, '2023-09-23', 2, NULL, NULL),
-(0005, 'Laptop', '6969420iio2', 'Display damage', '2023-09-22', 'EMP004', 'REP22092023-01612', NULL, NULL, NULL, NULL, NULL, NULL, NULL),
-(0006, 'Laptop', '00214576523', 'Test issue', '2023-09-27', 'EMP003', 'REP27092023-01922', 1, '2023-10-02', NULL, NULL, NULL, NULL, NULL),
-(0007, 'Scanner', '45678912', 'Test repair 2', '2023-10-02', 'EMP003', 'REP02102023-02262', NULL, NULL, NULL, NULL, NULL, NULL, NULL),
-(0008, 'Desktop', '00214576523', 'hdjfhsflahs asuiodhg ilh af ahfasdflg kfzsglagsalgasd<br/>\ndfjdfjh<br/>\ndfhjdh<br/>\nasd\nasd', '2023-10-04', 'EMP001', 'REP04102023-01609', NULL, NULL, NULL, NULL, NULL, NULL, NULL),
-(0009, 'Desktop', '456789', 'Hello<br />\r\nDarkness<br />\r\nMy old friend.<br />\r\nI have come to talk with you agian', '2023-10-05', 'EMP001', 'REP05102023-3785', NULL, NULL, NULL, NULL, NULL, NULL, NULL);
+INSERT INTO `repair` (`record_id`, `device_type`, `serial_no`, `issue`, `date`, `emp_id`, `request_id`, `approval_div_dir`, `div_dir_approval_date`, `approval_ict_dir`, `ict_dir_approval_date`, `status`, `completed_date`, `remarks`, `is_finished`) VALUES
+(0001, 'Laptop', '123456', 'Battery Issue', '2023-09-19', 'EMP001', 'REP21092023-07419', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
+(0002, 'Printer', '789132', 'Toner not working', '2023-09-19', 'EMP003', 'REP21092023-04229', 1, '2023-10-11', 0, '2023-10-11', NULL, NULL, NULL, NULL),
+(0003, 'Scanner', '885369841', 'Won\'t scan', '2023-09-20', 'EMP005', 'REP22092023-05059', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
+(0004, 'Desktop', '456789', 'Power supply<br/>\nfried', '2023-09-21', 'EMP002', 'REP21092023-05392', 1, '2023-09-22', 1, '2023-09-23', 2, NULL, NULL, NULL),
+(0005, 'Laptop', '6969420iio2', 'Display damage', '2023-09-22', 'EMP004', 'REP22092023-01612', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
+(0006, 'Laptop', '00214576523', 'Test issue', '2023-09-27', 'EMP003', 'REP27092023-01922', 1, '2023-10-02', NULL, NULL, NULL, NULL, NULL, NULL),
+(0007, 'Scanner', '45678912', 'Test repair 2', '2023-10-02', 'EMP003', 'REP02102023-02262', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
+(0008, 'Desktop', '00214576523', 'hdjfhsflahs asuiodhg ilh af ahfasdflg kfzsglagsalgasd<br/>\ndfjdfjh<br/>\ndfhjdh<br/>\nasd\nasd', '2023-10-04', 'EMP001', 'REP04102023-01609', 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
+(0009, 'Desktop', '456789', 'Hello<br />\r\nDarkness<br />\r\nMy old friend.<br />\r\nI have come to talk with you agian', '2023-10-05', 'EMP001', 'REP05102023-3785', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL);
 
 -- --------------------------------------------------------
 
@@ -101,6 +102,7 @@ CREATE TABLE `service` (
   `ict_dir_approval_date` date DEFAULT NULL,
   `status` tinyint(1) DEFAULT NULL,
   `completed_date` date DEFAULT NULL,
+  `remarks` varchar(1024) CHARACTER SET utf8 COLLATE utf8_general_ci DEFAULT NULL,
   `is_finished` tinyint(1) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
 
@@ -108,12 +110,12 @@ CREATE TABLE `service` (
 -- Dumping data for table `service`
 --
 
-INSERT INTO `service` (`record_id`, `service`, `date`, `emp_id`, `request_id`, `approval_div_dir`, `div_dir_approval_date`, `approval_ict_dir`, `ict_dir_approval_date`, `status`, `completed_date`, `is_finished`) VALUES
-(0001, 'Meeting @ 1:30 \r\n2nd floor', '2023-09-21', 'EMP003', 'SVC21092023-03343', 1, '2023-09-22', 0, '2023-09-25', NULL, NULL, NULL),
-(0002, 'Test Service 1', '2023-09-25', 'EMP003', 'SVC25092023-04570', 1, '2023-09-25', 1, '2023-10-09', NULL, NULL, NULL),
-(0003, 'Test service 2\nservice 2', '2023-09-27', 'EMP003', 'SVC27092023-04955', NULL, NULL, NULL, NULL, NULL, NULL, NULL),
-(0004, 'When i get older, i will be stronger, they call me freedom<br />\nJust like a waving flag<br />\n<br />\nAnd then it goes back<br />\nAnd then it goes back<br />\nAnd then it goes back', '2023-10-05', 'EMP001', 'SVC05102023-00527', NULL, NULL, NULL, NULL, NULL, NULL, NULL),
-(0005, 'When i get older, i will be stronger, they call me freedom<br>Just like a waving flag<br>And then it goes back<br>And then it goes back<br>And then it goes back', '2023-10-05', 'EMP002', 'SVC05102023-05363', NULL, NULL, NULL, NULL, NULL, NULL, NULL);
+INSERT INTO `service` (`record_id`, `service`, `date`, `emp_id`, `request_id`, `approval_div_dir`, `div_dir_approval_date`, `approval_ict_dir`, `ict_dir_approval_date`, `status`, `completed_date`, `remarks`, `is_finished`) VALUES
+(0001, 'Meeting @ 1:30 \r\n2nd floor', '2023-09-21', 'EMP003', 'SVC21092023-03343', 1, '2023-09-22', 0, '2023-09-25', NULL, NULL, NULL, NULL),
+(0002, 'Test Service 1', '2023-09-25', 'EMP003', 'SVC25092023-04570', 1, '2023-09-25', 1, '2023-10-09', NULL, NULL, NULL, NULL),
+(0003, 'Test service 2\nservice 2', '2023-09-27', 'EMP003', 'SVC27092023-04955', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
+(0004, 'When i get older, i will be stronger, they call me freedom<br />\nJust like a waving flag<br />\n<br />\nAnd then it goes back<br />\nAnd then it goes back<br />\nAnd then it goes back', '2023-10-05', 'EMP001', 'SVC05102023-00527', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
+(0005, 'When i get older, i will be stronger, they call me freedom<br>Just like a waving flag<br>And then it goes back<br>And then it goes back<br>And then it goes back', '2023-10-05', 'EMP002', 'SVC05102023-05363', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL);
 
 -- --------------------------------------------------------
 
