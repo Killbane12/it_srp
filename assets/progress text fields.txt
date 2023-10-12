@@ -95,6 +95,6 @@ status 0 - if ict unit declined:
 status 1 - Completed:
 	 • Checkmark
 	 • Repair :- "Ready to pick up"
-	  Service:- "Service completed"
+	   Service:- "Service completed"
 	 • 
 
