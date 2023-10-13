@@ -9,15 +9,18 @@ $stmt = $pdo->query("
     
     SELECT 
         repair.record_id, 
-        CASE WHEN repair.device_type IS NOT NULL 
-        AND repair.serial_no IS NOT NULL THEN CONCAT(
-            repair.issue, '<br/><br/><p><b>Device type:- </b>', 
-            repair.device_type, '<br/><b>Serial no:- </b>', 
-            repair.serial_no, '<br/><b>Requested by:- </b>', 
-            employee.name_initials, ' (', employee.emp_division, 
-            ')<br/><b>Request ID:- </b>', repair.request_id, 
-            ' </p>'
-            ) ELSE repair.issue END as service_issue, 
+        CASE 
+            WHEN repair.device_type IS NOT NULL 
+            AND repair.serial_no IS NOT NULL 
+            THEN CONCAT(
+                repair.issue, '<br/><br/><p><b>Device type:- </b>', 
+                repair.device_type, '<br/><b>Serial no:- </b>', 
+                repair.serial_no, '<br/><b>Requested by:- </b>', 
+                employee.name_initials, ' (', employee.emp_division, 
+                ')<br/><b>Request ID:- </b>', repair.request_id, 
+                ' </p>'
+            ) ELSE 
+                repair.issue END as service_issue, 
                 repair.date, 
                 repair.emp_id, 
                 repair.request_id, 
@@ -26,7 +29,8 @@ $stmt = $pdo->query("
                 employee.name_initials, 
                 employee.emp_division, 
                 'repair' as table_source 
-    FROM repair JOIN employee 
+    FROM 
+        repair JOIN employee 
         ON repair.emp_id = employee.emp_id 
     WHERE 
         repair.approval_div_dir = 1
