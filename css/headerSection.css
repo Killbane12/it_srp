@@ -85,11 +85,12 @@ h1.logo_text {
     height: 2.5vh;
     margin: 1vh;
     transition: 0.2s;
+    cursor: pointer;
 }
 
-.help_label, .help-png {
+.help_label {
     font-size: unset;
-    cursor: pointer;
+    margin: unset;
 }
 
 .help_link a {

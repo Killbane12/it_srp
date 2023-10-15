@@ -6,7 +6,6 @@ $pdo = new PDO("mysql:host=localhost;dbname=ictunitportal", "root", "");
 // Check if the user is logged in and has a division assigned
 //if (isset($_SESSION['role']) && $_SESSION['role'] === 'director' && isset($_SESSION['division']) && $_SESSION['division'] === 'ICT Unit') {
 $stmt = $pdo->query("
-    
     SELECT 
         repair.record_id, 
         CASE 
@@ -67,8 +66,5 @@ while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
     $data[] = $row;
 }
 echo json_encode($data);
-//} else {
-//    echo json_encode(array()); // Return an empty JSON array if the user is not authorized
-//    echo "error";
-//}
+
 ?>

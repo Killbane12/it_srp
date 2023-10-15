@@ -313,7 +313,7 @@
 
             const completeImg = "complete.png";
             const declineImg = "decline.gif";
-            const prevStepDeclinedImg = "repaired.png";
+            const prevStepDeclinedImg = "disabled.png";
             const workingImg = "working.png";
             const svcRepFailedImg = "repair_failed.gif";
             const svcRepDeclinedImg = "service_declined.gif";
@@ -328,6 +328,7 @@
                 document.getElementById("div_dir_step").className = "nav-link not-started";
                 div_dir_icon.innerHTML = '<img src="img/' + prevStepDeclinedImg + '">';
                 div_dir_text.innerHTML = 'Director\'s Approval<span style="font-size: small">(ICT)</span>';
+
                 div_dir_text.style.color = disabledStepColor;
                 ict_dir_text.style.color = disabledStepColor;
                 rep_status_text.style.color = disabledStepColor;
@@ -361,10 +362,11 @@
 
 
             //Step 3 logic
-            if (data.approval_div_dir === 0) {
+            if (data.approval_div_dir === 0 || data.request_id === null) {
                 document.getElementById("ict_dir_step").className = "nav-link not-started";
                 ict_dir_icon.innerHTML = '<img src="img/' + prevStepDeclinedImg + '">';
                 ict_dir_text.innerHTML = 'Director\'s Approval<span style="font-size: small">(ICT)</span>';
+
                 ict_dir_text.style.color = disabledStepColor;
                 rep_status_text.style.color = disabledStepColor;
                 finish_text.style.color = disabledStepColor;
@@ -395,7 +397,7 @@
 
 
             //Step 4 logic
-            if (data.approval_ict_dir === 0) {
+            if (data.approval_ict_dir === 0 || data.approval_div_dir === 0 || data.request_id === null) {
                 document.getElementById("rep_status_step").className = "nav-link not-started";
                 rep_status_icon.innerHTML = '<img src="img/' + prevStepDeclinedImg + '">';
                 rep_status_text.innerHTML = 'Director\'s Approval<span style="font-size: small">(ICT)</span>';
@@ -420,7 +422,6 @@
                     rep_status_text.innerHTML = '<b>' + tableSource + ' has be declined by the ICT unit</b>';
                     //     TODO : Display the remark msg on mouse hover
                 }
-
                 ict_dir_text.style.color = completedStepsColor;
 
             } else if (data.status != null) {

@@ -1,3 +1,13 @@
+Colors
+======		
+completed	- #4CAF50
+denied		- #E72121
+working		- #F3D721
+processing	- #2196F3
+pending		- #CCCCCC
+
+
+
 
 Step 1 - Submission
 ==================

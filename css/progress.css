@@ -75,6 +75,7 @@ form.search_form {
 }
 
 input[type="text"] {
+    color: black;
     display: flex;
     box-sizing: border-box;
     width: 100%;
@@ -228,7 +229,7 @@ img {
 .declined {
     z-index: 2;
     color: #fff;
-    background-color: rgb(231, 33, 33); /* Green color for completed steps */
+    background-color: rgb(231, 33, 33); /* Red color for declined steps */
 }
 
 .completed {
@@ -240,7 +241,7 @@ img {
 .working {
     z-index: 3;
     color: #fff;
-    background-color: #f3d721; /* Blue color for processing steps */
+    background-color: #f3d721; /* Yellow color for working steps */
 }
 
 .processing {
@@ -316,6 +317,7 @@ img {
 }
 
 div.step_description {
+    color: black;
     font-size: 0.9em;
     word-wrap: break-word;
     width: 150px;
@@ -325,6 +327,16 @@ div.step_description {
 }
 
 
+@media (max-width: 2840px) {
+    .card-content {
+        align-items: center;
+        max-width: 70%;
+    }
+
+    .labels {
+        padding: 0 10% 0 12%;
+    }
+}
 
 @media (max-width: 1920px) {
     .card-content {
