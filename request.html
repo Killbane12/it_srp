@@ -367,6 +367,52 @@
     document.getElementById("datePicker_svc").valueAsDate = new Date();
     document.getElementById("datePicker_svc").disabled = true;
 
+    // document.getElementById("datePicker2").name = "hello";
+    // let abc = document.getElementById("datePicker2").name;
+    // alert(abc);
+
+
+    function submitClicked(source) {
+        // let service = ($('#service_svc').val() !== '') ? $('#service_svc').val() : '';
+        // let tableSource = source;
+
+        // if (tableSource === 'repair') {
+        //     alert(empId + ":-" + empName + ":-" + empDesignation + ":-" + empDiv + ":-" + deviceType + ":-" + deviceSerial + ":-" + serviceRequest);
+        // } else {
+        //     alert(empId + ":-" + empName + ":-" + empDesignation + ":-" + empDiv + ":-" + serviceRequest);
+        // }
+
+        //     dataInsert(empId, empName, empDesignation, empDiv, deviceType, deviceSerial, serviceRequest, source);
+        // }
+
+        document.getElementById("cancelBtn").addEventListener("click", function (event) {
+            event.preventDefault();
+            submitClicked();
+        });
+
+
+        // function dataInsert(empId, empName, empDesignation, empDiv, deviceType, deviceSerial, serviceRequest, tableSource) {
+
+
+    }
+
+    // $(document).ready(function () {
+    //     $('#request_form').submit(function (e) {
+    //         e.preventDefault(); // Prevent the form from submitting normally
+    //
+    //         // Get form data here and perform checks
+    //         let empId = ($('#emp_id_rep').val() !== '') ? $('#emp_id_rep').val() : $('#emp_id_svc').val();
+    //         let empName = ($('#emp_name_rep').val() !== '') ? $('#emp_name_rep').val() : $('#emp_name_svc').val();
+    //         let empDesignation = ($('#emp_designation_rep').val() !== '') ? $('#emp_designation_rep').val() : $('#emp_designation_svc').val();
+    //         let empDiv = ($('#emp_div_rep').val() !== null) ? $('#emp_div_rep').val() : $('#emp_div_svc').val();
+    //         let deviceType = ($('#device_type_rep').val() !== '') ? $('#device_type_rep').val() : "no";
+    //         let deviceSerial = ($('#device_serial_rep').val() !== '') ? $('#device_serial_rep').val() : "no";
+    //         // let issue = ($('#issue_rep').val() !== '') ? $('#issue_rep').val() : '';
+    //         let serviceRequest = ($('#issue_rep').val() !== '') ? $('#issue_rep').val() : $('#service_svc').val();
+    //         let tableSource = ($('#device_type_rep').val() || $('#device_serial_rep').val() !== '') ? 'repair' : 'service';
+    //
+    //     });
+    // });
 
     $(document).ready(function () {
         $('#request_form').submit(function (e) {
