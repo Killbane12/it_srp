@@ -313,6 +313,8 @@
             let disabledStepColor = 'rgb(191,191,191)';
             let completedStepsColor = 'rgba(0,0,0,0.55)';
 
+
+
             //Step 2 logic
             if (data.request_id === null) {
                 // if the request_id does not exist, 'disable' this and every next step from here (this can be optimized further) [unneeded check]
@@ -366,7 +368,7 @@
                 // Set the image/icon for the step
                 div_dir_icon.innerHTML = '<img src="img/' + processingImg + '">';
                 // Set description of the step
-                div_dir_text.innerHTML = '</b>Waiting for director\'s approval</b><span style="font-size: small">(' + emp_division + ' division)</span>';
+                div_dir_text.innerHTML = '<b>Waiting for director\'s approval</b><span style="font-size: small">(' + emp_division + ' division)</span>';
 
                 // set text color of the previously completed steps (to highlight the one)
                 req_sub_text.style.color = completedStepsColor;
