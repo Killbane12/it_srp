@@ -457,29 +457,6 @@
                 document.getElementById("repStatusItem").setAttribute('onclick','viewRemarks(\''+ remarks + '\',\''+tableSource + '\')');    // adding the onclick attribute to this step item only when request status = completed
 
             }
-                // else if (data.status === 0) {
-            //     // Update the class and text for this step
-            //     document.getElementById("rep_status_step").className = "nav-link declined";
-            //     if (tableSource === 'Repair'){
-            //         rep_status_icon.innerHTML = '<img src="img/' + svcRepFailedImg + '">';
-            //         rep_status_text.innerHTML = '<b>Unable to perform the required ' + tableSource + '</b>';
-            //
-            //         document.getElementById("clickHereBanner").style.display = "flex";
-            //
-            //         // Display remarks
-            //         document.getElementById("repStatusItem").setAttribute('onclick','viewRemarks(\''+ remarks + '\',\''+tableSource + '\')');
-            //     } else {
-            //         rep_status_icon.innerHTML = '<img src="img/' + svcRepDeclinedImg + '">';
-            //         rep_status_text.innerHTML = '<b>' + tableSource + ' has be declined by the ICT unit</b>';
-            //
-            //         document.getElementById("clickHereBanner").style.display = "flex";
-            //
-            //         // Display remarks
-            //         document.getElementById("repStatusItem").setAttribute('onclick','viewRemarks(\''+ remarks + '\',\''+tableSource + '\')');
-            //     }
-            //     ict_dir_text.style.color = completedStepsColor;
-            //
-            // }
             else if (data.status === 0) {    // if current step value = declined (status = 0)
                 // Update the class and text for this step
                 document.getElementById("rep_status_step").className = "nav-link declined";
