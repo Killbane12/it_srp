@@ -84,7 +84,7 @@ if (!isset($_SESSION['role']) || $_SESSION['role'] !== 'admin') {
                 } else {
                     // Populate the table with the new data
                     data.forEach(function (item, index) {
-                        const tableSource = item.table_source; // Assuming there's a field named table_source in your data
+                        const tableSource = item.table_source;
                         let approvalState = item.approval_ict_dir;
                         let requestId = item.request_id;
                         let approvalText;
@@ -93,13 +93,13 @@ if (!isset($_SESSION['role']) || $_SESSION['role'] !== 'admin') {
 
                         if (approvalState === null) {
                             approvalText = "Not yet approved by the director";
-                            approvalBgClr = "rgba(56,54,51,0.1)";
+                            approvalBgClr = "hsla(0, 0%, 60%, 0.06)";
                         } else if (approvalState === 1) {
                             approvalText = "Approved";
-                            approvalBgClr = "#08A80019";
+                            approvalBgClr = "rgba(8,168,0,0.05)";
                         } else {
                             approvalText = "Declined";
-                            approvalBgClr = "#FF000019";
+                            approvalBgClr = "rgba(255,0,0,0.03)";
                         }
 
                         console.log(requestId + " " + approvalText);
@@ -107,23 +107,54 @@ if (!isset($_SESSION['role']) || $_SESSION['role'] !== 'admin') {
                         // TODO : Service and repair should have 2 different start buttons
                         // TODO : For services : After clicked on 'Start Service' it should update to 'Service Complete'. Then it can be disabled.
 
+
+                        // if (item.status === null && approvalState === 1) {
+                        //     statusButton = `<button class="options enabled startRepair" id="startRepairBtn"  onclick="updateRequestStatus('${item.request_id}','${item.table_source}');"><i class="fa-solid fa-pen-to-square"></i>Start Repair</button>`;
+                        //
+                        // } else if (item.status === null && approvalState === null || approvalState === 0) {
+                        //     statusButton = `<button class="options disabled" id="disabledStatusBtn" disabled><i class="fa-solid fa-pen-to-square"></i>Start Repair</button>`;
+                        //
+                        // } else {
+                        //     statusButton = `<button class="options enabled updateStatus" id="statusBtnBtn"><i class="fa-solid fa-pen-to-square"></i>Update Status</button>`;
+                        // }
+
+
                         if (item.status === null && approvalState === 1) {
-                            statusButton = `<button class="options enabled startRepair" id="startRepairBtn"  onclick="startRepair('${item.request_id}','${item.table_source}');"><i class="fa-solid fa-pen-to-square"></i>Start Repair</button>`;
+                            if (tableSource === 'repair') {
+                                // Brown color button for Repair
+                                statusButton = `<button class="options enabled startRepair" id="startRepairBtn" onclick="updateRequestStatus('${requestId}','${tableSource}','${item.name_initials}','${item.emp_division}',2);"><i class="fa-solid fa-pen-to-square"></i>Start Repair</button>`;
+                            }
+                            else {
+                                // Blue color button for Service
+                                statusButton = `<button class="options enabled startService" id="startServiceBtn" onclick="updateRequestStatus('${requestId}','${tableSource}','${item.name_initials}','${item.emp_division}',2);"><i class="fa-solid fa-pen-to-square"></i>Start Service</button>`;
+                            }
 
                         } else if (item.status === null && approvalState === null || approvalState === 0) {
                             statusButton = `<button class="options disabled" id="disabledStatusBtn" disabled><i class="fa-solid fa-pen-to-square"></i>Start Repair</button>`;
 
+                        } else if (item.status === 1) {
+                            if (tableSource === 'repair') {
+                                statusButton = `<button class="options disabled requestCompl" id="disabledStatusBtn" disabled><i class="fa-solid fa-pen-to-square"></i>Repair Complete</button>`;
+                            }
+                            else {
+                                statusButton = `<button class="options disabled requestCompl" id="disabledStatusBtn" disabled><i class="fa-solid fa-pen-to-square"></i>Service Complete</button>`;
+                            }
                         } else {
                             statusButton = `<button class="options enabled updateStatus" id="statusBtnBtn"><i class="fa-solid fa-pen-to-square"></i>Update Status</button>`;
+
+                            statusButton = `<button class="options enabled updateStatus" id="statusBtnBtn" onclick="updateRequestStatus('${requestId}','${tableSource}',2);"><i class="fa-solid fa-pen-to-square"></i>Update Status</button>`;
+                            // else {
+                            //     statusButton = `<button class="options enabled finishRequest" id="statusBtnBtn" onclick="updateRequestStatus('${requestId}','${tableSource}',1);"><i class="fa-solid fa-pen-to-square"></i>Finish Service</button>`;
+                            // }
                         }
 
                         $("#data-table tbody").append(`
-                        <tr>
+                        <tr style="background-color: ${approvalBgClr}">
                             <td style="text-align: center">${index + 1}</td>
                             <td width=30%>${item.service_issue}</td>
                             <td style="text-align: center; vertical-align: middle">${item.date}</td>
                             <!-- <td>${item.name_initials}</td> -->
-                            <td valign="middle" class=approval_column style="background-color: ${approvalBgClr}; vertical-align: middle">
+                            <td class=approval_column style="vertical-align: middle">
                                 <!-- <button class="approval_option approve" data-record-id="${item.record_id}" onclick="approveOrDecline(this, 'approve', '${tableSource}')">Approve</button>
                                 <button class="approval_option decline" data-record-id="${item.record_id}" onclick="approveOrDecline(this, 'decline', '${tableSource}')">Decline</button> -->
                                 <p class="default"> ${approvalText}</p>
@@ -152,17 +183,36 @@ if (!isset($_SESSION['role']) || $_SESSION['role'] !== 'admin') {
     updateTable();
 
 
-    function startRepair(reqId, tableSource) {
+    function updateRequestStatus(reqId, tableSource, name, division, value) {
         console.log(reqId);
+        let requestStatus = "";
+        let requestStatusRest = "";
+        let requestContent = "";
+        if (value === 0) {
+            requestStatus = "\'decline\'";
+        } else if (value === 1) {
+            requestStatusRest = "as \'complete\'"
+        } else if (value === 2) {
+            requestStatus = "\'start\'";
+            requestContent = "<span style='font-size:0.8em;display: flex;flex-wrap: nowrap;flex-direction: column;margin-top: 10px;'>" +
+                "<b>Request ID: </b>" + reqId +
+                "<b>By: </b>" + name +
+                "<b>From: </b>" + division + "</span>";
+        } else if (value === 9) {
+            requestStatusRest = "as \'failed\'"
+        } else {
+            requestStatus = "update";
+        }
         Swal.fire({
-            title: 'Confirm marking as "Repair Started"?',
-            text: 'Are you sure you wish to label this request as "Repair Started"?',
+            title: 'Start the ' + tableSource + '?',
+            html: 'Are you sure you wish to <b>' + requestStatus + '</b> this ' + tableSource + requestStatusRest + '?<br>' +
+                requestContent',
             icon: "warning",
             showCancelButton: true,
             confirmButtonColor: "#08a800bf",
             cancelButtonColor: "#f54444",
             confirmButtonText: "Yes",
-            cancelButtonText: "No",
+            cancelButtonText: "Cancel",
             backdrop: 'rgba(0,0,0,0.6)',
         }).then((result) => {
             if (result.isConfirmed) {
@@ -172,11 +222,14 @@ if (!isset($_SESSION['role']) || $_SESSION['role'] !== 'admin') {
                     data: {
                         request_id: reqId,
                         table_source: tableSource,
+                        value: value,
                     },
                     success: function (response) {
                         if (response === "success") {
                             Swal.fire("Updated", "", "success").then(() => {
                                 window.location.reload();
+                                // let test = document.getElementById('checkbox');
+                                $('#checkbox').val('Hello');
                             });
                         } else {
                             Swal.fire("Error", "Failed to update request status", "error");
@@ -190,20 +243,56 @@ if (!isset($_SESSION['role']) || $_SESSION['role'] !== 'admin') {
         });
     }
 
-    // When the user scrolls the page, execute myFunction
-    // window.onscroll = function() {myFunction()};
-    //
-    // // Get the header
-    // var header = document.getElementById("pageHeader");
-    //
-    // // Add the sticky class to the header when you reach its scroll position. Remove "sticky" when you leave the scroll position
-    // function myFunction() {
-    //     if (window.pageYOffset > 0) {
-    //         header.classList.add("sticky");
-    //     } else {
-    //         header.classList.remove("sticky");
-    //     }
-    // }
+    // TODO : Create this function
+    function updateStatusPopup (){
+        Swal.fire({
+            title: 'Start the ' + tableSource + '?',
+            html: 'Are you sure you wish to <b>' + requestStatus + '</b> this ' + tableSource + requestStatusRest + '?<br>' +
+                requestContent',
+            icon: "warning",
+            showCancelButton: true,
+            confirmButtonColor: "#08a800bf",
+            cancelButtonColor: "#f54444",
+            confirmButtonText: "Yes",
+            cancelButtonText: "Cancel",
+            backdrop: 'rgba(0,0,0,0.6)',
+            preConfirm: function (){
+                console.log($('#checkbox').val())
+                return new Promise((resolve,reject) => {
+                    resolve({
+                        hey: $('#checkbox').val("hello")
+                    })
+                })
+            }
+        }).then((result) => {
+            if (result.isConfirmed) {
+                $.ajax({
+                    url: "php/update_request_status.php",
+                    method: "POST",
+                    data: {
+                        request_id: reqId,
+                        table_source: tableSource,
+                        value: value,
+                    },
+                    success: function (response) {
+                        if (response === "success") {
+                            Swal.fire("Updated", "", "success").then(() => {
+                                window.location.reload();
+                                // let test = document.getElementById('checkbox');
+                                $('#checkbox').val('Hello');
+                            });
+                        } else {
+                            Swal.fire("Error", "Failed to update request status", "error");
+                        }
+                    },
+                    error: function () {
+                        Swal.fire("Error", "Failed to update request status", "error");
+                    },
+                });
+            }
+        });
+
+    }
 
 
 </script>

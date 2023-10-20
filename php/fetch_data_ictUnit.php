@@ -20,6 +20,7 @@ $stmt = $pdo->query("
                 ' </p>'
             ) ELSE 
                 repair.issue END as service_issue, 
+                repair.issue,
                 repair.date, 
                 repair.emp_id, 
                 repair.request_id, 
@@ -44,6 +45,7 @@ $stmt = $pdo->query("
             ')<br/> <b>Request ID:- </b>', 
             service.request_id, ' </p>'
             ) as service_issue, 
+                service.service,
                 service.date, 
                 service.emp_id, 
                 service.request_id, 
