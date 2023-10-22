@@ -1,0 +1,59 @@
+form {
+    position: relative;
+    z-index: 5;
+    max-width: 1088px;
+    margin: 45px auto;
+    padding: 23px;
+    transition: 0.2s;
+    border-radius: 20px;
+    background-color: #fff;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.titleBox {
+    display: flex;
+    align-content: center;
+    align-items: center;
+    flex-direction: column;
+    flex-wrap: wrap;
+    justify-content: center;
+    width: fit-content;
+    margin: 40px auto;
+    padding: 12px 40px;
+    border-radius: 20px;
+    background-color: white;
+    text-align: center;
+}
+
+h1.title {
+    font-size: 2em;
+    font-weight: revert;
+    margin-bottom: auto;
+}
+
+table {
+    width: 100%;
+    margin-top: 15px;
+    padding-top: 23px;
+    transition: 0.2s;
+}
+
+table td {
+    height: 8px;
+    vertical-align: middle;
+    padding: 5px 5px 15px;
+}
+
+
+input[type="text"], select, textarea, input[type="date"] {
+    margin-bottom: 0;
+}
+
+@media (max-width: 1280px) {
+    form {
+        max-width: 85%;
+        padding: 23px;
+        background-color: #fff;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    }
+}

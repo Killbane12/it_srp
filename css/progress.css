@@ -166,7 +166,7 @@ td.empty_table {
     flex-direction: column;
     flex-wrap: wrap;
     justify-content: space-around;
-    width: 100%;
+    width: 940px;
     transition: 0.2s;
 }
 
@@ -493,6 +493,10 @@ div.step_description {
     .labels {
         padding: 0 3.5% 0 5.5%;
     }
+
+    .progress_section {
+        width: 940px;
+    }
 }
 
 @media (max-width: 1024px) {
@@ -500,6 +504,8 @@ div.step_description {
         align-items: center;
         max-width: 99%;
         transition: 0.2s;
+        padding: 40px 5px;
+        margin-right: 0;
     }
 }
 

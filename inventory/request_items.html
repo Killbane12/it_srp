@@ -2,9 +2,228 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Title</title>
+    <title>Office Stationery and Inventory Request Form - IT Unit Service Request Portal - Ministry of
+        Environment</title>
+    <meta charset="UTF-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+
+    <script src="../js/main.js"></script>
+    <script src="../js/libraries/jquery-3.6.0.js"></script>
+
+    <link href="../css/font-family.css" rel="stylesheet"/>
+    <link href="../css/headerSection.css" rel="stylesheet"/>
+    <link href="../css/request.css" rel="stylesheet">
+    <link href="../css/request_item.css" rel="stylesheet">
+
+    <!-- Include SweetAlert2 -->
+    <link href="../css/libraries/sweetalert2.css" rel="stylesheet">
+    <script src="../js/libraries/sweetalert2.all.js"></script>
+
+    <style>
+        /*****TAB LAYOUT*****/
+        /*==================*/
+        .tab {
+            display: none;
+            /*margin: 130px auto 40px auto;*/
+        }
+
+        .active {
+            display: block;
+        }
+
+        .tab_bar {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            align-content: center;
+            align-items: flex-end;
+            flex-direction: row;
+            flex-wrap: nowrap;
+            justify-content: flex-start;
+            width: fit-content;
+            margin: -73px 0 0 -23px;
+            transition: 0.2s;
+            box-shadow: 0 0 11px 0 rgba(0, 0, 0, 0.1);
+        }
+
+        .tab_button {
+            flex-direction: column;
+            height: 50px;
+            width: 150px;
+            margin-right: -1px;
+            padding: 10px 20px;
+            cursor: pointer;
+            transition: 0.2s;
+            text-align: center;
+            border-radius: 0;
+            background-color: hsl(218 100% 95% / 1);
+            box-shadow: inset 0 0 10px 0 rgba(0, 0, 0, 0.1);
+        }
+
+        .active_button {
+            transition: 0.2s;
+            background-color: hsl(223.33deg 100% 68.97%);
+            box-shadow: none;
+        }
+
+        .active_button:hover {
+            background-color: #333333;
+        }
+
+        .tab_button:hover {
+            background-color: #ccc;
+        }
+
+        .tab_button.active {
+            background-color: #ccc;
+        }
+
+        td.table_left {
+            width: 20%;
+            min-width: 17%;
+        }
+
+        td.table_right {
+            width: 50%;
+        }
+
+        @media (max-width: 540px) {
+            .tab_bar {
+                width: 100%;
+                margin: -133.3pt 0 0 0;
+                transition: 0.2s;
+            }
+
+            .tab_button {
+                width: 50%;
+                height: 50px;
+                margin-right: unset;
+                padding-top: 12px;
+                transition: 0.2s;
+            }
+
+            td.table_right {
+                width: 70%;
+            }
+
+        }
+
+    </style>
 </head>
 <body>
+<header>
+    <div class="logoBx" onclick="window.location.href='index.html';">
+        <img alt="image" class="logo_png" src="../img/logo_placeholder.png"/>
+        <h1 class="logo_text">IT Unit <br/> Service Request Portal</h1>
+    </div>
+    <div class="help_link">
+        <a href="../help.html"><img alt="Help Icon" class="help-png" id="help-icon" src="../img/help.png"></a>
+        <a href="../help.html"><p class="help_label">Help</p></a>
+    </div>
+</header>
 
+<div class="titleBox">
+    <h1 class="title">Office Stationery and Inventory Request Form</h1>
+</div>
+
+<!-- Tab content -->
+<div class="tab active" id="page1">
+    <!--    TODO : Add <label> tag to all the label texts    -->
+    <form action="" id="request_form" method="POST" name="request_form">
+
+        <!-- Code for the tab buttons -->
+        <!--        <div class="tab_bar">-->
+        <!--            <div class="tab_button active_button" onclick="showTab('page1')">Repair</div>-->
+        <!--            <div class="tab_button" onclick="showTab('page2')">Service</div>-->
+        <!--        </div>-->
+
+        <div class="Rqstr_details" id="requester_details">
+            <table>
+                <tbody>
+                <tr>
+                    <td align="right">
+                        <label for="rqst_month">Month of requisition : </label>
+                    </td>
+                    <td>
+                        <select id="rqst_month">
+                            <option value="1">January</option>
+                            <option value="2">February</option>
+                            <option value="3">March</option>
+                            <option value="4">April</option>
+                            <option value="5">May</option>
+                            <option value="6">June</option>
+                            <option value="7">July</option>
+                            <option value="8">August</option>
+                            <option value="9">September</option>
+                            <option value="10">October</option>
+                            <option value="11">November</option>
+                            <option value="12">December</option>
+                        </select>
+                    </td>
+                    <td align="right" style="width: 10%">
+                        <label for="rqst_month">Division : </label>
+                    </td>
+                    <td style="width: 10%">
+                        <input id="number" name="number" type="text">
+                    </td>
+                    <td align="right">
+                        <label for="rqst_month">Number of employees : </label>
+                    </td>
+                    <td style="width: 10%;">
+                        <input id="no_of_empl" name="no_of_empl" type="text">
+                    </td>
+
+                </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <table width="1024px">
+            <tr>
+                <td class="table_left">Employee ID: <span class="required_star">*</span></td>
+                <td class="table_right"><input autofocus id="emp_id_rep" name="emp_id" placeholder="Enter your ID"
+                                               required type="text">
+                </td>
+                <td class="table_left">Currently available: <span class="required_star">*</span></td>
+                <td class="table_right"><input autofocus id="emp_id_rep" name="emp_id" placeholder="Enter your ID"
+                                               required type="text">
+                </td>
+            </tr>
+
+        </table>
+
+        <div class="form_buttons">
+            <button class="submit_btn" name="submit" type="submit">Submit</button>
+            <button class="cancel_btn" id="repair_cancelBtn" name="clear">Cancel</button>
+        </div>
+        <br>
+    </form>
+</div>
+
+
+<!--Toggling between tabs-->
+<script>
+
+    function showTab(tabId) {
+        const tabs = document.querySelectorAll('.tab');
+        const tabButtons = document.querySelectorAll('.tab_button');
+
+        tabs.forEach(tab => {
+            if (tab.id === tabId) {
+                tab.classList.add('active');
+                clearRepair(tab.id);
+            } else {
+                tab.classList.remove('active');
+            }
+        });
+    }
+
+    // Disabling Datepicker
+    document.getElementById("datePicker_rep").valueAsDate = new Date();
+    document.getElementById("datePicker_rep").disabled = true;
+    document.getElementById("datePicker_svc").valueAsDate = new Date();
+    document.getElementById("datePicker_svc").disabled = true;
+
+</script>
 </body>
 </html>
