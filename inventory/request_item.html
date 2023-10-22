@@ -12,7 +12,7 @@
 
     <link href="../css/font-family.css" rel="stylesheet"/>
     <link href="../css/headerSection.css" rel="stylesheet"/>
-    <link href="../css/request.css" rel="stylesheet">
+    <!--    <link href="../css/request.css" rel="stylesheet">-->
     <link href="../css/request_item.css" rel="stylesheet">
 
     <!-- Include SweetAlert2 -->
@@ -31,83 +31,6 @@
             display: block;
         }
 
-        .tab_bar {
-            position: relative;
-            z-index: 1;
-            display: flex;
-            align-content: center;
-            align-items: flex-end;
-            flex-direction: row;
-            flex-wrap: nowrap;
-            justify-content: flex-start;
-            width: fit-content;
-            margin: -73px 0 0 -23px;
-            transition: 0.2s;
-            box-shadow: 0 0 11px 0 rgba(0, 0, 0, 0.1);
-        }
-
-        .tab_button {
-            flex-direction: column;
-            height: 50px;
-            width: 150px;
-            margin-right: -1px;
-            padding: 10px 20px;
-            cursor: pointer;
-            transition: 0.2s;
-            text-align: center;
-            border-radius: 0;
-            background-color: hsl(218 100% 95% / 1);
-            box-shadow: inset 0 0 10px 0 rgba(0, 0, 0, 0.1);
-        }
-
-        .active_button {
-            transition: 0.2s;
-            background-color: hsl(223.33deg 100% 68.97%);
-            box-shadow: none;
-        }
-
-        .active_button:hover {
-            background-color: #333333;
-        }
-
-        .tab_button:hover {
-            background-color: #ccc;
-        }
-
-        .tab_button.active {
-            background-color: #ccc;
-        }
-
-        td.table_left {
-            width: 20%;
-            min-width: 17%;
-        }
-
-        td.table_right {
-            width: 50%;
-        }
-
-        @media (max-width: 540px) {
-            .tab_bar {
-                width: 100%;
-                margin: -133.3pt 0 0 0;
-                transition: 0.2s;
-            }
-
-            .tab_button {
-                width: 50%;
-                height: 50px;
-                margin-right: unset;
-                padding-top: 12px;
-                transition: 0.2s;
-            }
-
-            td.table_right {
-                width: 70%;
-            }
-
-        }
-
     </style>
 </head>
 <body>
@@ -123,7 +46,7 @@
 </header>
 
 <div class="titleBox">
-    <h1 class="title">Office Stationery and Inventory Request Form</h1>
+    <h1 class="title">Office Stationery and Inventory<br>Request Form</h1>
 </div>
 
 <!-- Tab content -->
@@ -178,20 +101,22 @@
             </table>
         </div>
 
-        <table width="1024px">
+        <table>
+            <tbody>
             <tr>
-                <td class="table_left">
+                <td class="">
                     Employee ID: <span class="required_star">*</span>
                 </td>
-                <td class="table_right">
+                <td class="">
                     <input autofocus id="emp_id_rep" name="emp_id" placeholder="Enter your ID" required type="text">
                 </td>
-                <td>
+                <td class="">
                     <input autofocus name="avail" placeholder="Currently available amount" required type="text">
                     <span class="required_star"> * </span>
                 </td>
-                <td class="table_left"></td>
+                <td class=""></td>
             </tr>
+            </tbody>
 
         </table>
 

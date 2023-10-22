@@ -172,4 +172,7 @@ button:hover {
         border-radius: 20px 20px 20px 20px;
     }
 
+    td.table_right {
+        width: 70%;
+    }
 }
