@@ -10,9 +10,11 @@ body {
 form {
     position: relative;
     z-index: 5;
+    display: flex;
+    flex-direction: column;
     max-width: 1088px;
     margin: 45px auto;
-    padding: 23px;
+    padding: 40px;
     transition: 0.2s;
     border-radius: 20px;
     background-color: #fff;
@@ -29,9 +31,10 @@ form {
     width: fit-content;
     margin: 40px auto;
     padding: 12px 40px;
+    text-align: center;
     border-radius: 20px;
     background-color: white;
-    text-align: center;
+    box-shadow: 0 0 20px rgb(0 0 0 / 3%);
 }
 
 h1.title {
@@ -40,11 +43,33 @@ h1.title {
     margin-bottom: auto;
 }
 
+.item_field.withFrame {
+    margin-bottom: 50px;
+    padding: 15px;
+    border: 2pt solid #0033008c;
+    border-radius: 10px;
+}
+
+span.item_label {
+    font-weight: 600;
+    margin: -30px 0 0 2px;
+    padding: 0 5px;
+    color: #003300d6;
+    background: white;
+}
+
 table {
-    /*width: 100%;*/
-    /*margin-top: 15px;*/
-    /*padding-top: 23px;*/
-    /*transition: 0.2s;*/
+    width: 100%;
+    transition: 0.2s;
+}
+
+.table_one {
+    margin-bottom: 40px;
+}
+
+.item_field_table {
+    border-spacing: 10px 0;
+    margin-top: 10px;
 }
 
 td.table_left {
@@ -56,9 +81,15 @@ td.table_right {
 }
 
 table td {
-    /*height: 8px;*/
-    /*vertical-align: middle;*/
-    /*padding: 5px 5px 15px;*/
+    padding: 5px;
+}
+
+td.req_detail_lable {
+    text-align: end;
+}
+
+td.amt {
+    width: 50%;
 }
 
 form td .small_msg {
@@ -71,38 +102,43 @@ span.required_star {
     color: red;
 }
 
-input[type="text"],
+input,
 select,
-textarea,
-input[type="date"] {
+textarea {
     /*display: flex;*/
     box-sizing: border-box;
-    width: 80%;
+    width: 100%;
     margin-bottom: 0;
     padding: 10px;
     color: black;
     border: 1px solid #ccc;
     border-radius: 4px;
-    background-color: hsl(223 100% 98.5% / 1);
+    background-color: hsl(138deg 100% 98% / 30%);
 }
 
-input[type="text"]:hover,
+input:hover,
 select:hover,
-textarea:hover,
-input[type="date"]:hover {
-    outline: 1px solid rgba(125, 162, 255, 0.3);
+textarea:hover {
+    outline: 1px solid rgba(0, 51, 0, 0.3);
 }
 
-input[type="text"]:focus,
+input:focus,
 select:focus,
-textarea:focus,
-input[type="date"]:focus {
-    outline: 1px solid rgba(102, 145, 255, 1);
+textarea:focus {
+    outline: 1px solid rgb(0, 86, 0);
 }
 
 input[type="date"] {
     border: 1px solid rgba(204, 204, 204, 0);
     background-color: hsla(210, 5%, 77%, 0.32);
+}
+
+.disabledOption {
+    color: #888888;
+}
+
+.amount {
+    /*margin: 15px;*/
 }
 
 .form_buttons {
@@ -113,8 +149,7 @@ input[type="date"] {
     margin-top: 15px;
 }
 
-button[type="submit"],
-button[type="reset"] {
+button {
     margin: 0 5px;
     padding: 10px 20px;
     cursor: pointer;
@@ -122,25 +157,52 @@ button[type="reset"] {
     color: #fff;
     border: none;
     border-radius: 4px;
-    background-color: #333;
-}
-
-button {
-    padding: 10px 20px;
-    cursor: pointer;
-    color: #fff;
-    border: none;
-    border-radius: 4px;
-    background-color: #333;
+    background-color: rgb(0 69 0 / 80%);
 }
 
 .cancel_btn {
-    background-color: #999;
+    font-weight: 500;;
+    color: black;
+    background-color: #a5b5a5a6;
 }
 
+.add_new_item {
+    align-self: center;
+    padding: 0 100px;
+    height: 55px;
+}
+
+.new_item_btn {
+    display: flex;
+    align-items: center;
+    height: 55px;
+    padding: 0 100px;
+    background-color: rgba(0, 0, 0, 0);
+    border: 2px solid darkgreen;
+    color: darkgreen;
+}
+
+.new_item_btn:hover {
+    border: 2px solid rgba(1, 138, 1, 0.8);
+}
+
+.new_item_btn:active {
+    padding: 0 96px;
+    height: 51px;
+}
 
 button:hover {
-    background-color: #555;
+    transition: 0.1s;
+    color: #fff;
+    background-color: rgba(1, 138, 1, 0.8);
+}
+
+button:active {
+    margin: 1px 6px;
+    padding: 9px 19px;
+    transition: 0.1s;
+    color: #fff;
+    background-color: rgba(0, 180, 0, 0.8);
 }
 
 
