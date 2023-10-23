@@ -6,8 +6,8 @@
     <meta charset="UTF-8">
     <meta content="width=device-width, initial-scale=1.0" name="viewport">
 
-    <script src="js/main.js"></script>
     <script src="js/libraries/jquery-3.6.0.js"></script>
+    <script src="js/main.js"></script>
 
     <link href="css/font-family.css" rel="stylesheet"/>
     <link href="css/headerSection.css" rel="stylesheet"/>
@@ -136,46 +136,36 @@
 
         <table width="1024px">
             <tr>
-                <td class="table_left">Employee ID: <span class="required_star">*</span></td>
-                <td class="table_right"><input autofocus id="emp_id_rep" name="emp_id" placeholder="Enter your ID"
-                                               required type="text">
+                <td class="table_left">Employee ID : <span class="required_star">*</span></td>
+                <td class="table_right"><input autofocus id="emp_id_rep" name="emp_id" placeholder="Enter your ID" type="text" required>
                 </td>
             </tr>
 
             <tr>
-                <td>Employee Name <br> <span class="small_msg">(with initials)</span>: <span
-                        class="required_star">*</span></td>
-                <td><input id="emp_name_rep" name="emp_name" placeholder="Ex: ABC Rajapakse" required type="text"></td>
+                <td>Employee Name : <span class="required_star">*</span>
+                    <br><span class="small_msg">(with initials)</span>
+                </td>
+                <td><input id="emp_name_rep" name="emp_name" placeholder="Ex: ABC Rajapakse" type="text" required></td>
             </tr>
 
             <tr>
-                <td>Designation:</td>
+                <td>Designation :</td>
                 <td><input id="emp_designation_rep" name="emp_designation" placeholder="Enter your designation"
                            type="text"></td>
             </tr>
 
             <tr>
-                <td>Employee Division: <span class="required_star">*</span></td>
+                <td>Employee Division : <span class="required_star">*</span></td>
                 <td><select id="emp_div_rep" name="emp_div">
                     <option disabled selected value="">-Select your division-</option>
                     <option value="Accounts">Accounts</option>
                     <option value="Additional Secretary Office">Additional Secretary Office</option>
                     <option value="Admin">Admin</option>
-                    <option value="Air Resource Management and National Ozone Unit">Air Resource Management and
-                        National
-                        Ozone Unit
-                    </option>
+                    <option value="Air Resource Management and National Ozone Unit">Air Resource Management and National Ozone Unit</option>
                     <option value="Bio Diversity">Bio Diversity</option>
                     <option value="Climate Change">Climate Change</option>
-                    <option value="Environment Education Training and Special Project">Environment Education
-                        Training
-                        and
-                        Special Project
-                    </option>
-                    <option value="Environmental Pollution Control and Chemical Management">Environmental Pollution
-                        Control
-                        and Chemical Management
-                    </option>
+                    <option value="Environment Education Training and Special Project">Environment Education Training and Special Project</option>
+                    <option value="Environmental Pollution Control and Chemical Management">Environmental Pollution Control and Chemical Management</option>
                     <option value="Environmental Planning and Economic">Environmental Planning and Economic</option>
                     <option value="Human Resource Development">Human Resource Development</option>
                     <option value="ICT Unit">ICT Unit</option>
@@ -191,16 +181,15 @@
                 </select></td>
             </tr>
             <tr>
-                <td>Date: <span class="required_star">*</span> <br> <span class="small_msg">(auto-filled)</span></td>
+                <td>Date : <span class="required_star">*</span> <br> <span class="small_msg">(auto-filled)</span></td>
                 <td>
-                    <input id="datePicker_rep" name="date" placeholder="" required type="date">
+                    <input id="datePicker_rep" name="date" placeholder="" type="date" required>
                 </td>
             </tr>
 
             <tr>
-                <td>Device Type: <span class="required_star">*</span></td>
-                <td><input id="device_type_rep" list="devices" name="device_type" placeholder="Laptop/Desktop/Other"
-                           required type="text" value="">
+                <td>Device Type : <span class="required_star">*</span></td>
+                <td><input id="device_type_rep" list="devices" name="device_type" placeholder="Laptop/Desktop/Other" type="text" value="" required>
                     <datalist id="devices">
                         <option value="Desktop"></option>
                         <option value="Laptop"></option>
@@ -211,15 +200,14 @@
                 </td>
             </tr>
             <tr>
-                <td>Device's Serial No.:</td>
+                <td>Device's Serial No. :</td>
                 <td><input id="device_serial_rep" name="device_serial" placeholder="Product serial number" type="text"
                            value=""></td>
             </tr>
             <tr>
-                <td><label for="issue_rep">Issue: <span class="required_star">*</span> <br> <span class="small_msg">(in brief)</span></label>
+                <td><label for="issue_rep">Issue : <span class="required_star">*</span> <br> <span class="small_msg">(in brief)</span></label>
                 </td>
-                <td rowspan="3"><textarea id="issue_rep" name="issue" placeholder="Your issue in brief" required
-                                          rows="6"></textarea></td>
+                <td rowspan="3"><textarea id="issue_rep" name="issue" placeholder="Your issue in brief" rows="6" required></textarea></td>
             </tr>
             <tr>
                 <td rowspan="2">
@@ -251,43 +239,32 @@
 
         <table width="1024px">
             <tr>
-                <td class="table_left">Employee ID: <span class="required_star">*</span></td>
-                <td class="table_right"><input autofocus id="emp_id_svc" name="emp_id" placeholder="Enter your ID"
-                                               required type="text">
+                <td class="table_left">Employee ID : <span class="required_star">*</span></td>
+                <td class="table_right"><input autofocus id="emp_id_svc" name="emp_id" placeholder="Enter your ID" type="text" required>
                 </td>
             </tr>
             <tr>
                 <td>Employee Name <br> <span class="small_msg">(with initials)</span>: <span
                         class="required_star">*</span></td>
-                <td><input id="emp_name_svc" name="emp_name" placeholder="Ex: ABC Rajapakse" required type="text"></td>
+                <td><input id="emp_name_svc" name="emp_name" placeholder="Ex: ABC Rajapakse" type="text" required></td>
             </tr>
             <tr>
-                <td>Designation:</td>
+                <td>Designation :</td>
                 <td><input id="emp_designation_svc" name="emp_designation" placeholder="Enter your designation"
                            type="text"></td>
             </tr>
             <tr>
-                <td>Employee Division: <span class="required_star">*</span></td>
+                <td>Employee Division : <span class="required_star">*</span></td>
                 <td><select id="emp_div_svc" name="emp_div">
                     <option disabled selected value="">-Select your division-</option>
                     <option value="Accounts">Accounts</option>
                     <option value="Additional Secretary Office">Additional Secretary Office</option>
                     <option value="Admin">Admin</option>
-                    <option value="Air Resource Management and National Ozone Unit">Air Resource Management and
-                        National
-                        Ozone Unit
-                    </option>
+                    <option value="Air Resource Management and National Ozone Unit">Air Resource Management and National Ozone Unit</option>
                     <option value="Bio Diversity">Bio Diversity</option>
                     <option value="Climate Change">Climate Change</option>
-                    <option value="Environment Education Training and Special Project">Environment Education
-                        Training
-                        and
-                        Special Project
-                    </option>
-                    <option value="Environmental Pollution Control and Chemical Management">Environmental Pollution
-                        Control
-                        and Chemical Management
-                    </option>
+                    <option value="Environment Education Training and Special Project">Environment Education Training and Special Project</option>
+                    <option value="Environmental Pollution Control and Chemical Management">Environmental Pollution Control and Chemical Management</option>
                     <option value="Environmental Planning and Economic">Environmental Planning and Economic</option>
                     <option value="Human Resource Development">Human Resource Development</option>
                     <option value="ICT Unit">ICT Unit</option>
@@ -303,13 +280,12 @@
                 </select></td>
             </tr>
             <tr>
-                <td>Date: <span class="required_star">*</span> <br> <span class="small_msg">(auto-filled)</span></td>
+                <td>Date : <span class="required_star">*</span> <br> <span class="small_msg">(auto-filled)</span></td>
                 <td><input id="datePicker_svc" name="date" type="date" width="50px"></td>
             </tr>
             <tr>
-                <td>Service: <span class="required_star">*</span> <br> <span class="small_msg">(in brief)</span></td>
-                <td rowspan="3"><textarea id="service_svc" name="service" placeholder="Your required service in brief"
-                                          required rows="8"></textarea></td>
+                <td>Service : <span class="required_star">*</span> <br> <span class="small_msg">(in brief)</span></td>
+                <td rowspan="3"><textarea id="service_svc" name="service" placeholder="Your required service in brief" rows="8" required></textarea></td>
             </tr>
             <tr>
                 <td rowspan="2">

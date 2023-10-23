@@ -206,7 +206,7 @@ if (!isset($_SESSION['role']) || $_SESSION['role'] !== 'admin') {
         Swal.fire({
             title: 'Start the ' + tableSource + '?',
             html: 'Are you sure you wish to <b>' + requestStatus + '</b> this ' + tableSource + requestStatusRest + '?<br>' +
-                requestContent',
+                requestContent,
             icon: "warning",
             showCancelButton: true,
             confirmButtonColor: "#08a800bf",
@@ -244,55 +244,55 @@ if (!isset($_SESSION['role']) || $_SESSION['role'] !== 'admin') {
     }
 
     // TODO : Create this function
-    function updateStatusPopup (){
-        Swal.fire({
-            title: 'Start the ' + tableSource + '?',
-            html: 'Are you sure you wish to <b>' + requestStatus + '</b> this ' + tableSource + requestStatusRest + '?<br>' +
-                requestContent',
-            icon: "warning",
-            showCancelButton: true,
-            confirmButtonColor: "#08a800bf",
-            cancelButtonColor: "#f54444",
-            confirmButtonText: "Yes",
-            cancelButtonText: "Cancel",
-            backdrop: 'rgba(0,0,0,0.6)',
-            preConfirm: function (){
-                console.log($('#checkbox').val())
-                return new Promise((resolve,reject) => {
-                    resolve({
-                        hey: $('#checkbox').val("hello")
-                    })
-                })
-            }
-        }).then((result) => {
-            if (result.isConfirmed) {
-                $.ajax({
-                    url: "php/update_request_status.php",
-                    method: "POST",
-                    data: {
-                        request_id: reqId,
-                        table_source: tableSource,
-                        value: value,
-                    },
-                    success: function (response) {
-                        if (response === "success") {
-                            Swal.fire("Updated", "", "success").then(() => {
-                                window.location.reload();
-                                // let test = document.getElementById('checkbox');
-                                $('#checkbox').val('Hello');
-                            });
-                        } else {
-                            Swal.fire("Error", "Failed to update request status", "error");
-                        }
-                    },
-                    error: function () {
-                        Swal.fire("Error", "Failed to update request status", "error");
-                    },
-                });
-            }
-        });
-
-    }
+    // function updateStatusPopup (){
+    //     Swal.fire({
+    //         title: 'Start the ' + tableSource + '?',
+    //         html: 'Are you sure you wish to <b>' + requestStatus + '</b> this ' + tableSource + requestStatusRest + '?<br>' +
+    //             requestContent',
+    //         icon: "warning",
+    //         showCancelButton: true,
+    //         confirmButtonColor: "#08a800bf",
+    //         cancelButtonColor: "#f54444",
+    //         confirmButtonText: "Yes",
+    //         cancelButtonText: "Cancel",
+    //         backdrop: 'rgba(0,0,0,0.6)',
+    //         preConfirm: function (){
+    //             console.log($('#checkbox').val())
+    //             return new Promise((resolve,reject) => {
+    //                 resolve({
+    //                     hey: $('#checkbox').val("hello")
+    //                 })
+    //             })
+    //         }
+    //     }).then((result) => {
+    //         if (result.isConfirmed) {
+    //             $.ajax({
+    //                 url: "php/update_request_status.php",
+    //                 method: "POST",
+    //                 data: {
+    //                     request_id: reqId,
+    //                     table_source: tableSource,
+    //                     value: value,
+    //                 },
+    //                 success: function (response) {
+    //                     if (response === "success") {
+    //                         Swal.fire("Updated", "", "success").then(() => {
+    //                             window.location.reload();
+    //                             // let test = document.getElementById('checkbox');
+    //                             $('#checkbox').val('Hello');
+    //                         });
+    //                     } else {
+    //                         Swal.fire("Error", "Failed to update request status", "error");
+    //                     }
+    //                 },
+    //                 error: function () {
+    //                     Swal.fire("Error", "Failed to update request status", "error");
+    //                 },
+    //             });
+    //         }
+    //     });
+    //
+    // }
 
 
 </script>
