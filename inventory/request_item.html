@@ -87,7 +87,7 @@
                     </td>
                     <td style="width: 20%">
                         <select id="request_month" required>
-                            <option class="disabledOption" disabled value="0">-Select a month-</option>
+                            <option class="disabledOption" disabled value="">-Select a month-</option>
                             <option value="1">January</option>
                             <option value="2">February</option>
                             <option value="3">March</option>
@@ -334,9 +334,11 @@
     // Set current month
     document.getElementById("request_month").value = new Date().getMonth() + 1;
 
+    // Display current date
     const dateTime = new Date().toDateString();
     document.getElementById("current_date").innerHTML = dateTime;
 
+    // Button for testing purposes to disable input fields on director's view
     function directorView() {
         for (i = 1; i < 25; i++) {
             if (document.getElementById("item_name_" + i)) {
@@ -362,7 +364,8 @@
         }
     }
 
-    let i = 6;
+
+    let i = 6;  //global variable to use as base for incrementing IDs of input fields
 
     // Trigger addNewItemField() when 'ADD NEW ITEM' button is clicked
     document.getElementById("new_item_btn").addEventListener("click", function (event) {
