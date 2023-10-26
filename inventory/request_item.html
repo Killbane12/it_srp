@@ -7,7 +7,7 @@
     <meta charset="UTF-8">
     <meta content="width=device-width, initial-scale=1.0" name="viewport">
 
-<!--    <script src="../js/main.js"></script>-->
+    <!--    <script src="../js/main.js"></script>-->
     <script src="../js/libraries/jquery-3.6.0.js"></script>
 
     <link href="../css/font-family.css" rel="stylesheet"/>
@@ -64,11 +64,27 @@
             <table class="table_one">
                 <tbody>
                 <tr>
-                    <td style="width: 10%" class="req_detail_lable">
+                    <td class="req_detail_lable" style="width: 10%">
+                        <label for="emp_name">Name with initials : </label>
+                    </td>
+                    <td style="width: 30%" colspan="2">
+                        <input autofocus id="emp_name" name="emp_name" placeholder="Ex: ABC Rajasinghe" required
+                               type="text">
+                    </td>
+                    <td class="req_detail_lable" style="width: 10%">
+                        <label for="emp_designation">Designation : </label>
+                    </td>
+                    <td style="width: 30%" colspan="3">
+                        <input id="emp_designation" name="emp_designation" placeholder="Ex: Director" required
+                               type="text">
+                    </td>
+                </tr>
+                <tr>
+                    <td class="req_detail_lable" style="width: 10%">
                         <label for="request_month">Month of requisition : </label>
                     </td>
                     <td style="width: 20%">
-                        <select id="request_month" autofocus>
+                        <select id="request_month" required>
                             <option class="disabledOption" disabled value="0">-Select a month-</option>
                             <option value="1">January</option>
                             <option value="2">February</option>
@@ -84,21 +100,28 @@
                             <option value="12">December</option>
                         </select>
                     </td>
-                    <td style="width: 10%" class="req_detail_lable">
+                    <td class="req_detail_lable" style="width: 10%">
                         <label for="division">Division : </label>
                     </td>
-                    <td style="width: 25%">
-                        <select id="division" name="emp_div">
+                    <td style="width: 25%" colspan="2">
+                        <select id="division" name="emp_div" required>
                             <option disabled selected value="">-Select your division-</option>
                             <option value="Accounts">Accounts</option>
                             <option value="Additional Secretary Office">Additional Secretary Office</option>
                             <option value="Admin">Admin</option>
-                            <option value="Air Resource Management and National Ozone Unit">Air Resource Management and National Ozone Unit</option>
+                            <option value="Air Resource Management and National Ozone Unit">Air Resource Management and
+                                National Ozone Unit
+                            </option>
                             <option value="Bio Diversity">Bio Diversity</option>
                             <option value="Climate Change">Climate Change</option>
-                            <option value="Environment Education Training and Special Project">Environment Education Training and Special Project</option>
-                            <option value="Environmental Pollution Control and Chemical Management">Environmental Pollution Control and Chemical Management</option>
-                            <option value="Environmental Planning and Economic">Environmental Planning and Economic</option>
+                            <option value="Environment Education Training and Special Project">Environment Education
+                                Training and Special Project
+                            </option>
+                            <option value="Environmental Pollution Control and Chemical Management">Environmental
+                                Pollution Control and Chemical Management
+                            </option>
+                            <option value="Environmental Planning and Economic">Environmental Planning and Economic
+                            </option>
                             <option value="Human Resource Development">Human Resource Development</option>
                             <option value="ICT Unit">ICT Unit</option>
                             <option value="Internal Audit">Internal Audit</option>
@@ -112,11 +135,12 @@
                             <option value="Secretary Staff">Secretary Staff</option>
                         </select>
                     </td>
-                    <td style="width: 10%" class="req_detail_lable">
+                    <td class="req_detail_lable" style="width: 10%">
                         <label for="no_of_employees">Number of employees : </label>
                     </td>
                     <td style="width: 10%">
-                        <input id="no_of_employees" name="no_of_employees" type="text" placeholder="No. of Employees">
+                        <input id="no_of_employees" name="no_of_employees" placeholder="No. of Employees" required
+                               type="text">
                     </td>
 
                 </tr>
@@ -124,24 +148,32 @@
             </table>
         </div>
 
-        <button id="directorTestBtn" style="width: 40%;align-self: center;margin-bottom: 40px;" onclick="directorView()">Test</button>
+        <button id="directorTestBtn" onclick="directorView()"
+                style="width: 40%;align-self: center;margin-bottom: 40px;">Test
+        </button>
         <div class="all_item_fields" id="all_item_fields">
+            <span class="req_statement">
+                I kindly request the following items to be provided.
+            </span>
             <div class="item_field withFrame">
                 <span class="item_label">Item 1 </span>
-                <table class="item_field_table" cellspacing="10px">
+                <table class="item_field_table">
                     <tbody>
                     <tr>
-                        <td colspan="3" class="item_desc">
-                            <input class="item_name" id="item_name_1" name="item_name" placeholder="Item name/description" type="text" required>
+                        <td class="item_desc" colspan="3">
+                            <input class="item_name" id="item_name_1" name="item_name"
+                                   placeholder="Item name/description" required type="text">
                             <span style="font-size: 0.75em">Required</span><span class="required_star"> * </span>
                         </td>
                     <tr>
                         <td class="avl amt">
-                            <input class="available amount" id="avl_amt_1" name="avl_amt" placeholder="Currently available amount" type="text" required>
+                            <input class="available amount" id="avl_amt_1" name="avl_amt"
+                                   placeholder="Currently available amount" required type="text">
                             <span style="font-size: 0.75em">Required</span><span class="required_star"> * </span>
                         </td>
                         <td class="req amt">
-                            <input class="required amount" id="req_amt_1" name="avail" placeholder="Required amount" type="text" required>
+                            <input class="required amount" id="req_amt_1" name="avail" placeholder="Required amount"
+                                   required type="text">
                             <span style="font-size: 0.75em">Required</span><span class="required_star"> * </span>
                         </td>
                     </tr>
@@ -152,20 +184,23 @@
 
             <div class="item_field withFrame">
                 <span class="item_label">Item 2 </span>
-                <table class="item_field_table" cellspacing="10px">
+                <table class="item_field_table">
                     <tbody>
                     <tr>
-                        <td colspan="3" class="item_desc">
-                            <input class="item_name" id="item_name_2" name="item_name" placeholder="Item name/description" type="text" required>
+                        <td class="item_desc" colspan="3">
+                            <input class="item_name" id="item_name_2" name="item_name"
+                                   placeholder="Item name/description" required type="text">
                             <span style="font-size: 0.75em">Required</span><span class="required_star"> * </span>
                         </td>
                     <tr>
                         <td class="avl amt">
-                            <input class="available amount" id="avl_amt_2" name="avl_amt" placeholder="Currently available amount" type="text" required>
+                            <input class="available amount" id="avl_amt_2" name="avl_amt"
+                                   placeholder="Currently available amount" required type="text">
                             <span style="font-size: 0.75em">Required</span><span class="required_star"> * </span>
                         </td>
                         <td class="req amt">
-                            <input class="required amount" id="req_amt_2" name="avail" placeholder="Required amount" type="text" required>
+                            <input class="required amount" id="req_amt_2" name="avail" placeholder="Required amount"
+                                   required type="text">
                             <span style="font-size: 0.75em">Required</span><span class="required_star"> * </span>
                         </td>
                     </tr>
@@ -176,20 +211,23 @@
 
             <div class="item_field withFrame">
                 <span class="item_label">Item 3 </span>
-                <table class="item_field_table" cellspacing="10px">
+                <table class="item_field_table">
                     <tbody>
                     <tr>
-                        <td colspan="3" class="item_desc">
-                            <input class="item_name" id="item_name_3" name="item_name" placeholder="Item name/description" type="text" required>
+                        <td class="item_desc" colspan="3">
+                            <input class="item_name" id="item_name_3" name="item_name"
+                                   placeholder="Item name/description" required type="text">
                             <span style="font-size: 0.75em">Required</span><span class="required_star"> * </span>
                         </td>
                     <tr>
                         <td class="avl amt">
-                            <input class="available amount" id="avl_amt_3" name="avl_amt" placeholder="Currently available amount" type="text" required>
+                            <input class="available amount" id="avl_amt_3" name="avl_amt"
+                                   placeholder="Currently available amount" required type="text">
                             <span style="font-size: 0.75em">Required</span><span class="required_star"> * </span>
                         </td>
                         <td class="req amt">
-                            <input class="required amount" id="req_amt_3" name="avail" placeholder="Required amount" type="text" required>
+                            <input class="required amount" id="req_amt_3" name="avail" placeholder="Required amount"
+                                   required type="text">
                             <span style="font-size: 0.75em">Required</span><span class="required_star"> * </span>
                         </td>
                     </tr>
@@ -200,20 +238,23 @@
 
             <div class="item_field withFrame">
                 <span class="item_label">Item 4 </span>
-                <table class="item_field_table" cellspacing="10px">
+                <table class="item_field_table">
                     <tbody>
                     <tr>
-                        <td colspan="3" class="item_desc">
-                            <input class="item_name" id="item_name_4" name="item_name" placeholder="Item name/description" type="text" required>
+                        <td class="item_desc" colspan="3">
+                            <input class="item_name" id="item_name_4" name="item_name"
+                                   placeholder="Item name/description" required type="text">
                             <span style="font-size: 0.75em">Required</span><span class="required_star"> * </span>
                         </td>
                     <tr>
                         <td class="avl amt">
-                            <input class="available amount" id="avl_amt_4" name="avl_amt" placeholder="Currently available amount" type="text" required>
+                            <input class="available amount" id="avl_amt_4" name="avl_amt"
+                                   placeholder="Currently available amount" required type="text">
                             <span style="font-size: 0.75em">Required</span><span class="required_star"> * </span>
                         </td>
                         <td class="req amt">
-                            <input class="required amount" id="req_amt_4" name="avail" placeholder="Required amount" type="text" required>
+                            <input class="required amount" id="req_amt_4" name="avail" placeholder="Required amount"
+                                   required type="text">
                             <span style="font-size: 0.75em">Required</span><span class="required_star"> * </span>
                         </td>
                     </tr>
@@ -227,17 +268,20 @@
                 <table class="item_field_table">
                     <tbody>
                     <tr>
-                        <td colspan="3" class="item_desc">
-                            <input class="item_name" id="item_name_5" name="item_name" placeholder="Item name/description" type="text" required>
+                        <td class="item_desc" colspan="3">
+                            <input class="item_name" id="item_name_5" name="item_name"
+                                   placeholder="Item name/description" required type="text">
                             <span style="font-size: 0.75em">Required</span><span class="required_star"> * </span>
                         </td>
                     <tr>
                         <td class="avl amt">
-                            <input class="available amount" id="avl_amt_5" name="avl_amt" placeholder="Currently available amount" type="text" required>
+                            <input class="available amount" id="avl_amt_5" name="avl_amt"
+                                   placeholder="Currently available amount" required type="text">
                             <span style="font-size: 0.75em">Required</span><span class="required_star"> * </span>
                         </td>
                         <td class="req amt">
-                            <input class="required amount" id="req_amt_5" name="avail" placeholder="Required amount" type="text" required>
+                            <input class="required amount" id="req_amt_5" name="avail" placeholder="Required amount"
+                                   required type="text">
                             <span style="font-size: 0.75em">Required</span><span class="required_star"> * </span>
                         </td>
                     </tr>
@@ -247,13 +291,15 @@
             </div>
 
             <div class="add_new_item" id="add_new_item">
-                <button class="new_item_btn" id="new_item_btn"><span style="font-size: 3em;padding-right: 12px;">+</span>Add new item field</button>
+                <button class="new_item_btn" id="new_item_btn"><span
+                        style="font-size: 3em;padding-right: 12px;">+</span>Add new item field
+                </button>
             </div>
         </div>
 
 
         <div class="form_buttons">
-            <button class="submit_btn" name="submit" type="submit">Submit</button>
+            <button class="submit_btn" id="submitBtn_requestItem" name="submit" type="submit">Submit</button>
             <button class="cancel_btn" id="request_cancelBtn" name="clear">Cancel</button>
         </div>
         <br>
@@ -284,12 +330,12 @@
     // document.getElementById("datePicker_rep").disabled = true;
 
     // Set current month
-    document.getElementById("request_month").value = new Date().getMonth()+1;
+    document.getElementById("request_month").value = new Date().getMonth() + 1;
 
-    function directorView(){
-        for (i=1; i<25; i++){
-            if (document.getElementById("item_name_"+i)){
-                const itemName = document.getElementById("item_name_"+i);
+    function directorView() {
+        for (i = 1; i < 25; i++) {
+            if (document.getElementById("item_name_" + i)) {
+                const itemName = document.getElementById("item_name_" + i);
                 itemName.disabled = true;
                 itemName.style.outline = "none";
                 itemName.style.border = "1px solid #ccc";
@@ -297,7 +343,7 @@
                 itemName.classList.add('disabled');
 
 
-                const avlAmount = document.getElementById("avl_amt_"+i);
+                const avlAmount = document.getElementById("avl_amt_" + i);
                 avlAmount.disabled = true;
                 avlAmount.style.outline = "none";
                 avlAmount.style.border = "1px solid #ccc";
@@ -313,13 +359,19 @@
 
     let i = 6;
 
-    // Trigger updateProgress() when search button is clicked
+    // Trigger addNewItemField() when 'ADD NEW ITEM' button is clicked
     document.getElementById("new_item_btn").addEventListener("click", function (event) {
         addNewItemField();
         event.preventDefault()
     });
 
-    function addNewItemField () {
+    // Trigger submitItemRequest() when 'SUBMIT' button is clicked
+    document.getElementById("submitBtn_requestItem").addEventListener("click", function (event) {
+        submitItemRequest();
+        event.preventDefault()
+    });
+
+    function addNewItemField() {
         if (i <= 25) {
             document.getElementById("add_new_item")
                 .insertAdjacentHTML("beforebegin",
@@ -346,10 +398,15 @@
                     "\n" +
                     "                </table>\n" +
                     "            </div>");
-            i+=1;
+            i += 1;
+        } else {
+            alert("Only maximum of 25 item can be requested.")
+            //     TODO - Replace this alert with sweetalert2
         }
     }
 
+    function submitItemRequest() {
+    }
 
 
 </script>
