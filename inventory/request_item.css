@@ -44,26 +44,28 @@ h1.title {
 }
 
 div .all_item_fields {
-    width: 80%;
     display: flex;
-    flex-direction: column;
     align-content: center;
-    justify-content: center;
-    flex-wrap: wrap;
     align-items: center;
     align-self: center;
+    flex-direction: column;
+    flex-wrap: wrap;
+    justify-content: center;
+    width: 80%;
 }
 
 .item_field.withFrame {
+    width: 100%;
+    min-width: 500px;
     margin-bottom: 50px;
     padding: 15px;
     border: 2pt solid #0033008c;
     border-radius: 10px;
-    width: 100%;
-    min-width: 500px;
 }
 
 .Rqstr_details.withFrame {
+    display: flex;
+    flex-direction: column;
     margin: 5px 5px 40px 5px;
 }
 
@@ -81,8 +83,8 @@ table {
 }
 
 .item_field_table {
-    border-spacing: 10px 0;
     margin-top: 10px;
+    border-spacing: 10px 0;
 }
 
 td.table_left {
@@ -97,7 +99,7 @@ table td {
     padding: 5px;
 }
 
-td.req_detail_lable {
+td.req_detail_label {
     text-align: end;
 }
 
@@ -115,6 +117,23 @@ span.required_star {
     color: red;
 }
 
+span.req_statement {
+    align-self: start;
+    margin-bottom: 25px;
+}
+
+.current_date {
+    align-self: end;
+    width: 210px;
+    margin-bottom: 10px;
+    padding: 5px;
+    text-align: center;
+    border-radius: 6px;
+    background: none;
+    background: rgba(0, 200, 0, 0.15);
+    color: darkgreen;
+}
+
 input,
 select,
 textarea {
@@ -129,7 +148,7 @@ textarea {
     background-color: hsl(138deg 100% 98% / 30%);
 }
 
-.disabled::placeholder {    /* Disabled input field placeholder color*/
+.disabled::placeholder { /* Disabled input field placeholder color*/
     color: #b4b4b4;
 }
 
@@ -186,8 +205,8 @@ button {
 
 .add_new_item {
     align-self: center;
-    padding: 0 100px;
     height: 55px;
+    padding: 0 100px;
 }
 
 .new_item_btn {
@@ -195,9 +214,9 @@ button {
     align-items: center;
     height: 55px;
     padding: 0 100px;
-    background-color: rgba(0, 0, 0, 0);
-    border: 2px solid darkgreen;
     color: darkgreen;
+    border: 2px solid darkgreen;
+    background-color: rgba(0, 0, 0, 0);
 }
 
 .new_item_btn:hover {
@@ -205,8 +224,8 @@ button {
 }
 
 .new_item_btn:active {
-    padding: 0 96px;
     height: 51px;
+    padding: 0 96px;
 }
 
 button:hover {

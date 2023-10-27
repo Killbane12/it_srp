@@ -13,7 +13,7 @@
     <link href="../css/font-family.css" rel="stylesheet"/>
     <link href="../css/headerSection.css" rel="stylesheet"/>
     <!--    <link href="../css/request.css" rel="stylesheet">-->
-    <link href="../css/request_item.css" rel="stylesheet">
+    <link href="request_item.css" rel="stylesheet">
 
     <!-- Include SweetAlert2 -->
     <link href="../css/libraries/sweetalert2.css" rel="stylesheet">
@@ -61,19 +61,19 @@
         <!--        </div>-->
 
         <div class="Rqstr_details withFrame" id="requester_details">
-<!--            <input type="date" style="width: 142px;background: none;border: 1px solid darkgreen;flex-direction: row;align-self: end;">-->
-            <span class="current_date" id="current_date" style="width: 142px;background: none;border: 1px solid darkgreen;flex-direction: row;align-self: end;"></span>
+<!--            <input type="date" class="current_date" id="current_date">-->
+            <span class="current_date" id="current_date"></span>
             <table class="table_one">
                 <tbody>
                 <tr>
-                    <td class="req_detail_lable" style="width: 10%">
+                    <td class="req_detail_label" style="width: 10%">
                         <label for="emp_name">Name with initials : </label>
                     </td>
                     <td style="width: 30%" colspan="2">
                         <input autofocus id="emp_name" name="emp_name" placeholder="Ex: ABC Rajasinghe" required
                                type="text">
                     </td>
-                    <td class="req_detail_lable" style="width: 10%">
+                    <td class="req_detail_label" style="width: 10%">
                         <label for="emp_designation">Designation : </label>
                     </td>
                     <td style="width: 30%" colspan="3">
@@ -82,7 +82,7 @@
                     </td>
                 </tr>
                 <tr>
-                    <td class="req_detail_lable" style="width: 10%">
+                    <td class="req_detail_label" style="width: 10%">
                         <label for="request_month">Month of requisition : </label>
                     </td>
                     <td style="width: 20%">
@@ -102,7 +102,7 @@
                             <option value="12">December</option>
                         </select>
                     </td>
-                    <td class="req_detail_lable" style="width: 10%">
+                    <td class="req_detail_label" style="width: 10%">
                         <label for="division">Division : </label>
                     </td>
                     <td style="width: 25%" colspan="2">
@@ -137,7 +137,7 @@
                             <option value="Secretary Staff">Secretary Staff</option>
                         </select>
                     </td>
-                    <td class="req_detail_lable" style="width: 10%">
+                    <td class="req_detail_label" style="width: 10%">
                         <label for="no_of_employees">Number of employees : </label>
                     </td>
                     <td style="width: 10%">
@@ -336,7 +336,7 @@
 
     // Display current date
     const dateTime = new Date().toDateString();
-    document.getElementById("current_date").innerHTML = dateTime;
+    document.getElementById("current_date").innerHTML = 'Today is : ' + dateTime;
 
     // Button for testing purposes to disable input fields on director's view
     function directorView() {
@@ -348,7 +348,6 @@
                 itemName.style.border = "1px solid #ccc";
                 itemName.style.backgroundColor = "#80808036";
                 itemName.classList.add('disabled');
-
 
                 const avlAmount = document.getElementById("avl_amt_" + i);
                 avlAmount.disabled = true;
@@ -365,7 +364,7 @@
     }
 
 
-    let i = 6;  //global variable to use as base for incrementing IDs of input fields
+    let input = 6;  //global variable to use as base for incrementing IDs of input fields
 
     // Trigger addNewItemField() when 'ADD NEW ITEM' button is clicked
     document.getElementById("new_item_btn").addEventListener("click", function (event) {
@@ -380,25 +379,25 @@
     });
 
     function addNewItemField() {
-        if (i <= 25) {
+        if (input <= 25) {
             document.getElementById("add_new_item")
                 .insertAdjacentHTML("beforebegin",
                     "<div class=\"item_field withFrame\">\n" +
-                    "                <span class=\"item_label\">Item " + i + " </span>\n" +
+                    "                <span class=\"item_label\">Item " + input + " </span>\n" +
                     "                <table class=\"item_field_table\">\n" +
                     "                    <tbody>\n" +
                     "                    <tr>\n" +
                     "                        <td colspan=\"3\" class=\"item_desc\">\n" +
-                    "                            <input class=\"item_name\" id=\"item_name_" + i + "\" name=\"item_name\" placeholder=\"Item name/description\" type=\"text\" required>\n" +
+                    "                            <input class=\"item_name\" id=\"item_name_" + input + "\" name=\"item_name\" placeholder=\"Item name/description\" type=\"text\" required>\n" +
                     "                            <span style=\"font-size: 0.75em\">Required</span><span class=\"required_star\"> * </span>\n" +
                     "                        </td>\n" +
                     "                    <tr>\n" +
                     "                        <td class=\"avl amt\">\n" +
-                    "                            <input class=\"available amount\" id=\"avl_amt_" + i + "\" name=\"avl_amt\" placeholder=\"Currently available amount\" type=\"text\" required>\n" +
+                    "                            <input class=\"available amount\" id=\"avl_amt_" + input + "\" name=\"avl_amt\" placeholder=\"Currently available amount\" type=\"text\" required>\n" +
                     "                            <span style=\"font-size: 0.75em\">Required</span><span class=\"required_star\"> * </span>\n" +
                     "                        </td>\n" +
                     "                        <td class=\"req amt\">\n" +
-                    "                            <input class=\"required amount\" id=\"req_amt_" + i + "\" name=\"avail\" placeholder=\"Required amount\" type=\"text\" required>\n" +
+                    "                            <input class=\"required amount\" id=\"req_amt_" + input + "\" name=\"avail\" placeholder=\"Required amount\" type=\"text\" required>\n" +
                     "                            <span style=\"font-size: 0.75em\">Required</span><span class=\"required_star\"> * </span>\n" +
                     "                        </td>\n" +
                     "                    </tr>\n" +
@@ -406,7 +405,8 @@
                     "\n" +
                     "                </table>\n" +
                     "            </div>");
-            i += 1;
+            input += 1;
+
         } else {
             alert("Only maximum of 25 item can be requested.")
             //     TODO - Replace this alert with sweetalert2
@@ -414,6 +414,76 @@
     }
 
     function submitItemRequest() {
+        // for (let i = 1; i <= 25; i++) {
+        //     if (document.getElementById("item_name_" + i)) {
+        //         // const abc = document.getElementById("item_name_"+i).value;
+        //         // if (abc !== "" || abc !== null) {
+        //         //     console.log(abc);
+        //         // } else {
+        //         //     alert("empty")
+        //         // }
+        //         const abc = document.getElementById("item_name_" + i).value;
+        //         if (abc !== '') {
+        //             console.log(abc);
+        //         } else {
+        //             alert("empty")
+        //         }
+        //
+        //
+        //     }
+        // }
+
+        let inputValues = {};
+
+        // for (let i = 1; i <= 25; i++) {
+        //     const inputField = document.getElementById("item_name_" + i);
+        //     if (inputField) {
+        //         inputValues["input" + i] = inputField.value;
+        //
+        //         const value = inputValues["input" + i]; // Access the value using square brackets
+        //         if (value !== '') {
+        //             console.log(value); // Log the value to the console
+        //         } else {
+        //             // alert("empty");
+        //         }
+        //     }
+        // }
+
+        // Initialize an array to store the data for each item
+        let itemData = [];
+
+        // Create three sets of dummy data
+        for (let i = 1; i <= 25; i++) {
+            const nameField = document.getElementById("item_name_" + i);
+            const currentAmountField = document.getElementById("avl_amt_" + i);
+            const quantityField = document.getElementById("req_amt_" + i);
+
+            if (nameField && currentAmountField && quantityField) {
+                const item = {
+                    name: nameField.value,
+                    amount: currentAmountField.value,
+                    quantity: quantityField.value
+                };
+
+                itemData.push(item);
+            }
+
+            // const inputField = document.getElementById("item_name_" + i);
+            // if (inputField) {
+            // }
+
+        }
+
+        // Access and display the values for each item in the itemData array
+        itemData.forEach((item, index) => {
+            console.log(`Item ${index + 1}:`);
+            console.log(`Name: ${item.name}`);
+            console.log(`Amount: ${item.amount}`);
+            console.log(`Quantity: ${item.quantity}`);
+            console.log("--------");
+        });
+
+
     }
 
 
