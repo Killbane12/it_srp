@@ -14,45 +14,77 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     }
 
     // Your input array from JavaScript
+    $emp_id = $_POST['emp_id'];
+    $emp_name = $_POST['emp_name'];
+    $emp_designation = $_POST['emp_designation'];
+    $empDivision = $_POST['emp_division'];
+//    $request_month = $_POST['request_month'];
+//    $no_of_employees = $_POST['no_of_employees'];
     $itemData = $_POST['itemData'];
 
-    // Check if itemData is an array
-    if (is_array($itemData)) {
-        // Build the SQL query
-        $sql = "INSERT INTO item (item_desc , current_amount, required_amount) VALUES (?, ?, ?)";
+    // Insert employee information if it doesn't exist
+    $sql_emp = "INSERT IGNORE INTO employee (emp_id, name_initials, emp_designation, emp_division) VALUES (?, ?, ?, ?)";
+    $stmt2 = $db->prepare($sql_emp);
 
-        // Prepare the statement
-        $stmt = $db->prepare($sql);
+    if ($stmt2) {
+        $stmt2->bind_param("ssss", $emp_id, $emp_name, $emp_designation, $empDivision);
+        $exec2 = $stmt2->execute();
+        $stmt2->close();
 
-        if ($stmt) {
-            // Loop through the itemData array and insert data into the database
-            foreach ($itemData as $item) {
-                $item_description = $item['name'];
-                $current_amount = $item['amount'];
-                $required_amount = $item['quantity'];
+        if ($exec2) {
+            // Check if itemData is an array
+            if (is_array($itemData)) {
+                // Build the SQL query
+                $sql = "INSERT INTO item (item_desc , current_amount, required_amount, emp_id) VALUES (?, ?, ?, ?)";
 
-                // Bind parameters
-                $stmt->bind_param("sii", $name, $amount, $quantity);
+                // Prepare the statement
+                $stmt = $db->prepare($sql);
 
-                // Execute the prepared statement
-                if ($stmt->execute()) {
-                    echo "Data inserted successfully for item: $name\n";
+                if ($stmt) {
+                    $errorOccurred = false;
+                    // Loop through the itemData array and insert data into the database
+                    foreach ($itemData as $item) {
+                        $item_description = $item['item_desc'];
+                        $current_amount = $item['current_amount'];
+                        $required_amount = $item['required_amount'];
+
+                        // Bind parameters
+                        $stmt->bind_param("siis", $item_description, $current_amount, $required_amount, $emp_id);
+
+                        // Execute the prepared statement
+                        if ($stmt->execute()) {
+//                          echo "Data inserted successfully for item: $item_description\n";
+                            $errorOccurred = false;
+                        } else {
+//                          echo "Error inserting data for item: $item_description\n";
+                            $errorOccurred = true;
+                        }
+                    }
+
+                    if (!$errorOccurred) {
+//                          echo "Data inserted successfully for item: $item_description\n";
+                        echo "success";
+                    } else {
+//                          echo "Error inserting data for item: $item_description\n";
+                        echo "error_data_insert";
+                    }
+                    // Close the prepared statement
+                    $stmt->close();
                 } else {
-                    echo "Error inserting data for item: $name\n";
+//                  echo "Statement preparation failed: " . $db->error;
+                    echo "error_prepare";
                 }
+            } else {
+//              echo "Invalid input data. Expected an array.";
+                echo "error_invalid_data";
             }
-
-            // Close the prepared statement
-            $stmt->close();
         } else {
-            echo "Statement preparation failed: " . $db->error;
+            echo "error_employee_insert";
         }
-
     } else {
-        echo "Invalid input data. Expected an array.";
+        echo "error_employee_prepare";
     }
 
-    // Close the database connection
     $db->close();
 }
 ?>
