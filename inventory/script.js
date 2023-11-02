@@ -38,8 +38,13 @@ let input = 6;  //global variable to use as base for incrementing IDs of input f
 
 // Trigger addNewItemField() when 'ADD NEW ITEM' button is clicked
 document.getElementById("new_item_btn").addEventListener("click", function (event) {
+    event.preventDefault();
     addNewItemField();
-    event.preventDefault()
+
+    // Scroll to bottom of the page to show the newly added item field
+    window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' })
+    // window.scrollTo(0, document.body.scrollHeight);
+
 });
 
 
@@ -47,6 +52,7 @@ document.getElementById("new_item_btn").addEventListener("click", function (even
 // Trigger submitItemRequest() when 'SUBMIT' button is clicked
 document.getElementById("submitBtn_requestItem").addEventListener("click", function (event) {
     event.preventDefault()
+
 
     Swal.fire({
         title: "Confirm Submission",
@@ -59,7 +65,16 @@ document.getElementById("submitBtn_requestItem").addEventListener("click", funct
     }).then((result) => {
         if (result.isConfirmed) {
             // User confirmed, proceed with submission
-            submitItemRequest();
+            if (formValidation()) {
+                submitItemRequest();
+            } else {
+                Swal.fire({
+                    title: "Empty Employee Details",
+                    text: "The employee details fields have not been filled. Please fill them and try submitting again",
+                    icon: "error",
+                });
+                // alert("Employee details have not filled correcty.")
+            }
         }
     });
 
@@ -99,9 +114,31 @@ function addNewItemField() {
         input += 1;
 
     } else {
-        alert("Only maximum of 25 item can be requested.")
-        //     TODO - Replace this alert with sweetalert2
+        // alert("Only maximum of 25 item can be requested.")
+        Swal.fire({
+            title: "Maximum item count reached",
+            text: "You can request only 25 different items at a time.",
+            icon: "error",
+        });
     }
+}
+
+
+
+function formValidation() {
+    const empName = document.getElementById("emp_name");
+    const empDesignation = document.getElementById("emp_designation");
+    const empId = document.getElementById("emp_id");
+    const empDivision = document.getElementById("division");
+
+    let validity;
+
+    if (empId.validity.valueMissing || empName.validity.valueMissing || empDesignation.validity.valueMissing || empDivision.validity.valueMissing) {
+        validity = false;
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+
+    return validity;
 }
 
 
@@ -200,6 +237,12 @@ function submitItemRequest() {
                     Swal.fire({
                         title: "Error",
                         text: "Error occurred preparing employee statement. Please contact IT support for assistance.",
+                        icon: "error",
+                    });
+                }else if (response === "error_employee_details_blank") {
+                    Swal.fire({
+                        title: "Empty Employee Details",
+                        text: "The employee details fields have not been filled. Please fill them and try submitting again",
                         icon: "error",
                     });
                 } else {

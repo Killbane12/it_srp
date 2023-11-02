@@ -31,7 +31,7 @@ $(document).ready(function () {
         let serviceRequest = $('#issue_rep').val();
         let tableSource = 'repair';
 
-        inserData(empId, empName, empDesignation, empDiv, deviceType, deviceSerial, serviceRequest, tableSource);
+        insertData(empId, empName, empDesignation, empDiv, deviceType, deviceSerial, serviceRequest, tableSource);
     });
 });
 
@@ -50,11 +50,11 @@ $(document).ready(function () {
         let serviceRequest = $('#service_svc').val();
         let tableSource = 'service';
 
-        inserData(empId, empName, empDesignation, empDiv, deviceType, deviceSerial, serviceRequest, tableSource);
+        insertData(empId, empName, empDesignation, empDiv, deviceType, deviceSerial, serviceRequest, tableSource);
     });
 });
 
-function inserData(empId, empName, empDesignation, empDiv, deviceType, deviceSerial, serviceRequest, tableSource) {
+function insertData(empId, empName, empDesignation, empDiv, deviceType, deviceSerial, serviceRequest, tableSource) {
     // Use $.ajax to send data to process_request.php
     $.ajax({
         url: 'php/process_request.php',
