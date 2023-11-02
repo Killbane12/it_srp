@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Oct 25, 2023 at 10:59 AM
+-- Generation Time: Nov 02, 2023 at 11:49 AM
 -- Server version: 10.4.28-MariaDB
 -- PHP Version: 8.2.4
 
@@ -43,7 +43,43 @@ INSERT INTO `employee` (`emp_id`, `name_initials`, `emp_designation`, `emp_divis
 ('EMP002', 'DEF Wikramasinghe', 'Secretary', 'Additional Secretary Office'),
 ('EMP003', 'GHI Kumara', 'Director', 'Admin'),
 ('EMP004', 'JKL KARIYAWASAM', 'Manager', 'Air Resource Management and National Ozone Unit'),
-('EMP005', 'MNO Perera', 'Manager', 'Bio Diversity');
+('EMP005', 'MNO Perera', 'Manager', 'Bio Diversity'),
+('EMP006', 'fgh', 'jkl', 'Climate Change');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `item`
+--
+
+CREATE TABLE `item` (
+  `request_item_id` int(11) NOT NULL,
+  `item_desc` varchar(256) NOT NULL,
+  `current_amount` int(6) NOT NULL,
+  `required_amount` int(6) NOT NULL,
+  `emp_id` varchar(16) NOT NULL,
+  `approved_amount_by_director` int(6) DEFAULT NULL,
+  `approved_amount_by_storeOfficer` int(6) DEFAULT NULL,
+  `amount_released` int(6) DEFAULT NULL,
+  `ledger_pageNo` int(6) DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+
+--
+-- Dumping data for table `item`
+--
+
+INSERT INTO `item` (`request_item_id`, `item_desc`, `current_amount`, `required_amount`, `emp_id`, `approved_amount_by_director`, `approved_amount_by_storeOfficer`, `amount_released`, `ledger_pageNo`) VALUES
+(2, 'asdf', 123, 5, 'EMP005', NULL, NULL, NULL, NULL),
+(47, 'PC', 3, 4, 'EMP006', NULL, NULL, NULL, NULL),
+(48, 'Laptop', 12, 15, 'EMP006', NULL, NULL, NULL, NULL),
+(49, 'A4 paper sets', 30, 45, 'EMP006', NULL, NULL, NULL, NULL),
+(50, 'Pencils', 22, 25, 'EMP006', NULL, NULL, NULL, NULL),
+(51, 'usb sticks', 10, 12, 'EMP006', NULL, NULL, NULL, NULL),
+(58, 'a', 1, 2, 'EMP005', NULL, NULL, NULL, NULL),
+(59, 'b', 2, 3, 'EMP005', NULL, NULL, NULL, NULL),
+(60, 'c', 3, 4, 'EMP005', NULL, NULL, NULL, NULL),
+(61, 'd', 4, 5, 'EMP005', NULL, NULL, NULL, NULL),
+(62, 'e', 5, 6, 'EMP005', NULL, NULL, NULL, NULL);
 
 -- --------------------------------------------------------
 
@@ -173,6 +209,13 @@ ALTER TABLE `employee`
   ADD PRIMARY KEY (`emp_id`) USING BTREE;
 
 --
+-- Indexes for table `item`
+--
+ALTER TABLE `item`
+  ADD PRIMARY KEY (`request_item_id`),
+  ADD KEY `item_FK_1` (`emp_id`);
+
+--
 -- Indexes for table `repair`
 --
 ALTER TABLE `repair`
@@ -197,10 +240,16 @@ ALTER TABLE `user`
 --
 
 --
+-- AUTO_INCREMENT for table `item`
+--
+ALTER TABLE `item`
+  MODIFY `request_item_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=63;
+
+--
 -- AUTO_INCREMENT for table `repair`
 --
 ALTER TABLE `repair`
-  MODIFY `record_id` int(4) UNSIGNED ZEROFILL NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=11;
+  MODIFY `record_id` int(4) UNSIGNED ZEROFILL NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=12;
 
 --
 -- AUTO_INCREMENT for table `service`
@@ -213,6 +262,16 @@ ALTER TABLE `service`
 --
 ALTER TABLE `user`
   MODIFY `user_id` int(8) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=27;
+
+--
+-- Constraints for dumped tables
+--
+
+--
+-- Constraints for table `item`
+--
+ALTER TABLE `item`
+  ADD CONSTRAINT `item_FK_1` FOREIGN KEY (`emp_id`) REFERENCES `employee` (`emp_id`);
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
