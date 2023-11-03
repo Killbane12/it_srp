@@ -1,3 +1,7 @@
+* {
+    overflow-anchor: none !important;
+}
+
 body {
     position: relative;
     align-items: center;
@@ -76,6 +80,11 @@ span.item_label {
     background: white;
 }
 
+.small_label {
+    font-size: 0.75em;
+    margin-left: 3px
+}
+
 table {
     width: 100%;
     transition: 0.2s;
@@ -117,6 +126,9 @@ form td .small_msg {
 }
 
 span.required_star {
+    font-weight: bold;
+    display: none;
+    margin-left: 5px;
     color: red;
 }
 
@@ -131,10 +143,10 @@ span.req_statement {
     margin-bottom: 30px;
     padding: 5px;
     text-align: center;
+    color: darkgreen;
     border-radius: 6px;
     background: none;
     background: rgba(0, 200, 0, 0.15);
-    color: darkgreen;
 }
 
 input,
@@ -257,6 +269,7 @@ button:active {
         background-color: #fff;
         box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
     }
+
     .current_date {
         margin-bottom: 20px;
     }

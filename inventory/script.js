@@ -6,7 +6,6 @@
 // document.getElementById("current_date").innerHTML = 'Today is : ' + dateTime;
 
 
-
 // Button for testing purposes to disable input fields on director's view
 function directorView() {
     for (i = 1; i < 25; i++) {
@@ -28,13 +27,30 @@ function directorView() {
             // tds.forEach((td) => {
             //     td.style.setProperty('--input_outline', '#00ff00');
             // });
+
+            // let selector = 'span[redLabel="required_star' + i + '"]';
+            let selector = 'span[redLabel="required_star"]';
+            let elements = document.querySelectorAll(selector);
+            for (var j = 0; j < elements.length; j++) {
+                elements[j].style.display = 'table-cell';
+            }
+
+            // document.querySelector('span[redLabel="required_star' + i + '"]').style.display='none';
         }
     }
 }
 
 
+$('#request_form').on('keyup keypress', function (e) {
+    let keyCode = e.keyCode || e.which;
+    if (keyCode === 13) {
+        let scrollPosition = window.scrollY;
+        formValidation(scrollPosition);
+        e.preventDefault();
+        return false;
+    }
+});
 
-let input = 6;  //global variable to use as base for incrementing IDs of input fields
 
 // Trigger addNewItemField() when 'ADD NEW ITEM' button is clicked
 document.getElementById("new_item_btn").addEventListener("click", function (event) {
@@ -42,17 +58,13 @@ document.getElementById("new_item_btn").addEventListener("click", function (even
     addNewItemField();
 
     // Scroll to bottom of the page to show the newly added item field
-    window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' })
-    // window.scrollTo(0, document.body.scrollHeight);
-
+    window.scrollTo({top: document.body.scrollHeight, behavior: 'smooth'})
 });
-
 
 
 // Trigger submitItemRequest() when 'SUBMIT' button is clicked
 document.getElementById("submitBtn_requestItem").addEventListener("click", function (event) {
     event.preventDefault()
-
 
     Swal.fire({
         title: "Confirm Submission",
@@ -61,29 +73,64 @@ document.getElementById("submitBtn_requestItem").addEventListener("click", funct
         showCancelButton: true,
         confirmButtonText: "Continue",
         cancelButtonText: "Cancel",
-        allowOutsideClick: false
+        allowOutsideClick: false,
+        didClose: () => window.scrollTo(0, 0)
     }).then((result) => {
         if (result.isConfirmed) {
             // User confirmed, proceed with submission
-            if (formValidation()) {
-                submitItemRequest();
-            } else {
-                Swal.fire({
-                    title: "Empty Employee Details",
-                    text: "The employee details fields have not been filled. Please fill them and try submitting again",
-                    icon: "error",
-                });
-                // alert("Employee details have not filled correcty.")
-            }
+            formValidation(0);
+            // scrollToTop();
+
         }
     });
 
 //     TODO : Include function to check and display if there are empty fields that are marked as required
 
+    // return false;
 });
 
 
+function scrollToTop() {
+    if ('scrollBehavior' in document.documentElement.style) {
+        window.scrollTo({top: 0, behavior: 'smooth'});
+    } else {
+        // Fallback for older browsers that don't support smooth scrolling
+        window.scrollTo(0, 0);
+    }
+}
 
+
+function formValidation(y) {
+    let employeeDetailsValidity = null;
+
+    const empName = document.getElementById("emp_name");
+    const empDesignation = document.getElementById("emp_designation");
+    const empId = document.getElementById("emp_id");
+    const empDivision = document.getElementById("division");
+
+    if (empId.validity.valueMissing || empName.validity.valueMissing || empDesignation.validity.valueMissing || empDivision.validity.valueMissing) {
+        employeeDetailsValidity = false;
+    } else {
+        employeeDetailsValidity = true;
+    }
+
+    if (employeeDetailsValidity) {
+        // alert("test")
+        submitItemRequest();
+    } else {
+        Swal.fire({
+            didOpen: () => window.scrollTo(0, y),
+            title: "Empty Employee Details",
+            text: "The employee details fields have not been filled. Please fill them and try submitting again",
+            icon: "error",
+            didClose: () => window.scrollTo(0, y)
+        });
+        return employeeDetailsValidity;
+    }
+}
+
+
+let input = 4;  //global variable to use as base for incrementing IDs of input fields
 function addNewItemField() {
     if (input <= 25) {
         document.getElementById("add_new_item")
@@ -124,25 +171,6 @@ function addNewItemField() {
 }
 
 
-
-function formValidation() {
-    const empName = document.getElementById("emp_name");
-    const empDesignation = document.getElementById("emp_designation");
-    const empId = document.getElementById("emp_id");
-    const empDivision = document.getElementById("division");
-
-    let validity;
-
-    if (empId.validity.valueMissing || empName.validity.valueMissing || empDesignation.validity.valueMissing || empDivision.validity.valueMissing) {
-        validity = false;
-    }
-    window.scrollTo({ top: 0, behavior: 'smooth' })
-
-    return validity;
-}
-
-
-
 function submitItemRequest() {
     // Initialize an array to store the data for each item
     let itemData = [];
@@ -160,7 +188,7 @@ function submitItemRequest() {
         const requiredAmountField = document.getElementById("req_amt_" + i);
 
         if (nameField && currentAmountField && requiredAmountField) {
-            if (nameField.value!=='' && currentAmountField.value!=='' && requiredAmountField.value!=='') {
+            if (nameField.value !== '' && currentAmountField.value !== '' && requiredAmountField.value !== '') {
                 const item = {
                     item_desc: nameField.value,
                     current_amount: currentAmountField.value,
@@ -168,8 +196,7 @@ function submitItemRequest() {
                 };
 
                 itemData.push(item);
-            }
-            else {
+            } else {
                 errorOccurred = true; // Set the error flag
                 break; // Exit the loop
                 //     Swal.fire({
@@ -224,7 +251,7 @@ function submitItemRequest() {
                 } else if (response === "error_invalid_data") {
                     Swal.fire({
                         title: "Error",
-                        text: "Invalid input data. Please make sure your request is correctly filled out and try again.",
+                        text: "You haven't filled any item details. You have to fill at least ONE item field.",
                         icon: "error",
                     });
                 } else if (response === "error_employee_insert") {
@@ -239,7 +266,7 @@ function submitItemRequest() {
                         text: "Error occurred preparing employee statement. Please contact IT support for assistance.",
                         icon: "error",
                     });
-                }else if (response === "error_employee_details_blank") {
+                } else if (response === "error_employee_details_blank") {
                     Swal.fire({
                         title: "Empty Employee Details",
                         text: "The employee details fields have not been filled. Please fill them and try submitting again",
@@ -277,4 +304,6 @@ function submitItemRequest() {
 
 
 }
+
+
 
