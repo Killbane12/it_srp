@@ -73,18 +73,15 @@ document.getElementById("submitBtn_requestItem").addEventListener("click", funct
         showCancelButton: true,
         confirmButtonText: "Continue",
         cancelButtonText: "Cancel",
-        allowOutsideClick: false,
-        didClose: () => window.scrollTo(0, 0)
+        allowOutsideClick: false
     }).then((result) => {
         if (result.isConfirmed) {
             // User confirmed, proceed with submission
-            formValidation(0);
+            formValidation(0);  // form submission is done inside the formValidation function
             // scrollToTop();
 
         }
     });
-
-//     TODO : Include function to check and display if there are empty fields that are marked as required
 
     // return false;
 });
@@ -101,7 +98,7 @@ function scrollToTop() {
 
 
 function formValidation(y) {
-    let employeeDetailsValidity = null;
+    let isValidated = null;
 
     const empName = document.getElementById("emp_name");
     const empDesignation = document.getElementById("emp_designation");
@@ -109,23 +106,23 @@ function formValidation(y) {
     const empDivision = document.getElementById("division");
 
     if (empId.validity.valueMissing || empName.validity.valueMissing || empDesignation.validity.valueMissing || empDivision.validity.valueMissing) {
-        employeeDetailsValidity = false;
+        isValidated = false;
     } else {
-        employeeDetailsValidity = true;
+        isValidated = true;
     }
 
-    if (employeeDetailsValidity) {
+    if (isValidated) {
         // alert("test")
         submitItemRequest();
     } else {
         Swal.fire({
-            didOpen: () => window.scrollTo(0, y),
+            didOpen: () => window.scrollTo({ top: y, behavior: 'smooth' }),
             title: "Empty Employee Details",
             text: "The employee details fields have not been filled. Please fill them and try submitting again",
             icon: "error",
-            didClose: () => window.scrollTo(0, y)
+            didClose: () => window.scrollTo({ top: y, behavior: 'smooth' }),
         });
-        return employeeDetailsValidity;
+        return isValidated;
     }
 }
 
@@ -136,26 +133,28 @@ function addNewItemField() {
         document.getElementById("add_new_item")
             .insertAdjacentHTML("beforebegin",
                 "<div class=\"item_field withFrame\">\n" +
-                "                <span class=\"item_label\">Item " + input + " </span>\n" +
+                "                <span class=\"item_label\">Item "+ input +" </span>\n" +
                 "                <table class=\"item_field_table\">\n" +
                 "                    <tbody>\n" +
                 "                    <tr>\n" +
-                "                        <td colspan=\"3\" class=\"item_desc\">\n" +
-                "                            <input class=\"item_name\" id=\"item_name_" + input + "\" name=\"item_name\" placeholder=\"Item name/description\" type=\"text\" required>\n" +
-                "                            <span style=\"font-size: 0.75em\">Required</span><span class=\"required_star\"> * </span>\n" +
+                "                        <td class=\"item_desc\" colspan=\"3\">\n" +
+                "                            <input class=\"item_name\" id=\"item_name_"+ input +"\" name=\"item_name\"\n" +
+                "                                   placeholder=\"Item name/description\" type=\"text\">\n" +
+                "                            <span class=\"small_label\">Item name / description</span>\n" +
                 "                        </td>\n" +
                 "                    <tr>\n" +
                 "                        <td class=\"avl amt\">\n" +
-                "                            <input class=\"available amount\" id=\"avl_amt_" + input + "\" name=\"avl_amt\" placeholder=\"Currently available amount\" type=\"text\" required>\n" +
-                "                            <span style=\"font-size: 0.75em\">Required</span><span class=\"required_star\"> * </span>\n" +
+                "                            <input class=\"available amount\" id=\"avl_amt_"+ input +"\" name=\"avl_amt\"\n" +
+                "                                   placeholder=\"Currently available amount\" type=\"text\">\n" +
+                "                            <span class=\"small_label\">Currently available amount</span>\n" +
                 "                        </td>\n" +
                 "                        <td class=\"req amt\">\n" +
-                "                            <input class=\"required amount\" id=\"req_amt_" + input + "\" name=\"avail\" placeholder=\"Required amount\" type=\"text\" required>\n" +
-                "                            <span style=\"font-size: 0.75em\">Required</span><span class=\"required_star\"> * </span>\n" +
+                "                            <input class=\"required amount\" id=\"req_amt_"+ input +"\" name=\"avail\" placeholder=\"Required amount\"\n" +
+                "                                   type=\"text\">\n" +
+                "                            <span class=\"small_label\">Required amount</span>\n" +
                 "                        </td>\n" +
                 "                    </tr>\n" +
                 "                    </tbody>\n" +
-                "\n" +
                 "                </table>\n" +
                 "            </div>");
         input += 1;

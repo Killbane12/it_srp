@@ -36,11 +36,11 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             $stmt2->close();
 
             if ($exec2) {
-                // Assign itemData from POST to $itemData array
-                $itemData = $_POST['itemData'];
+                // Check if itemData is passed
+                if (isset($_POST['itemData'])) {
+                    // Assign itemData from POST to $itemData array
+                    $itemData = $_POST['itemData'];
 
-                // Check if itemData is an array
-                if (is_array($itemData)) {
                     // Build the SQL query
                     $sql = "INSERT INTO item (item_desc , current_amount, required_amount, emp_id) VALUES (?, ?, ?, ?)";
 

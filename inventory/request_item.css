@@ -125,11 +125,15 @@ form td .small_msg {
     /*color: rgb(86, 86, 86);*/
 }
 
-span.required_star {
+.required_star {
     font-weight: bold;
-    display: none;
-    margin-left: 5px;
+    margin-right: 2px;
     color: red;
+    vertical-align: top;
+}
+
+.required_star.redLabel {
+    display: none;
 }
 
 span.req_statement {
@@ -162,6 +166,15 @@ textarea {
     border-radius: 4px;
     background-color: hsl(138deg 100% 98% / 30%);
 }
+
+.Rqstr_details.withFrame input,
+.Rqstr_details.withFrame select,
+.Rqstr_details.withFrame textarea {
+    width: 95%;
+    float: right;
+}
+
+
 
 .disabled::placeholder { /* Disabled input field placeholder color*/
     color: #b4b4b4;
