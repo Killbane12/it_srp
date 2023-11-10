@@ -178,7 +178,6 @@ textarea {
 }
 
 
-
 .disabled::placeholder { /* Disabled input field placeholder color*/
     color: #b4b4b4;
 }
@@ -321,35 +320,36 @@ button:active {
  * animation wobble-hor-bottom
  * ----------------------------------------
  */
-@-webkit-keyframes wobble-hor-bottom {
-    0%,
-    100% {
-        -webkit-transform: translateX(0%);
-        transform: translateX(0%);
-        -webkit-transform-origin: 50% 50%;
-        transform-origin: 50% 50%;
-    }
-    15% {
-        -webkit-transform: translateX(-10px) rotate(-2deg);
-        transform: translateX(-10px) rotate(-2deg);
-    }
-    30% {
-        -webkit-transform: translateX(5px) rotate(2deg);
-        transform: translateX(5px) rotate(2deg);
-    }
-    45% {
-        -webkit-transform: translateX(-5px) rotate(-1.2deg);
-        transform: translateX(-5px) rotate(-1.2deg);
-    }
-    60% {
-        -webkit-transform: translateX(3px) rotate(0.8deg);
-        transform: translateX(3px) rotate(0.8deg);
-    }
-    75% {
-        -webkit-transform: translateX(-2px) rotate(-0.4deg);
-        transform: translateX(-2px) rotate(-0.4deg);
-    }
-}
+
+/*@-webkit-keyframes wobble-hor-bottom {*/
+/*    0%,*/
+/*    100% {*/
+/*        -webkit-transform: translateX(0%);*/
+/*        transform: translateX(0%);*/
+/*        -webkit-transform-origin: 50% 50%;*/
+/*        transform-origin: 50% 50%;*/
+/*    }*/
+/*    15% {*/
+/*        -webkit-transform: translateX(-10px) rotate(-2deg);*/
+/*        transform: translateX(-10px) rotate(-2deg);*/
+/*    }*/
+/*    30% {*/
+/*        -webkit-transform: translateX(5px) rotate(2deg);*/
+/*        transform: translateX(5px) rotate(2deg);*/
+/*    }*/
+/*    45% {*/
+/*        -webkit-transform: translateX(-5px) rotate(-1.2deg);*/
+/*        transform: translateX(-5px) rotate(-1.2deg);*/
+/*    }*/
+/*    60% {*/
+/*        -webkit-transform: translateX(3px) rotate(0.8deg);*/
+/*        transform: translateX(3px) rotate(0.8deg);*/
+/*    }*/
+/*    75% {*/
+/*        -webkit-transform: translateX(-2px) rotate(-0.4deg);*/
+/*        transform: translateX(-2px) rotate(-0.4deg);*/
+/*    }*/
+/*}*/
 
 @keyframes wobble-hor-bottom {
     0%,

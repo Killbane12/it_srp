@@ -328,20 +328,28 @@ function validateRequiredFields(target) {
     const itemNameField = document.getElementById('item_desc_' + itemId);
     const reqAmountInput = document.getElementById('req_amt_' + itemId);
     const reqAmountField = document.getElementById('req_amt_field_' + itemId);
+
+    const requiredStar1 = document.getElementById('item_1_required_star_1');
+    const requiredStar2 = document.getElementById('item_1_required_star_2');
+
     const requiredStarItemName = itemNameField.querySelector('[redLabel="required_star"]');
     const requiredStarReqAmount = reqAmountField.querySelector('[redLabel="required_star"]');
 
     if ((target.id === "item_name_1") || (target.id === "req_amt_1")) {
         if (itemNameInput.value.trim() === '') {
             requiredStarItemName.style.display = 'table-cell';
+            requiredStar1.style.display = 'none';
         } else {
             requiredStarItemName.style.display = 'none';
+            requiredStar1.style.display = 'inline';
         }
 
         if (reqAmountInput.value.trim() === '') {
             requiredStarReqAmount.style.display = 'table-cell';
+            requiredStar2.style.display = 'none';
         } else {
             requiredStarReqAmount.style.display = 'none';
+            requiredStar2.style.display = 'inline';
         }
     } else {
         if ((itemNameInput.value.trim() === '') && (reqAmountInput.value.trim() === '')) {
@@ -363,9 +371,20 @@ function hideRequiredMessage(target) {
     const requiredStarItemName = document.getElementById('item_desc_' + itemId).querySelector('[redLabel="required_star"]');
     const requiredStarReqAmount = document.getElementById('req_amt_field_' + itemId).querySelector('[redLabel="required_star"]');
 
+    const requiredStar1 = document.getElementById('item_1_required_star_1');
+    const requiredStar2 = document.getElementById('item_1_required_star_2');
+
     if (target.id.startsWith('item_name_')) {
         requiredStarItemName.style.display = 'none';
+        requiredStar1.style.display = 'inline';
     } else if (target.id.startsWith('req_amt_')) {
         requiredStarReqAmount.style.display = 'none';
+        requiredStar2.style.display = 'inline';
     }
 }
+
+// let selector = 'span[redLabel="required_star"]';
+// let elements = document.querySelectorAll(selector);
+// for (var j = 0; j < elements.length; j++) {
+//     elements[j].style.display = 'table-cell';
+// }
