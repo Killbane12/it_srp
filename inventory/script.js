@@ -29,11 +29,7 @@ function directorView() {
             // });
 
             // let selector = 'span[redLabel="required_star' + i + '"]';
-            let selector = 'span[redLabel="required_star"]';
-            let elements = document.querySelectorAll(selector);
-            for (var j = 0; j < elements.length; j++) {
-                elements[j].style.display = 'table-cell';
-            }
+
 
             // document.querySelector('span[redLabel="required_star' + i + '"]').style.display='none';
         }
@@ -122,7 +118,6 @@ function formValidation(y) {
             icon: "error",
             didClose: () => window.scrollTo({ top: y, behavior: 'smooth' }),
         });
-        return isValidated;
     }
 }
 
@@ -132,26 +127,26 @@ function addNewItemField() {
     if (input <= 25) {
         document.getElementById("add_new_item")
             .insertAdjacentHTML("beforebegin",
-                "<div class=\"item_field withFrame\">\n" +
-                "                <span class=\"item_label\">Item "+ input +" </span>\n" +
-                "                <table class=\"item_field_table\">\n" +
+                "<div class=\"item_field withFrame\" id=\"item_field_" + input + "\">\n" +
+                "                <span class=\"item_label\" id=\"item_label_" + input + "\">Item " + input + " </span>\n" +
+                "                <table class=\"item_field_table\" id=\"item_field_table_" + input + "\">\n" +
                 "                    <tbody>\n" +
                 "                    <tr>\n" +
-                "                        <td class=\"item_desc\" colspan=\"3\">\n" +
+                "                        <td class=\"item_desc\" id=\"item_desc_" + input + "\" colspan=\"3\">\n" +
                 "                            <input class=\"item_name\" id=\"item_name_"+ input +"\" name=\"item_name\"\n" +
-                "                                   placeholder=\"Item name/description\" type=\"text\">\n" +
-                "                            <span class=\"small_label\">Item name / description</span>\n" +
+                "                                   placeholder=\"Item name / description\" type=\"text\">\n" +
+                "                            <span class=\"small_label\">Item name / description<span class=\"required_star redLabel\" redLabel=\"required_star\"> Required * </span></span>\n" +
                 "                        </td>\n" +
                 "                    <tr>\n" +
-                "                        <td class=\"avl amt\">\n" +
+                "                        <td class=\"avl amt\" id=\"avl_amt_field_" + input + "\">\n" +
                 "                            <input class=\"available amount\" id=\"avl_amt_"+ input +"\" name=\"avl_amt\"\n" +
                 "                                   placeholder=\"Currently available amount\" type=\"text\">\n" +
                 "                            <span class=\"small_label\">Currently available amount</span>\n" +
                 "                        </td>\n" +
-                "                        <td class=\"req amt\">\n" +
+                "                        <td class=\"req amt\" id=\"req_amt_field_" + input + "\">\n" +
                 "                            <input class=\"required amount\" id=\"req_amt_"+ input +"\" name=\"avail\" placeholder=\"Required amount\"\n" +
                 "                                   type=\"text\">\n" +
-                "                            <span class=\"small_label\">Required amount</span>\n" +
+                "                            <span class=\"small_label\">Required amount<span class=\"required_star redLabel\" redLabel=\"required_star\"> Required * </span></span>\n" +
                 "                        </td>\n" +
                 "                    </tr>\n" +
                 "                    </tbody>\n" +
@@ -305,4 +300,72 @@ function submitItemRequest() {
 }
 
 
+// Required input fields handling.
+// All the logic for displaying the "Required *" label is here
+document.addEventListener('DOMContentLoaded', function () {
+    // Add focusout event listeners to dynamically created items
+    document.addEventListener('focusout', function (event) {
+        if (event.target.id.startsWith('item_name_') || event.target.id.startsWith('req_amt_')) {
+            console.log("Message displayed")
+            validateRequiredFields(event.target);
+        } else {
+        }
+    });
 
+    // Add input event listener to hide the "required" message when typing
+    document.addEventListener('input', function (event) {
+        if (event.target.id.startsWith('item_name_') || event.target.id.startsWith('req_amt_')) {
+            hideRequiredMessage(event.target);
+        } else {
+            console.log(" INPUT error")
+        }
+    });
+});
+
+function validateRequiredFields(target) {
+    const itemId = target.id.split('_')[2];
+    const itemNameInput = document.getElementById('item_name_' + itemId);
+    const itemNameField = document.getElementById('item_desc_' + itemId);
+    const reqAmountInput = document.getElementById('req_amt_' + itemId);
+    const reqAmountField = document.getElementById('req_amt_field_' + itemId);
+    const requiredStarItemName = itemNameField.querySelector('[redLabel="required_star"]');
+    const requiredStarReqAmount = reqAmountField.querySelector('[redLabel="required_star"]');
+
+    if ((target.id === "item_name_1") || (target.id === "req_amt_1")) {
+        if (itemNameInput.value.trim() === '') {
+            requiredStarItemName.style.display = 'table-cell';
+        } else {
+            requiredStarItemName.style.display = 'none';
+        }
+
+        if (reqAmountInput.value.trim() === '') {
+            requiredStarReqAmount.style.display = 'table-cell';
+        } else {
+            requiredStarReqAmount.style.display = 'none';
+        }
+    } else {
+        if ((itemNameInput.value.trim() === '') && (reqAmountInput.value.trim() === '')) {
+            requiredStarItemName.style.display = 'none';
+            requiredStarReqAmount.style.display = 'none';
+        } else if ((itemNameInput.value.trim() !== '') && (reqAmountInput.value.trim() === '')) {
+            requiredStarReqAmount.style.display = 'table-cell';
+        } else if ((itemNameInput.value.trim() === '') && reqAmountInput.value.trim() !== '') {
+            requiredStarItemName.style.display = 'table-cell';
+        } else {
+            requiredStarItemName.style.display = 'none';
+            requiredStarReqAmount.style.display = 'none';
+        }
+    }
+}
+
+function hideRequiredMessage(target) {
+    const itemId = target.id.split('_')[2];
+    const requiredStarItemName = document.getElementById('item_desc_' + itemId).querySelector('[redLabel="required_star"]');
+    const requiredStarReqAmount = document.getElementById('req_amt_field_' + itemId).querySelector('[redLabel="required_star"]');
+
+    if (target.id.startsWith('item_name_')) {
+        requiredStarItemName.style.display = 'none';
+    } else if (target.id.startsWith('req_amt_')) {
+        requiredStarReqAmount.style.display = 'none';
+    }
+}
