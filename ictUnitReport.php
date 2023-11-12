@@ -56,11 +56,11 @@ if (!isset($_SESSION['role']) || $_SESSION['role'] !== 'admin') {
     <table id="data-table">
         <thead>
         <tr>
-            <th style="width:5%; text-align: center">No.</th>
+            <th style="width:5%;text-align:center">No.</th>
             <th style="width:40%">Service / Issue</th>
-            <th style="width:20%; text-align: center">Date</th>
-            <th style="width:20%; text-align: center">ICT Director's Approval</th>
-            <th style="width:fit-content; text-align: center">Options</th>
+            <th style="width:20%;text-align:center">Date</th>
+            <th style="width:20%;text-align:center">ICT Director's Approval</th>
+            <th style="width:fit-content;text-align:center">Options</th>
         </tr>
         </thead>
         <tbody></tbody>
@@ -152,14 +152,14 @@ if (!isset($_SESSION['role']) || $_SESSION['role'] !== 'admin') {
                         <tr style="background-color: ${approvalBgClr}">
                             <td style="text-align: center">${index + 1}</td>
                             <td width=30%>${item.service_issue}</td>
-                            <td style="text-align: center; vertical-align: middle">${item.date}</td>
+                            <td class="report_column_align">${item.date}</td>
                             <!-- <td>${item.name_initials}</td> -->
-                            <td class=approval_column style="vertical-align: middle">
+                            <td class="report_column_align">
                                 <!-- <button class="approval_option approve" data-record-id="${item.record_id}" onclick="approveOrDecline(this, 'approve', '${tableSource}')">Approve</button>
                                 <button class="approval_option decline" data-record-id="${item.record_id}" onclick="approveOrDecline(this, 'decline', '${tableSource}')">Decline</button> -->
                                 <p class="default"> ${approvalText}</p>
                             </td>
-                            <td style="align-content: center; vertical-align: middle">
+                            <td class="report_column_align">
                                 <div class="options_column">
                                     ${statusButton}
                                     <div class="options_group">

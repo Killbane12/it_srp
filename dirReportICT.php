@@ -50,11 +50,11 @@ if (!isset($_SESSION['role']) || $_SESSION['role'] !== 'director') {
     <table id="data-table">
         <thead>
         <tr>
-            <th style="width:5%">No.</th>
+            <th style="width:5%;text-align: center;">No.</th>
             <th style="width:35%">Service / Issue</th>
-            <th style="width:15%">Date</th>
+            <th style="width:15%;text-align:center">Date</th>
             <th style="width:15%">Requested by</th>
-            <th style="width:fit-content">Approval</th>
+            <th style="width:fit-content;text-align:center">Approval</th>
         </tr>
         </thead>
         <tbody></tbody>
@@ -86,10 +86,10 @@ if (!isset($_SESSION['role']) || $_SESSION['role'] !== 'director') {
 
                         $("#data-table tbody").append(`
                         <tr>
-                            <td>${index + 1}</td>
+                            <td style="text-align: center;">${index + 1}</td>
                             <td width=30%>${item.service_issue}</td>
-                            <td>${item.date}</td>
-                            <td>${item.name_initials} <br> <p><b>Division: </b>${item.emp_division}</p></td>
+                            <td class="report_column_align">${item.date}</td>
+                            <td style="vertical-align: middle;">${item.name_initials} <br> <p><b>Division: </b>${item.emp_division}</p></td>
                             <td class=approval_column>
                                 <button class="approval_option approve" data-record-id="${item.record_id}" onclick="approveOrDecline(this, 'approve', '${tableSource}')">Approve</button>
                                 <button class="approval_option decline" data-record-id="${item.record_id}" onclick="approveOrDecline(this, 'decline', '${tableSource}')">Decline</button>

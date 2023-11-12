@@ -91,10 +91,12 @@ h1.logo_text {
 .help_label {
     font-size: unset;
     margin: unset;
+    cursor: pointer;
 }
 
 .help_link a {
     display: flex;
+    cursor: pointer;
     text-decoration: none;
     color: #0d6efd;
 }
