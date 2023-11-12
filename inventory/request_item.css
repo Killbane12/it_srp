@@ -21,7 +21,7 @@ form {
     transition: 0.2s;
     border-radius: 20px;
     background-color: #fff;
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.075);
 }
 
 .titleBox {
@@ -60,9 +60,24 @@ div .all_item_fields {
 .item_field.withFrame {
     width: 100%;
     min-width: 500px;
+    height: 198px;
     margin-bottom: 50px;
-    padding: 15px;
-    border: 2pt solid #0033008c;
+    padding: 25px 15px 15px 15px;
+    transition: 0.8s opacity, 0.8s height;
+    animation: ItemFieldSlideIn 0.8s ease 1 normal forwards;
+    border: 2pt solid rgba(0, 51, 0, 0.55);
+    border-radius: 10px;
+}
+
+.item_remove.withFrame {
+    width: 100%;
+    min-width: 500px;
+    height: 198px;
+    margin-bottom: 50px;
+    padding: 25px 15px 15px 15px;
+    transition: 0.8s opacity, 0.8s height;
+    animation: ItemFieldSlideOut 0.8s ease 1 normal forwards;
+    border: 2pt solid rgba(0, 51, 0, 0.55);
     border-radius: 10px;
 }
 
@@ -95,7 +110,7 @@ table {
 }
 
 .item_field_table {
-    margin-top: 10px;
+    /*margin-top: 10px;*/
     border-spacing: 10px 0;
 }
 
@@ -128,8 +143,8 @@ form td .small_msg {
 .required_star {
     font-weight: bold;
     margin-right: 2px;
-    color: red;
     vertical-align: top;
+    color: red;
 }
 
 .required_star.redLabel {
@@ -137,6 +152,22 @@ form td .small_msg {
     -webkit-animation: wobble-hor-bottom 0.6s both;
     animation: wobble-hor-bottom 0.6s both;
     /*animation: redLabelFadeIn 0.5s ease-out;*/
+}
+
+.close_item_button {
+    font-weight: 500;
+    align-items: center;
+    flex-direction: row;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    margin: -172px -9px auto auto;
+    /*padding-top: 2px;*/
+    cursor: pointer;
+    border: 1px solid red;
+    border-radius: 50%;
+    background-color: white;
+    box-shadow: 0 0 10px 2px rgb(255 0 0 / 50%);
 }
 
 span.req_statement {
@@ -160,12 +191,13 @@ input,
 select,
 textarea {
     /*display: flex;*/
+    font-weight: 500;
     box-sizing: border-box;
     width: 100%;
     margin-bottom: 0;
     padding: 10px;
     color: black;
-    border: 1px solid rgb(0, 86, 0);
+    border: 1px solid rgb(0 86 0 / 40%);
     border-radius: 4px;
     background-color: hsl(138deg 100% 98% / 30%);
 }
@@ -173,8 +205,8 @@ textarea {
 .Rqstr_details.withFrame input,
 .Rqstr_details.withFrame select,
 .Rqstr_details.withFrame textarea {
-    width: 95%;
     float: right;
+    width: 95%;
 }
 
 
@@ -378,6 +410,36 @@ button:active {
     75% {
         -webkit-transform: translateX(-2px) rotate(-0.4deg);
         transform: translateX(-2px) rotate(-0.4deg);
+    }
+}
+
+/*Animate when adding a new item field on button click*/
+@keyframes ItemFieldSlideIn {
+    0% {
+        opacity: 0;
+        transform: rotateX(-100deg);
+        transform-origin: top;
+    }
+
+    100% {
+        opacity: 1;
+        transform: rotateX(0deg);
+        transform-origin: top;
+    }
+}
+
+/*Animate item field removal on button click*/
+@keyframes ItemFieldSlideOut {
+    0% {
+        opacity: 1;
+        transform: rotateX(0deg);
+        transform-origin: top;
+    }
+
+    100% {
+        opacity: 0;
+        transform: rotateX(70deg);
+        transform-origin: top;
     }
 }
 

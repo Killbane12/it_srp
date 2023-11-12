@@ -112,18 +112,70 @@ function formValidation(y) {
         submitItemRequest();
     } else {
         Swal.fire({
-            didOpen: () => window.scrollTo({ top: y, behavior: 'smooth' }),
+            didOpen: () => window.scrollTo({top: y, behavior: 'smooth'}),
             title: "Empty Employee Details",
             text: "The employee details fields have not been filled. Please fill them and try submitting again",
             icon: "error",
-            didClose: () => window.scrollTo({ top: y, behavior: 'smooth' }),
+            didClose: () => window.scrollTo({top: y, behavior: 'smooth'}),
         });
     }
 }
 
 
+// Remove an Item Field function
+document.addEventListener('click', function (event) {
+    event.preventDefault();
+
+    console.log(event.target.id);
+
+    if (event.target.id.startsWith('closeItemBtn_') || event.target.id.startsWith('closeItemXIcon_')) {
+        // const itemFieldId = event.target.id;
+        const itemFieldIdHalf = event.target.id.split('_')[1];
+        const removingElement = document.getElementById("item_field_" + itemFieldIdHalf);
+        removingElement.className = 'item_remove withFrame';
+        removingElement.style.opacity = 0;
+        removingElement.style.height = 0;
+
+        updateItemFieldNumber(itemFieldIdHalf);
+        // console.log(itemFieldIdHalf);
+
+        setTimeout(function () {
+            // removingElement.style.display = "none"
+            removingElement.parentNode.removeChild(removingElement);
+        }, 800);
+    }
+
+
+    // removingElement.parentNode.removeChild(removingElement);
+
+    // let scrollPosition = window.scrollY;
+    // window.scrollTo({top: scrollPosition-50, behavior: 'smooth'})
+
+});
+
+
+function updateItemFieldNumber(removedItemIdNumber) {
+    const nextItemId = parseInt(removedItemIdNumber) + 1;
+    // const nextItem = document.getElementById("item_field_"+nextItemId);
+    if (nextItemId) {
+        console.log("Item Exist");
+
+    } else {
+        console.log("No Item");
+    }
+}
+
+
 let input = 4;  //global variable to use as base for incrementing IDs of input fields
+
 function addNewItemField() {
+    if (!document.getElementById("item_label_2")) {
+        input = 2;
+    } else if (!document.getElementById("item_label_3")) {
+        input = 3;
+    } else {
+
+    }
     if (input <= 25) {
         document.getElementById("add_new_item")
             .insertAdjacentHTML("beforebegin",
@@ -132,25 +184,30 @@ function addNewItemField() {
                 "                <table class=\"item_field_table\" id=\"item_field_table_" + input + "\">\n" +
                 "                    <tbody>\n" +
                 "                    <tr>\n" +
-                "                        <td class=\"item_desc\" id=\"item_desc_" + input + "\" colspan=\"3\">\n" +
-                "                            <input class=\"item_name\" id=\"item_name_"+ input +"\" name=\"item_name\"\n" +
+                "                        <td class=\"item_desc\" colspan=\"3\" id=\"item_desc_" + input + "\">\n" +
+                "                            <input class=\"item_name\" id=\"item_name_" + input + "\" name=\"item_name\"\n" +
                 "                                   placeholder=\"Item name / description\" type=\"text\">\n" +
-                "                            <span class=\"small_label\">Item name / description<span class=\"required_star redLabel\" redLabel=\"required_star\"> Required * </span></span>\n" +
+                "                            <span class=\"small_label\">Item name / description\n" +
+                "                                <span class=\"required_star redLabel\" redLabel=\"required_star\"> Required *  </span>\n" +
+                "                            </span>\n" +
                 "                        </td>\n" +
                 "                    <tr>\n" +
                 "                        <td class=\"avl amt\" id=\"avl_amt_field_" + input + "\">\n" +
-                "                            <input class=\"available amount\" id=\"avl_amt_"+ input +"\" name=\"avl_amt\"\n" +
+                "                            <input class=\"available amount\" id=\"avl_amt_" + input + "\" name=\"avl_amt\"\n" +
                 "                                   placeholder=\"Currently available amount\" type=\"text\">\n" +
                 "                            <span class=\"small_label\">Currently available amount</span>\n" +
                 "                        </td>\n" +
                 "                        <td class=\"req amt\" id=\"req_amt_field_" + input + "\">\n" +
-                "                            <input class=\"required amount\" id=\"req_amt_"+ input +"\" name=\"avail\" placeholder=\"Required amount\"\n" +
+                "                            <input class=\"required amount\" id=\"req_amt_" + input + "\" name=\"avail\" placeholder=\"Required amount\"\n" +
                 "                                   type=\"text\">\n" +
-                "                            <span class=\"small_label\">Required amount<span class=\"required_star redLabel\" redLabel=\"required_star\"> Required * </span></span>\n" +
+                "                            <span class=\"small_label\">Required amount\n" +
+                "                                <span class=\"required_star redLabel\" redLabel=\"required_star\"> Required * </span>\n" +
+                "                            </span>\n" +
                 "                        </td>\n" +
                 "                    </tr>\n" +
                 "                    </tbody>\n" +
                 "                </table>\n" +
+                "                <div class=\"close_item_button\" id=\"closeItemBtn_" + input + "\"><i class=\"fa-solid fa-x\" id=\"closeItemXIcon_" + input + "\" style=\"font-size:small;color:red;\"></i></div>\n" +
                 "            </div>");
         input += 1;
 
@@ -227,6 +284,8 @@ function submitItemRequest() {
                     title: "Success",
                     text: "Your request has been submitted successfully.",
                     icon: "success",
+                }).then(function () {
+                    window.location.reload();
                 });
             } else {
                 // Display custom error messages based on the PHP response
@@ -289,7 +348,7 @@ function submitItemRequest() {
     // Access and display the values for each item in the itemData array
     itemData.forEach((item, index) => {
         console.log(`Item ${index + 1}:`);
-        console.log(`Name: ${item.emp_name}`);
+        console.log(`Name: ${empName}`);
         console.log(`Name: ${item.item_desc}`);
         console.log(`Amount: ${item.current_amount}`);
         console.log(`Quantity: ${item.required_amount}`);
