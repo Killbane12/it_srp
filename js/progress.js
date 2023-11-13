@@ -256,6 +256,7 @@ function updateStepProgress(data) {
 
             // Display remarks
             document.getElementById("clickHereBanner").style.display = "flex";
+            document.getElementById("clickHereBanner").style.marginTop = "-172px";
             document.getElementById("repStatusItem").setAttribute('onclick', 'viewRemarks(\'' + remarks + '\',\'' + tableSource + '\')');    // adding the onclick attribute to this step item only when request status = completed
 
         } else if (data.status === 0) {    // if current step value = declined (status = 0)
@@ -266,6 +267,7 @@ function updateStepProgress(data) {
 
             // Display remarks
             document.getElementById("clickHereBanner").style.display = "flex";
+            document.getElementById("clickHereBanner").style.marginTop = "-172px";
             document.getElementById("repStatusItem").setAttribute('onclick', 'viewRemarks(\'' + remarks + '\',\'' + tableSource + '\')');    // adding the onclick attribute to this step item only when request status = declined
 
             ict_dir_text.style.color = completedStepsColor;
@@ -278,6 +280,7 @@ function updateStepProgress(data) {
 
             // Display remarks
             document.getElementById("clickHereBanner").style.display = "flex";
+            document.getElementById("clickHereBanner").style.marginTop = "-172px";
             document.getElementById("repStatusItem").setAttribute('onclick', 'viewRemarks(\'' + remarks + '\',\'' + tableSource + '\')');    // adding the onclick attribute to this step item only when request status = failed
 
             ict_dir_text.style.color = completedStepsColor;
@@ -289,11 +292,20 @@ function updateStepProgress(data) {
             } else {
                 rep_status_icon.innerHTML = '<img src="img/' + workingSVcImg + '">';
             }
-            rep_status_text.innerHTML = '<b>' + tableSource + ' in Progress</b>';
+            rep_status_text.innerHTML = '<b>' + tableSource + ' in Progress</b>' +
+                '<span style="font-size: small"></span> <span></span>';
+
+            // Display remarks only if there is remarks
+            if (remarks !== null || remarks !== '') {
+                document.getElementById("clickHereBanner").style.display = "flex";
+                document.getElementById("clickHereBanner").style.marginTop = "-132px";
+                document.getElementById("repStatusItem").setAttribute('onclick', 'viewRemarks(\'' + remarks + '\',\'' + tableSource + '\')');    // adding the onclick attribute to this step item only when request status = failed
+            }
+
             ict_dir_text.style.color = completedStepsColor;
 
-            // Hide 'Click Here' banner (which shows remarks) in unneeded states of this step
-            document.getElementById("clickHereBanner").style.display = "none";
+            // // Hide 'Click Here' banner (which shows remarks) in unneeded states of this step
+            // document.getElementById("clickHereBanner").style.display = "none";
 
         } else if (data.status === null && data.approval_ict_dir != null) {
             // when if this step does not have any value yet but the previous step does

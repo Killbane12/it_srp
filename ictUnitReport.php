@@ -121,28 +121,38 @@ if (!isset($_SESSION['role']) || $_SESSION['role'] !== 'admin') {
 
                         if (item.status === null && approvalState === 1) {
                             if (tableSource === 'repair') {
-                                // Brown color button for Repair
-                                statusButton = `<button class="options enabled startRepair" id="startRepairBtn" onclick="updateRequestStatus('${requestId}','${tableSource}','${item.name_initials}','${item.emp_division}',2);"><i class="fa-solid fa-pen-to-square"></i>Start Repair</button>`;
+                                // Brown color 'Start Repair' button
+                                statusButton = `<button class="options enabled startRepair" id="startRepairBtn" onclick="updateRequestStatus('${requestId}','${tableSource}',2,'${item.name_initials}','${item.emp_division}');"><i class="fa-solid fa-pen-to-square"></i>Start Repair</button>`;
                             }
                             else {
-                                // Blue color button for Service
-                                statusButton = `<button class="options enabled startService" id="startServiceBtn" onclick="updateRequestStatus('${requestId}','${tableSource}','${item.name_initials}','${item.emp_division}',2);"><i class="fa-solid fa-pen-to-square"></i>Start Service</button>`;
+                                // Blue color color 'Start Service' button
+                                statusButton = `<button class="options enabled startService" id="startServiceBtn" onclick="updateRequestStatus('${requestId}','${tableSource}',2,'${item.name_initials}','${item.emp_division}');"><i class="fa-solid fa-pen-to-square"></i>Start Service</button>`;
                             }
 
                         } else if (item.status === null && approvalState === null || approvalState === 0) {
                             statusButton = `<button class="options disabled" id="disabledStatusBtn" disabled><i class="fa-solid fa-pen-to-square"></i>Start Repair</button>`;
 
-                        } else if (item.status === 1) {
-                            if (tableSource === 'repair') {
-                                statusButton = `<button class="options disabled requestCompl" id="disabledStatusBtn" disabled><i class="fa-solid fa-pen-to-square"></i>Repair Complete</button>`;
-                            }
-                            else {
-                                statusButton = `<button class="options disabled requestCompl" id="disabledStatusBtn" disabled><i class="fa-solid fa-pen-to-square"></i>Service Complete</button>`;
-                            }
+                        } else if (item.status === 1 && item.is_finished === null) {
+                            // if (tableSource === 'repair') {
+                                statusButton = `<button class="options enabled startService" id="startServiceBtn" onclick="updateRequestStatus('${requestId}','${tableSource}','endJob');"><i class="fa-regular fa-check"></i>Finish the '${tableSource}'</button>`;
+                            // }
+                            // else {
+                            //     statusButton = `<button class="options enabled startService" id="startServiceBtn" onclick="updateRequestStatus('${requestId}','${tableSource}','endJob');"><i class="fa-regular fa-check"></i>Finish the Job</button>`;
+                            // }
+
+                        } else if (item.status === 1 && item.is_finished === 1) {
+                            // if (tableSource === 'repair') {
+
+                                statusButton = `<button class="options disabled requestCompl" id="disabledStatusBtn" disabled><i class="fa-solid fa-pen-to-square"></i>'${capitalizeFirstLetter(tableSource)}' Complete</button>`;
+                            // }
+                            // else {
+                            //     statusButton = `<button class="options disabled requestCompl" id="disabledStatusBtn" disabled><i class="fa-solid fa-pen-to-square"></i>Service Complete</button>`;
+                            // }
+
                         } else {
                             statusButton = `<button class="options enabled updateStatus" id="statusBtnBtn"><i class="fa-solid fa-pen-to-square"></i>Update Status</button>`;
 
-                            statusButton = `<button class="options enabled updateStatus" id="statusBtnBtn" onclick="updateRequestStatus('${requestId}','${tableSource}',2);"><i class="fa-solid fa-pen-to-square"></i>Update Status</button>`;
+                            statusButton = `<button class="options enabled updateStatus" id="statusBtnBtn" onclick="updateRequestStatus('${requestId}','${tableSource}',null);"><i class="fa-solid fa-pen-to-square"></i>Update Status</button>`;
                             // else {
                             //     statusButton = `<button class="options enabled finishRequest" id="statusBtnBtn" onclick="updateRequestStatus('${requestId}','${tableSource}',1);"><i class="fa-solid fa-pen-to-square"></i>Finish Service</button>`;
                             // }
@@ -183,64 +193,132 @@ if (!isset($_SESSION['role']) || $_SESSION['role'] !== 'admin') {
     updateTable();
 
 
-    function updateRequestStatus(reqId, tableSource, name, division, value) {
+    function updateRequestStatus(reqId, tableSource, value, name, division) {
         console.log(reqId);
         let requestStatus = "";
         let requestStatusRest = "";
         let requestContent = "";
+        // From HERE....
         if (value === 0) {
-            requestStatus = "\'decline\'";
+            requestStatus = "\'DECLINE\'";
         } else if (value === 1) {
-            requestStatusRest = "as \'complete\'"
+            requestStatusRest = "as \'COMPLETE\'"
         } else if (value === 2) {
-            requestStatus = "\'start\'";
+            requestStatus = "\'START\'";
             requestContent = "<span style='font-size:0.8em;display: flex;flex-wrap: nowrap;flex-direction: column;margin-top: 10px;'>" +
                 "<b>Request ID: </b>" + reqId +
                 "<b>By: </b>" + name +
                 "<b>From: </b>" + division + "</span>";
         } else if (value === 9) {
-            requestStatusRest = "as \'failed\'"
-        } else {
+            requestStatusRest = "as \'FAILED\'"
+        //  To HERE...
+        //  Are kinda useless now :(
+        } else if (value === "endJob"){
+            requestStatus = "FINISH";
+            value = 1;
+        }else {
             requestStatus = "update";
         }
-        Swal.fire({
-            title: 'Start the ' + tableSource + '?',
-            html: 'Are you sure you wish to <b>' + requestStatus + '</b> this ' + tableSource + requestStatusRest + '?<br>' +
-                requestContent,
-            icon: "warning",
-            showCancelButton: true,
-            confirmButtonColor: "#08a800bf",
-            cancelButtonColor: "#f54444",
-            confirmButtonText: "Yes",
-            cancelButtonText: "Cancel",
-            backdrop: 'rgba(0,0,0,0.6)',
-        }).then((result) => {
-            if (result.isConfirmed) {
-                $.ajax({
-                    url: "php/update_request_status.php",
-                    method: "POST",
-                    data: {
-                        request_id: reqId,
-                        table_source: tableSource,
-                        value: value,
-                    },
-                    success: function (response) {
-                        if (response === "success") {
-                            Swal.fire("Updated", "", "success").then(() => {
-                                window.location.reload();
-                                // let test = document.getElementById('checkbox');
-                                $('#checkbox').val('Hello');
-                            });
-                        } else {
+
+        let capitalTableSource = capitalizeFirstLetter(tableSource);
+        // Separate the request status update based on "requestStatus" value
+        if (requestStatus !== 'update') {
+            // SweetAlert for other cases except 'update'
+            Swal.fire({
+                title: 'Start the ' + tableSource + '?',
+                html: 'Are you sure you wish to <b>' + requestStatus + '</b> this ' + tableSource + requestStatusRest + '?<br>' +
+                    requestContent,
+                icon: "warning",
+                showCancelButton: true,
+                confirmButtonColor: "#08a800bf",
+                cancelButtonColor: "#f54444",
+                confirmButtonText: "Yes",
+                cancelButtonText: "Cancel",
+                backdrop: 'rgba(0,0,0,0.6)',
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    $.ajax({
+                        url: "php/update_request_status.php",
+                        method: "POST",
+                        data: {
+                            request_id: reqId,
+                            table_source: tableSource,
+                            value: value,
+                            request_status: requestStatus,
+                        },
+                        success: function (response) {
+                            if (response === "success") {
+                                Swal.fire(capitalTableSource + " Started" , "", "success").then(() => {
+                                    window.location.reload();
+                                    // let test = document.getElementById('checkbox');
+                                    // $('#checkbox').val('Hello');
+                                });
+                            } else {
+                                Swal.fire("Error", "Failed to update request status", "error");
+                            }
+                        },
+                        error: function () {
                             Swal.fire("Error", "Failed to update request status", "error");
-                        }
-                    },
-                    error: function () {
-                        Swal.fire("Error", "Failed to update request status", "error");
-                    },
-                });
-            }
-        });
+                        },
+                    });
+                }
+            });
+        } else {
+            // SweetAlert for 'update' case
+            Swal.fire({
+                title: 'Update ' + tableSource + ' Details',
+                html: '<label for="updateDropdown">Select the ' + tableSource + ' status : </label>' +
+                    '<br>' +
+                    '<select id="updateDropdown" style="margin-bottom: 15px;">' +
+                    '   <option value="2" selected>' + capitalTableSource + ' started</option>' +
+                    '   <option value="1">' + capitalTableSource + ' complete</option>' +
+                    '   <option value="9">' + capitalTableSource + ' failed</option>' +
+                    '   <option value="0">Decline ' + tableSource + '</option>' +
+                    '</select>' +
+                    '<label for="updateTextField" style="display: block; text-align: center;">' + capitalTableSource + ' Remarks</label>' +
+                    '<input id="updateTextField" style="width: 250px; height: 35px; border-radius: 7px; padding: 5px;" type="text" placeholder="Enter remarks">',
+                icon: "info",
+                showCancelButton: true,
+                confirmButtonColor: "#08a800bf",
+                cancelButtonColor: "#f54444",
+                confirmButtonText: "Update",
+                cancelButtonText: "Cancel",
+                backdrop: 'rgba(0,0,0,0.6)',
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    // AJAX request for 'update' case
+                    const requestStatusValue = $('#updateDropdown').val();
+                    const requestStatus = parseInt(requestStatusValue);
+                    const requestRemarks = $('#updateTextField').val();
+                    $.ajax({
+                        url: "php/update_request_status_details.php",
+                        method: "POST",
+                        data: {
+                            request_id: reqId,
+                            table_source: tableSource,
+                            request_status: requestStatus,
+                            request_remarks: requestRemarks,
+                        },
+                        success: function (response) {
+                            if (response === "success") {
+                                Swal.fire("Updated", "", "success").then(() => {
+                                    window.location.reload();
+                                });
+                            } else {
+                                Swal.fire("Error", "Failed to update request status details", "error");
+                            }
+                        },
+                        error: function () {
+                            Swal.fire("Error", "Failed to update request status details", "error");
+                        },
+                    });
+                }
+            });
+        }
+    }
+
+    function capitalizeFirstLetter(string) {
+        return string.charAt(0).toUpperCase() + string.slice(1);
     }
 
     // TODO : Create this function

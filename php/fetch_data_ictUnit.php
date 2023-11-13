@@ -26,6 +26,8 @@ $stmt = $pdo->query("
                 repair.request_id, 
                 repair.approval_ict_dir, 
                 repair.status, 
+                repair.remarks,
+                repair.is_finished,
                 employee.name_initials, 
                 employee.emp_division, 
                 'repair' as table_source 
@@ -51,6 +53,8 @@ $stmt = $pdo->query("
                 service.request_id, 
                 service.approval_ict_dir, 
                 service.status, 
+                service.remarks,
+                service.is_finished,
                 employee.name_initials, 
                 employee.emp_division, 
                 'service' as table_source 
