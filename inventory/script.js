@@ -155,13 +155,28 @@ document.addEventListener('click', function (event) {
 
 
 function updateItemFieldNumber(removedItemIdNumber) {
+    let currentId = parseInt(removedItemIdNumber);
     const nextItemId = parseInt(removedItemIdNumber) + 1;
-    // const nextItem = document.getElementById("item_field_"+nextItemId);
-    if (nextItemId) {
-        console.log("Item Exist");
-
-    } else {
-        console.log("No Item");
+    for (let i = nextItemId; i <= 25; i++) {
+        const nextItem = document.getElementById("item_field_"+i);
+        if (nextItem) {
+            console.log("Item Exist : "+nextItem.id);
+            nextItem.id = "item_field_"+currentId;
+            document.getElementById("item_label_"+i).textContent = "Item "+currentId;
+            document.getElementById("item_label_"+i).id = "item_label_"+currentId;
+            document.getElementById("item_field_table_"+i).id = "item_field_table_"+currentId;
+            document.getElementById("item_desc_"+i).id = "item_desc_"+currentId;
+            document.getElementById("item_name_"+i).id = "item_name_"+currentId;
+            document.getElementById("avl_amt_field_"+i).id = "avl_amt_field_"+currentId;
+            document.getElementById("avl_amt_"+i).id = "avl_amt_"+currentId;
+            document.getElementById("req_amt_field_"+i).id = "req_amt_field_"+currentId;
+            document.getElementById("req_amt_"+i).id = "req_amt_"+currentId;
+            document.getElementById("closeItemBtn_"+i).id = "closeItemBtn_"+currentId;
+            document.getElementById("closeItemXIcon_"+i).id = "closeItemXIcon_"+currentId;
+            currentId+=1;
+        } else {
+            console.log("No Item : item field "+i);
+        }
     }
 }
 
