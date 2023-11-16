@@ -237,7 +237,7 @@ function updateStepProgress(data) {
         if (data.approval_ict_dir === 0 || data.approval_div_dir === 0 || data.request_id === null) {
             //if any of previous 3 steps resulted in denial of service, 'disable' this and every next step from here (this can be optimized further)
             document.getElementById("rep_status_step").className = "nav-link not-started";
-            rep_status_icon.innerHTML = '<img src="img/' + prevStepDeclinedImg + '">';
+            rep_status_icon.innerHTML = '<img class="item_image clickable" src="img/' + prevStepDeclinedImg + '">';
 
             // change color of 'disabled' step descriptions
             rep_status_text.innerHTML = 'ICT Unit';
@@ -249,7 +249,7 @@ function updateStepProgress(data) {
 
         } else if (data.status === 1) {     // if current step value = completed
             document.getElementById("rep_status_step").className = "nav-link completed";
-            rep_status_icon.innerHTML = '<img src="img/' + completeImg + '">';
+            rep_status_icon.innerHTML = '<img class="item_image clickable" src="img/' + completeImg + '">';
             rep_status_text.innerHTML = '<b>Repair Complete</b>' +
                 '<span style="font-size: small">Completed on:</span> <span>' + dateCompleted + '</span>';
             ict_dir_text.style.color = completedStepsColor;
@@ -262,7 +262,7 @@ function updateStepProgress(data) {
         } else if (data.status === 0) {    // if current step value = declined (status = 0)
             // Update the class and text for this step
             document.getElementById("rep_status_step").className = "nav-link declined";
-            rep_status_icon.innerHTML = '<img src="img/' + svcRepDeclinedImg + '">';
+            rep_status_icon.innerHTML = '<img class="item_image clickable" src="img/' + svcRepDeclinedImg + '">';
             rep_status_text.innerHTML = '<b>' + tableSource + ' has be declined by the ICT unit</b>';
 
             // Display remarks
@@ -275,7 +275,7 @@ function updateStepProgress(data) {
         } else if (data.status === 9) {    // if current step value = failed (status = 9)
             // Update the class and text for this step
             document.getElementById("rep_status_step").className = "nav-link declined";
-            rep_status_icon.innerHTML = '<img src="img/' + svcRepFailedImg + '">';
+            rep_status_icon.innerHTML = '<img class="item_image clickable" src="img/' + svcRepFailedImg + '">';
             rep_status_text.innerHTML = '<b>Unable to perform the required ' + tableSource + '</b>';
 
             // Display remarks
@@ -288,9 +288,9 @@ function updateStepProgress(data) {
         } else if (data.status != null) {    // if the request is in progress (status = 2-7)
             document.getElementById("rep_status_step").className = "nav-link working";
             if (tableSource === 'Repair') {
-                rep_status_icon.innerHTML = '<img src="img/' + workingRepImg + '">';
+                rep_status_icon.innerHTML = '<img class="item_image clickable" src="img/' + workingRepImg + '">';
             } else {
-                rep_status_icon.innerHTML = '<img src="img/' + workingSVcImg + '">';
+                rep_status_icon.innerHTML = '<img class="item_image clickable" src="img/' + workingSVcImg + '">';
             }
             rep_status_text.innerHTML = '<b>' + tableSource + ' in Progress</b>' +
                 '<span style="font-size: small"></span> <span></span>';
@@ -310,7 +310,7 @@ function updateStepProgress(data) {
         } else if (data.status === null && data.approval_ict_dir != null) {
             // when if this step does not have any value yet but the previous step does
             document.getElementById("rep_status_step").className = "nav-link processing";
-            rep_status_icon.innerHTML = '<img src="img/' + processingImg + '">';
+            rep_status_icon.innerHTML = '<img class="item_image clickable" src="img/' + processingImg + '">';
             rep_status_text.innerHTML = '</b>The ' + tableSource + 'is yet to be addressed by the ICT Unit</b>';
             ict_dir_text.style.color = completedStepsColor;
 
@@ -319,7 +319,7 @@ function updateStepProgress(data) {
 
         } else {    //this means this step has not yet started
             document.getElementById("rep_status_step").className = "nav-link not-started";
-            rep_status_icon.innerHTML = '<img src="img/' + PendingImg + '">';
+            rep_status_icon.innerHTML = '<img class="item_image clickable" src="img/' + PendingImg + '">';
             rep_status_text.innerHTML = 'ICT Unit';
 
             // Hide 'Click Here' banner (which shows remarks) in unneeded states of this step

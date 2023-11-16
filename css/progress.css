@@ -188,7 +188,7 @@ ul.nav.nav-pills {
 li.nav-item {
     height: 250px;
     margin: 20px auto;
-    cursor: pointer;
+    /*cursor: pointer;*/
     text-align: center;
 }
 
@@ -226,6 +226,18 @@ li.nav-item {
 
 img {
     width: inherit;
+    cursor: default;
+    
+    user-drag: none;
+    -webkit-user-drag: none;
+    user-select: none;
+    -moz-user-select: none;
+    -webkit-user-select: none;
+    -ms-user-select: none;
+}
+
+.clickable {
+    cursor: pointer;
 }
 
 .declined {
