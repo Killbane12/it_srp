@@ -17,8 +17,11 @@ if (isset($_POST['request_id']) && isset($_POST['table_source'])) {
 
     $stmt = '';
     // Update the database using prepared statements
-    if ($requestStatus == 1) {
+    if ($requestStatus == 1 || $requestStatus == 9) {
         $stmt = $pdo->prepare("UPDATE $tableSource SET status = :request_status, completed_date = :completed_date, remarks = :request_remarks WHERE request_id = :request_id");
+        $stmt->bindParam(':completed_date', $date, PDO::PARAM_STR);
+    } elseif ($requestStatus == 0) {
+        $stmt = $pdo->prepare("UPDATE $tableSource SET status = :request_status, is_finished = $requestStatus, completed_date = :completed_date, remarks = :request_remarks WHERE request_id = :request_id");
         $stmt->bindParam(':completed_date', $date, PDO::PARAM_STR);
     } else {
         $stmt = $pdo->prepare("UPDATE $tableSource SET status = :request_status, completed_date = null, remarks = :request_remarks WHERE request_id = :request_id");
@@ -41,4 +44,5 @@ if (isset($_POST['request_id']) && isset($_POST['table_source'])) {
     // record_id not provided in POST data
     echo 'error';
 }
+
 ?>

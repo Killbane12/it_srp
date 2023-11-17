@@ -87,6 +87,7 @@ if (!isset($_SESSION['role']) || $_SESSION['role'] !== 'admin') {
                         const tableSource = item.table_source;
                         let approvalState = item.approval_ict_dir;
                         let requestId = item.request_id;
+                        let status = item.status;
                         let approvalText;
                         let approvalBgClr;
                         let statusButton;
@@ -122,40 +123,35 @@ if (!isset($_SESSION['role']) || $_SESSION['role'] !== 'admin') {
                         if (item.status === null && approvalState === 1) {
                             if (tableSource === 'repair') {
                                 // Brown color 'Start Repair' button
-                                statusButton = `<button class="options enabled startRepair" id="startRepairBtn" onclick="updateRequestStatus('${requestId}','${tableSource}',2,'${item.name_initials}','${item.emp_division}');"><i class="fa-solid fa-pen-to-square"></i>Start Repair</button>`;
+                                statusButton = `<button class="options enabled startRepair" id="startRepairBtn" onclick="updateRequestStatus('${requestId}','${tableSource}',2,'${item.name_initials}','${item.emp_division}');"><i class="fa-solid fa-screwdriver-wrench"></i>Start Repair</button>`;
                             }
                             else {
                                 // Blue color color 'Start Service' button
-                                statusButton = `<button class="options enabled startService" id="startServiceBtn" onclick="updateRequestStatus('${requestId}','${tableSource}',2,'${item.name_initials}','${item.emp_division}');"><i class="fa-solid fa-pen-to-square"></i>Start Service</button>`;
+                                statusButton = `<button class="options enabled startService" id="startServiceBtn" onclick="updateRequestStatus('${requestId}','${tableSource}',2,'${item.name_initials}','${item.emp_division}');"><i class="fa-solid fa-screwdriver-wrench"></i>Start Service</button>`;
                             }
 
                         } else if (item.status === null && approvalState === null || approvalState === 0) {
-                            statusButton = `<button class="options disabled" id="disabledStatusBtn" disabled><i class="fa-solid fa-pen-to-square"></i>Start Repair</button>`;
+                            statusButton = `<button class="options disabled" id="disabledStatusBtn" disabled><i class="fa-solid fa-screwdriver-wrench"></i>Start Repair</button>`;
 
                         } else if (item.status === 1 && item.is_finished === null) {
-                            // if (tableSource === 'repair') {
-                                statusButton = `<button class="options enabled startService" id="startServiceBtn" onclick="updateRequestStatus('${requestId}','${tableSource}','endJob');"><i class="fa-regular fa-check"></i>Finish the '${tableSource}'</button>`;
-                            // }
-                            // else {
-                            //     statusButton = `<button class="options enabled startService" id="startServiceBtn" onclick="updateRequestStatus('${requestId}','${tableSource}','endJob');"><i class="fa-regular fa-check"></i>Finish the Job</button>`;
-                            // }
+                                statusButton = `<button class="options enabled finishService" id="startServiceBtn" onclick="updateRequestStatus('${requestId}','${tableSource}','endJob');"><i class="fa-solid fa-check"></i>Finish the ${tableSource}</button>`;
+
+                        } else if (item.status === 9 && item.is_finished === null) {
+                                statusButton = `<button class="options enabled finishService failedJob" id="startServiceBtn" onclick="updateRequestStatus('${requestId}','${tableSource}','endJob');"><i class="fa-solid fa-circle-exclamation"></i>Finish the ${tableSource}<span>Failed ${tableSource}.</span></button>`;
+
+                        } else if (item.status === 9 && item.is_finished === 1) {
+                            statusButton = `<button class="options disabled requestCompl failedJob" id="disabledStatusBtn" disabled><i class="fa-solid fa-check big"></i>Finished<span>Failed ${tableSource}.</span></button>`;
 
                         } else if (item.status === 1 && item.is_finished === 1) {
-                            // if (tableSource === 'repair') {
+                                statusButton = `<button class="options disabled requestCompl" id="disabledStatusBtn" disabled><i class="fa-solid fa-check big"></i>Finished</button>`;
 
-                                statusButton = `<button class="options disabled requestCompl" id="disabledStatusBtn" disabled><i class="fa-solid fa-pen-to-square"></i>'${capitalizeFirstLetter(tableSource)}' Complete</button>`;
-                            // }
-                            // else {
-                            //     statusButton = `<button class="options disabled requestCompl" id="disabledStatusBtn" disabled><i class="fa-solid fa-pen-to-square"></i>Service Complete</button>`;
-                            // }
+                        } else if (item.status === 0) {
+                                statusButton = `<button class="options disabled declined" id="disabledStatusBtn" disabled><i class="fa-solid fa-xmark big"></i>Declined</button>`;
 
                         } else {
                             statusButton = `<button class="options enabled updateStatus" id="statusBtnBtn"><i class="fa-solid fa-pen-to-square"></i>Update Status</button>`;
 
                             statusButton = `<button class="options enabled updateStatus" id="statusBtnBtn" onclick="updateRequestStatus('${requestId}','${tableSource}',null);"><i class="fa-solid fa-pen-to-square"></i>Update Status</button>`;
-                            // else {
-                            //     statusButton = `<button class="options enabled finishRequest" id="statusBtnBtn" onclick="updateRequestStatus('${requestId}','${tableSource}',1);"><i class="fa-solid fa-pen-to-square"></i>Finish Service</button>`;
-                            // }
                         }
 
                         $("#data-table tbody").append(`
@@ -195,9 +191,14 @@ if (!isset($_SESSION['role']) || $_SESSION['role'] !== 'admin') {
 
     function updateRequestStatus(reqId, tableSource, value, name, division) {
         console.log(reqId);
+        let capitalTableSource = capitalizeFirstLetter(tableSource);
+
         let requestStatus = "";
         let requestStatusRest = "";
         let requestContent = "";
+        let successMsg = "";
+        let alertTitle = "";
+
         // From HERE....
         if (value === 0) {
             requestStatus = "\'DECLINE\'";
@@ -205,6 +206,8 @@ if (!isset($_SESSION['role']) || $_SESSION['role'] !== 'admin') {
             requestStatusRest = "as \'COMPLETE\'"
         } else if (value === 2) {
             requestStatus = "\'START\'";
+            let alertTitle = 'Start the ' + tableSource + '?';
+            successMsg = capitalTableSource + " Started"
             requestContent = "<span style='font-size:0.8em;display: flex;flex-wrap: nowrap;flex-direction: column;margin-top: 10px;'>" +
                 "<b>Request ID: </b>" + reqId +
                 "<b>By: </b>" + name +
@@ -213,19 +216,22 @@ if (!isset($_SESSION['role']) || $_SESSION['role'] !== 'admin') {
             requestStatusRest = "as \'FAILED\'"
         //  To HERE...
         //  Are kinda useless now :(
+
         } else if (value === "endJob"){
             requestStatus = "FINISH";
+            alertTitle = 'Finish the ' + tableSource + '?';
+            successMsg = capitalTableSource + " Finished"
             value = 1;
         }else {
             requestStatus = "update";
         }
 
-        let capitalTableSource = capitalizeFirstLetter(tableSource);
+
         // Separate the request status update based on "requestStatus" value
         if (requestStatus !== 'update') {
             // SweetAlert for other cases except 'update'
             Swal.fire({
-                title: 'Start the ' + tableSource + '?',
+                title: alertTitle,
                 html: 'Are you sure you wish to <b>' + requestStatus + '</b> this ' + tableSource + requestStatusRest + '?<br>' +
                     requestContent,
                 icon: "warning",
@@ -248,7 +254,7 @@ if (!isset($_SESSION['role']) || $_SESSION['role'] !== 'admin') {
                         },
                         success: function (response) {
                             if (response === "success") {
-                                Swal.fire(capitalTableSource + " Started" , "", "success").then(() => {
+                                Swal.fire(successMsg , "", "success").then(() => {
                                     window.location.reload();
                                     // let test = document.getElementById('checkbox');
                                     // $('#checkbox').val('Hello');
