@@ -4,11 +4,11 @@
 // // Display current date
 // const dateTime = new Date().toDateString();
 // document.getElementById("current_date").innerHTML = 'Today is : ' + dateTime;
-
+const maxItemFieldAmount = 25;
 
 // Button for testing purposes to disable input fields on director's view
 function directorView() {
-    for (i = 1; i < 25; i++) {
+    for (i = 1; i < maxItemFieldAmount; i++) {
         if (document.getElementById("item_name_" + i)) {
             const itemName = document.getElementById("item_name_" + i);
             itemName.disabled = true;
@@ -122,7 +122,7 @@ function formValidation(y) {
 }
 
 
-// Remove an Item Field function
+// Remove an Item Field when clicked on the "X" button
 document.addEventListener('click', function (event) {
     event.preventDefault();
 
@@ -142,7 +142,7 @@ document.addEventListener('click', function (event) {
         setTimeout(function () {
             // removingElement.style.display = "none"
             removingElement.parentNode.removeChild(removingElement);
-        }, 800);
+        }, 440);
     }
 
 
@@ -157,7 +157,7 @@ document.addEventListener('click', function (event) {
 function updateItemFieldNumber(removedItemIdNumber) {
     let currentId = parseInt(removedItemIdNumber);
     const nextItemId = parseInt(removedItemIdNumber) + 1;
-    for (let i = nextItemId; i <= 25; i++) {
+    for (let i = nextItemId; i <= maxItemFieldAmount; i++) {
         const nextItem = document.getElementById("item_field_"+i);
         if (nextItem) {
             console.log("Item Exist : "+nextItem.id);
@@ -181,39 +181,42 @@ function updateItemFieldNumber(removedItemIdNumber) {
 }
 
 
-let input = 4;  //global variable to use as base for incrementing IDs of input fields
+let newItemIdNumber = 2;  //global variable to use as base for incrementing IDs of input fields
+// let newItemIdNumber = 2;
 
 function addNewItemField() {
-    if (!document.getElementById("item_label_2")) {
-        input = 2;
-    } else if (!document.getElementById("item_label_3")) {
-        input = 3;
-    } else {
-
+    // const nextItemId = maxItemFieldAmount;
+    for (let i = maxItemFieldAmount; i > 1; i--) {
+        const newItem = document.getElementById("item_field_"+i);
+        if (newItem) {
+            newItemIdNumber = i+1;
+            break;
+        }
     }
-    if (input <= 25) {
+
+    if (newItemIdNumber <= maxItemFieldAmount) {
         document.getElementById("add_new_item")
             .insertAdjacentHTML("beforebegin",
-                "<div class=\"item_field withFrame\" id=\"item_field_" + input + "\">\n" +
-                "                <span class=\"item_label\" id=\"item_label_" + input + "\">Item " + input + " </span>\n" +
-                "                <table class=\"item_field_table\" id=\"item_field_table_" + input + "\">\n" +
+                "<div class=\"item_field withFrame\" id=\"item_field_" + newItemIdNumber + "\">\n" +
+                "                <span class=\"item_label\" id=\"item_label_" + newItemIdNumber + "\">Item " + newItemIdNumber + " </span>\n" +
+                "                <table class=\"item_field_table\" id=\"item_field_table_" + newItemIdNumber + "\">\n" +
                 "                    <tbody>\n" +
                 "                    <tr>\n" +
-                "                        <td class=\"item_desc\" colspan=\"3\" id=\"item_desc_" + input + "\">\n" +
-                "                            <input class=\"item_name\" id=\"item_name_" + input + "\" name=\"item_name\"\n" +
+                "                        <td class=\"item_desc\" colspan=\"3\" id=\"item_desc_" + newItemIdNumber + "\">\n" +
+                "                            <input class=\"item_name\" id=\"item_name_" + newItemIdNumber + "\" name=\"item_name\"\n" +
                 "                                   placeholder=\"Item name / description\" type=\"text\">\n" +
                 "                            <span class=\"small_label\">Item name / description\n" +
                 "                                <span class=\"required_star redLabel\" redLabel=\"required_star\"> Required *  </span>\n" +
                 "                            </span>\n" +
                 "                        </td>\n" +
                 "                    <tr>\n" +
-                "                        <td class=\"avl amt\" id=\"avl_amt_field_" + input + "\">\n" +
-                "                            <input class=\"available amount\" id=\"avl_amt_" + input + "\" name=\"avl_amt\"\n" +
+                "                        <td class=\"avl amt\" id=\"avl_amt_field_" + newItemIdNumber + "\">\n" +
+                "                            <input class=\"available amount\" id=\"avl_amt_" + newItemIdNumber + "\" name=\"avl_amt\"\n" +
                 "                                   placeholder=\"Currently available amount\" type=\"text\">\n" +
                 "                            <span class=\"small_label\">Currently available amount</span>\n" +
                 "                        </td>\n" +
-                "                        <td class=\"req amt\" id=\"req_amt_field_" + input + "\">\n" +
-                "                            <input class=\"required amount\" id=\"req_amt_" + input + "\" name=\"avail\" placeholder=\"Required amount\"\n" +
+                "                        <td class=\"req amt\" id=\"req_amt_field_" + newItemIdNumber + "\">\n" +
+                "                            <input class=\"required amount\" id=\"req_amt_" + newItemIdNumber + "\" name=\"avail\" placeholder=\"Required amount\"\n" +
                 "                                   type=\"text\">\n" +
                 "                            <span class=\"small_label\">Required amount\n" +
                 "                                <span class=\"required_star redLabel\" redLabel=\"required_star\"> Required * </span>\n" +
@@ -222,9 +225,9 @@ function addNewItemField() {
                 "                    </tr>\n" +
                 "                    </tbody>\n" +
                 "                </table>\n" +
-                "                <div class=\"close_item_button\" id=\"closeItemBtn_" + input + "\"><i class=\"fa-solid fa-x\" id=\"closeItemXIcon_" + input + "\" style=\"font-size:small;color:red;\"></i></div>\n" +
+                "                <div class=\"close_item_button\" id=\"closeItemBtn_" + newItemIdNumber + "\"><i class=\"fa-solid fa-x\" id=\"closeItemXIcon_" + newItemIdNumber + "\" style=\"font-size:small;color:red;\"></i></div>\n" +
                 "            </div>");
-        input += 1;
+        newItemIdNumber += 1;
 
     } else {
         // alert("Only maximum of 25 item can be requested.")
@@ -248,7 +251,7 @@ function submitItemRequest() {
     let errorOccurred = false;
 
     // Create three sets of dummy data
-    for (let i = 1; i <= 25; i++) {
+    for (let i = 1; i <= maxItemFieldAmount; i++) {
         const nameField = document.getElementById("item_name_" + i);
         const currentAmountField = document.getElementById("avl_amt_" + i);
         const requiredAmountField = document.getElementById("req_amt_" + i);
