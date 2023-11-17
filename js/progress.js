@@ -348,14 +348,14 @@ function updateStepProgress(data) {
         } else if (data.is_finished === 0) {   // if current step value = failed/error
             document.getElementById("finish_step").className = "nav-link declined";
             finish_icon.innerHTML = '<img src="img/' + declineImg + '">';
-            finish_text.innerHTML = '</b>Finalizing failed</b>';
+            finish_text.innerHTML = '<b>Finalizing failed</b>';
             rep_status_text.style.color = completedStepsColor;
 
         } else if (data.is_finished === null && data.status === 1) {
             // when if this step does not have any value yet but the previous step does
             document.getElementById("finish_step").className = "nav-link processing";
             finish_icon.innerHTML = '<img src="img/' + processingImg + '">';
-            finish_text.innerHTML = '</b>Finalizing...<br> Please wait</b>';
+            finish_text.innerHTML = '<b>Finalizing...</b>Please wait';
             rep_status_text.style.color = completedStepsColor;
 
         } else {    //this means this step has not yet started (probably won't be used in this step)

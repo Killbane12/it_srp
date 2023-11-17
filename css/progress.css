@@ -57,6 +57,7 @@ h1.title {
     transition: 0.2s;
     border-radius: 20px;
     background-color: white;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.03);
 }
 
 form.search_form {

@@ -19,7 +19,7 @@ body {
     justify-content: center;
     width: 100%;
     height: 100vh;
-    background-color: rgba(0, 71, 255, 0.14);
+    background-color: hsl(226.38deg 100% 38.43% / 5%);
 }
 
 
@@ -81,7 +81,7 @@ input[type="date"] {
     color: black;
     border: 1px solid #ccc;
     border-radius: 4px;
-    background-color: hsl(223 100% 98.5% / 1);
+    background-color: hsl(237.46deg 100% 98% / 30%);
 }
 
 input[type="text"]:hover,
