@@ -11,30 +11,30 @@ button.options {
     margin: 5px;
     padding: 5px;
     cursor: pointer;
+    transition: 0.1s;
     color: #383333;
     border: 1px solid rgba(8, 168, 0, 0.75);
     border-radius: 5px;
     background-color: hsla(117, 100%, 33%, 0.1);
-    transition: 0.1s;
 }
 
 button.options:hover {
+    transition: 0.1s;
     border: 1px solid rgba(7, 168, 0, 0.4);
     background-color: hsla(117, 100%, 33%, 0.3);
-    transition: 0.1s;
 }
 
 button.options.enabled:active {
     width: 95px;
     margin: 5pt 2pt 5pt 4.25pt;
     padding: 2.5pt;
+    transition: 0.15s;
     border: 1px solid rgba(8, 168, 0, 0.6);
     background-color: hsla(117, 100%, 33%, 0.5);
-    transition: 0.15s;
 }
 
 
- /* Disabled button */
+/* Disabled button */
 button.options.disabled {
     cursor: unset;
     color: rgba(56, 51, 51, 0.5);
@@ -43,24 +43,54 @@ button.options.disabled {
 }
 
 button.options.disabled:hover {
+    transition: 0.1s;
     border: 1px solid rgba(153, 153, 153, 0.75);
     background-color: hsla(0, 0%, 60%, 0.1);
+}
+
+
+/* Declined button */
+button.options.declined {
+    cursor: unset;
+    color: rgba(255, 0, 0, 0.75);
+    border: 1px solid rgba(255, 0, 0, 0.1);
+    background-color: hsla(0, 100%, 50%, 0.1);
+}
+
+button.options.declined:hover {
     transition: 0.1s;
+    border: 1px solid rgba(255, 0, 0, 0.1);
+    background-color: hsla(0, 100%, 50%, 0.1);
 }
 
 
 /* Request Completed button */
 button.options.requestCompl {
     cursor: unset;
-    color: rgba(56, 51, 51, 0.5);
-    border: 1px solid rgba(0, 128, 6, 0.1);
-    background-color: hsla(125, 100%, 25%, 0.1);
+    color: rgba(100, 0, 170, 0.73);
+    border: 1px solid rgba(191, 0, 255, 0.1);
+    background-color: rgb(191, 0, 255, 0.1);
 }
 
 button.options.requestCompl:hover {
-    border: 1px solid rgba(0, 128, 6, 0.1);
-    background-color: hsla(125, 100%, 25%, 0.1);
     transition: 0.1s;
+    border: 1px solid rgba(191, 0, 255, 0.1);
+    background-color: rgba(191, 0, 255, 0.1);
+}
+
+
+/* Request Failed but Completed button */
+button.options.requestCompl.failedJob {
+    cursor: unset;
+    color: rgba(100, 0, 170, 0.73);
+    border: 1px solid rgba(191, 0, 255, 0.1);
+    background-color: rgb(191, 0, 255, 0.1);
+}
+
+button.options.requestCompl.failedJob:hover {
+    transition: 0.1s;
+    border: 1px solid rgba(191, 0, 255, 0.1);
+    background-color: rgba(191, 0, 255, 0.1);
 }
 
 
@@ -71,62 +101,121 @@ button.options.updateStatus {
 }
 
 button.options.updateStatus:hover {
+    transition: 0.1s;
     border: 2px solid rgba(4, 77, 0, 0.4);
     background-color: hsla(117, 100%, 33%, 0.3);
-    transition: 0.1s;
 }
 
 button.options.updateStatus:active {
+    transition: 0.15s;
     border: 2px solid rgba(4, 77, 0, 0.6);
     background-color: hsla(117, 100%, 33%, 0.5);
-    transition: 0.15s;
 }
 
 
 /* Start Repair button */
 button.options.startRepair {
+    transition: 0.1s;
     color: rgb(56, 51, 51);
     border: 2px solid rgba(115, 46, 9, 0.75);
     background-color: rgba(115, 46, 9, 0.10);
-    transition: 0.1s;
 }
 
 button.options.startRepair:hover {
+    transition: 0.1s;
     border: 2px solid rgba(115, 46, 9, 0.4);
     background-color: rgba(115, 46, 9, 0.3);
-    transition: 0.1s;
 }
 
 button.options.startRepair:active {
+    transition: 0.15s;
     color: black;
     border: 2px solid rgba(115, 46, 9, 0.6);
     background-color: rgba(115, 46, 9, 0.5);
-    transition: 0.15s;
 }
 
 /* Start Service button */
 button.startService {
+    transition: 0.1s;
     color: rgb(56, 51, 51);
     border: 1px solid rgba(0, 69, 255, 0.75);
     background-color: rgba(0, 69, 255, 0.1);
-    transition: 0.1s;
 }
 
 button.startService:hover {
+    transition: 0.1s;
     border: 1px solid rgba(0, 69, 255, 0.4);
     background-color: rgba(0, 69, 255, 0.3);
-    transition: 0.1s;
 }
 
 button.options.startService:active {
+    transition: 0.15s;
     color: black;
     border: 1px solid rgba(0, 69, 255, 0.6);
     background-color: rgba(0, 69, 255, 0.5);
+}
+
+/* Finish Repair/Service button */
+button.finishService {
+    transition: 0.1s;
+    color: rgb(56, 51, 51);
+    border: 1px solid rgba(0, 201, 31, 0.75);
+    background-color: rgba(0, 201, 31, 0.1);
+}
+
+button.finishService:hover {
+    transition: 0.1s;
+    border: 1px solid rgba(0, 201, 31, 0.4);
+    background-color: rgba(0, 201, 31, 0.3);
+}
+
+button.options.finishService:active {
     transition: 0.15s;
+    color: black;
+    border: 1px solid rgba(0, 201, 31, 0.6);
+    background-color: rgba(0, 201, 31, 0.5);
 }
 
 
+/* Failed Repair/Service button */
+button.finishService.failedJob {
+    transition: 0.1s;
+    color: rgb(56, 51, 51);
+    border: 1px solid rgba(201, 0, 0, 0.6);
+    background-color: rgba(150, 255, 50, 0.1);
+}
+
+button.finishService.failedJob:hover {
+    transition: 0.1s;
+    border: 2px solid rgba(201, 0, 0, 0.4);
+    background-color: rgba(150, 255, 50, 0.4);
+}
+
+button.options.finishService.failedJob:active {
+    transition: 0.15s;
+    color: black;
+    border: 2px solid rgba(201, 0, 0, 0.6);
+    background-color: rgba(150, 255, 50, 0.5);
+}
+
+.failedJob span {
+    font-size: 0.8em;
+    font-weight: 600;
+    color: red;
+}
+
+
+i.fa-solid.fa-check.big {
+    font-size: 2.5em;
+}
+
+i.fa-solid.fa-xmark.big {
+    font-size: 2.5em;
+}
+
 i.fa-solid {
+    /*margin: 5px 0;*/
+    /*color: black;*/
     /*margin-right: 5px;*/
 }
 

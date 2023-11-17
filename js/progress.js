@@ -280,7 +280,7 @@ function updateStepProgress(data) {
 
             // Display remarks
             document.getElementById("clickHereBanner").style.display = "flex";
-            document.getElementById("clickHereBanner").style.marginTop = "-172px";
+            document.getElementById("clickHereBanner").style.marginTop = "-154px";
             document.getElementById("repStatusItem").setAttribute('onclick', 'viewRemarks(\'' + remarks + '\',\'' + tableSource + '\')');    // adding the onclick attribute to this step item only when request status = failed
 
             ict_dir_text.style.color = completedStepsColor;
@@ -328,7 +328,7 @@ function updateStepProgress(data) {
 
 
         //Step 5 logic
-        if (data.status === 0 || data.approval_ict_dir === 0 || data.approval_div_dir === 0 || data.request_id === null) {
+        if (data.status === 0 || data.status === 9 || data.approval_ict_dir === 0 || data.approval_div_dir === 0 || data.request_id === null) {
             //if any of previous four steps resulted in denial of service, 'disable' this and every next step from here (this can be optimized further)
             document.getElementById("finish_step").className = "nav-link not-started";
             finish_icon.innerHTML = '<img src="img/' + prevStepDeclinedImg + '">';
