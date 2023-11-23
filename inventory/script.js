@@ -213,7 +213,7 @@ function addNewItemField() {
                 "                        <td class=\"avl amt\" id=\"avl_amt_field_" + newItemIdNumber + "\">\n" +
                 "                            <input class=\"available amount\" id=\"avl_amt_" + newItemIdNumber + "\" name=\"avl_amt\"\n" +
                 "                                   placeholder=\"Currently available amount\" type=\"text\">\n" +
-                "                            <span class=\"small_label\">Currently available amount</span>\n" +
+                "                            <span class=\"small_label\">Currently available amount (optional)</span>\n" +
                 "                        </td>\n" +
                 "                        <td class=\"req amt\" id=\"req_amt_field_" + newItemIdNumber + "\">\n" +
                 "                            <input class=\"required amount\" id=\"req_amt_" + newItemIdNumber + "\" name=\"avail\" placeholder=\"Required amount\"\n" +
