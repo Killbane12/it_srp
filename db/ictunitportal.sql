@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Nov 23, 2023 at 09:11 AM
+-- Generation Time: Nov 23, 2023 at 11:40 AM
 -- Server version: 10.4.28-MariaDB
 -- PHP Version: 8.2.4
 
@@ -58,8 +58,8 @@ CREATE TABLE `item` (
   `current_amount` int(6) NOT NULL,
   `required_amount` int(6) NOT NULL,
   `emp_id` varchar(16) NOT NULL,
-  `approved_amount_by_director` int(6) DEFAULT NULL,
-  `approved_amount_by_storeOfficer` int(6) DEFAULT NULL,
+  `dir_approved_amt` int(6) DEFAULT NULL,
+  `store_approved_amt` int(6) DEFAULT NULL,
   `amount_released` int(6) DEFAULT NULL,
   `ledger_pageNo` int(6) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
@@ -68,7 +68,7 @@ CREATE TABLE `item` (
 -- Dumping data for table `item`
 --
 
-INSERT INTO `item` (`request_item_id`, `item_desc`, `current_amount`, `required_amount`, `emp_id`, `approved_amount_by_director`, `approved_amount_by_storeOfficer`, `amount_released`, `ledger_pageNo`) VALUES
+INSERT INTO `item` (`request_item_id`, `item_desc`, `current_amount`, `required_amount`, `emp_id`, `dir_approved_amt`, `store_approved_amt`, `amount_released`, `ledger_pageNo`) VALUES
 (2, 'asdf', 123, 5, 'EMP005', NULL, NULL, NULL, NULL),
 (47, 'PC', 3, 4, 'EMP006', NULL, NULL, NULL, NULL),
 (48, 'Laptop', 12, 15, 'EMP006', NULL, NULL, NULL, NULL),

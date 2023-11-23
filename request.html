@@ -70,7 +70,7 @@
         }
 
         .tab_button:hover {
-            background-color: #ccc;
+            background-color: hsl(223.62deg 100% 69.02% / 68%);
         }
 
         .tab_button.active {
@@ -138,26 +138,33 @@
 
         <table width="1024px">
             <tr>
-                <td class="table_left">Employee ID : <span class="required_star">*</span></td>
+                <td class="table_left">
+                    <label for="emp_id_rep">Employee ID : <span class="required_star">*</span></label>
+                </td>
                 <td class="table_right"><input autofocus id="emp_id_rep" name="emp_id" placeholder="Enter your ID" type="text" required>
                 </td>
             </tr>
 
             <tr>
-                <td>Employee Name : <span class="required_star">*</span>
-                    <br><span class="small_msg">(with initials)</span>
+                <td>
+                    <label for="emp_name_rep">Employee Name : <span class="required_star">*</span>
+                    <br><span class="small_msg">(with initials)</span></label>
                 </td>
                 <td><input id="emp_name_rep" name="emp_name" placeholder="Ex: ABC Rajapakse" type="text" required></td>
             </tr>
 
             <tr>
-                <td>Designation :</td>
+                <td>
+                    <label for="emp_designation_rep">Designation :</label>
+                </td>
                 <td><input id="emp_designation_rep" name="emp_designation" placeholder="Enter your designation"
-                           type="text"></td>
+                                                                    type="text"></td>
             </tr>
 
             <tr>
-                <td>Employee Division : <span class="required_star">*</span></td>
+                <td>
+                    <label for="emp_div_rep">Employee Division : <span class="required_star">*</span></label>
+                </td>
                 <td><select id="emp_div_rep" name="emp_div">
                     <option disabled selected value="">-Select your division-</option>
                     <option value="Accounts">Accounts</option>
@@ -183,14 +190,18 @@
                 </select></td>
             </tr>
             <tr>
-                <td>Date : <span class="required_star">*</span> <br> <span class="small_msg">(auto-filled)</span></td>
+                <td>
+                    <label for="datePicker_rep">Date : <span class="required_star">*</span> <br> <span class="small_msg">(auto-filled)</span></label>
+                </td>
                 <td>
                     <input id="datePicker_rep" name="date" placeholder="" type="date" required>
                 </td>
             </tr>
 
             <tr>
-                <td>Device Type : <span class="required_star">*</span></td>
+                <td>
+                    <label for="device_type_rep">Device Type : <span class="required_star">*</span></label>
+                </td>
                 <td><input id="device_type_rep" list="devices" name="device_type" placeholder="Laptop/Desktop/Other" type="text" value="" required>
                     <datalist id="devices">
                         <option value="Desktop"></option>
@@ -202,9 +213,11 @@
                 </td>
             </tr>
             <tr>
-                <td>Device's Serial No. :</td>
+                <td>
+                    <label for="device_serial_rep">Device's Serial No. :</label>
+                </td>
                 <td><input id="device_serial_rep" name="device_serial" placeholder="Product serial number" type="text"
-                           value=""></td>
+                                                                  value=""></td>
             </tr>
             <tr>
                 <td><label for="issue_rep">Issue : <span class="required_star">*</span> <br> <span class="small_msg">(in brief)</span></label>
@@ -241,22 +254,30 @@
 
         <table width="1024px">
             <tr>
-                <td class="table_left">Employee ID : <span class="required_star">*</span></td>
+                <td class="table_left">
+                    <label for="emp_id_svc">Employee ID : <span class="required_star">*</span></label>
+                </td>
                 <td class="table_right"><input autofocus id="emp_id_svc" name="emp_id" placeholder="Enter your ID" type="text" required>
                 </td>
             </tr>
             <tr>
-                <td>Employee Name : <span class="required_star">*</span><br> <span class="small_msg">(with initials)</span>
+                <td>
+                    <label for="emp_name_svc">Employee Name : <span class="required_star">*</span><br> <span class="small_msg">(with initials)</span></label>
                 </td>
                 <td><input id="emp_name_svc" name="emp_name" placeholder="Ex: ABC Rajapakse" type="text" required></td>
             </tr>
             <tr>
-                <td>Designation :</td>
+                <td>
+                    <label for="emp_designation_svc">
+                    Designation :</label>
+                </td>
                 <td><input id="emp_designation_svc" name="emp_designation" placeholder="Enter your designation"
-                           type="text"></td>
+                                                                    type="text"></td>
             </tr>
             <tr>
-                <td>Employee Division : <span class="required_star">*</span></td>
+                <td>
+                    <label for="emp_div_svc">Employee Division : <span class="required_star">*</span></label>
+                </td>
                 <td><select id="emp_div_svc" name="emp_div">
                     <option disabled selected value="">-Select your division-</option>
                     <option value="Accounts">Accounts</option>
@@ -282,11 +303,15 @@
                 </select></td>
             </tr>
             <tr>
-                <td>Date : <span class="required_star">*</span> <br> <span class="small_msg">(auto-filled)</span></td>
+                <td>
+                    <label for="datePicker_svc">Date : <span class="required_star">*</span> <br> <span class="small_msg">(auto-filled)</span></label>
+                </td>
                 <td><input id="datePicker_svc" name="date" type="date" width="50px"></td>
             </tr>
             <tr>
-                <td>Service : <span class="required_star">*</span> <br> <span class="small_msg">(in brief)</span></td>
+                <td>
+                    <label for="service_svc">Service : <span class="required_star">*</span> <br> <span class="small_msg">(in brief)</span></label>
+                </td>
                 <td rowspan="3"><textarea id="service_svc" name="service" placeholder="Your required service in brief" rows="8" required></textarea></td>
             </tr>
             <tr>

@@ -114,6 +114,7 @@ input[type="date"] {
 button[type="submit"],
 button[type="reset"] {
     margin: 0 5px;
+    font-weight: 500;
     padding: 10px 20px;
     cursor: pointer;
     transition: 0.2s;
@@ -124,21 +125,35 @@ button[type="reset"] {
 }
 
 button {
+    margin: 0 5px;
     padding: 10px 20px;
     cursor: pointer;
     color: #fff;
     border: none;
     border-radius: 4px;
     background-color: #333;
+    transition: 0.2s;
 }
 
 .cancel_btn {
-    background-color: #999;
+    font-weight: 500;
+    color: black;
+    background-color: hsl(218deg 10% 68% / 65%);
+    transition: 0.2s;
 }
 
 
 button:hover {
-    background-color: #555;
+    background-color: #777777;
+    color: hsl(218 100% 97% / 1);
+    transition: 0.2s;
+}
+
+button[type="submit"]:hover,
+button[type="reset"]:hover {
+    background-color: hsl(223.29deg 100% 69.02%);
+    /*color: hsl(0, 0%, 0%);*/
+    transition: 0.2s;
 }
 
 
