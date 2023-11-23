@@ -120,7 +120,7 @@ button[type="reset"] {
     color: #fff;
     border: none;
     border-radius: 4px;
-    background-color: #333;
+    background-color: hsl(218.08deg 100% 50% / 85%);
 }
 
 button {

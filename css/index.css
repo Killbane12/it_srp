@@ -172,28 +172,40 @@ button:hover {
     margin-top: 70px;
     padding: 20px;
     transition: 0.2s;
-    -webkit-animation: animatezoom 0.2s;
-    animation: animatezoom 0.2s;
+    -webkit-animation: animateZoomBounce 0.5s;
+    animation: animateZoomBounce 0.5s;
     border: 3px solid #f1f1f1;
     border-radius: 10px;
     background: rgba(255, 255, 255, 0.38);
 }
 
-@-webkit-keyframes animatezoom {
-    from {
-        -webkit-transform: scale(0)
+@-webkit-keyframes animateZoomBounce {
+    15% {
+        -webkit-transform: scale(1.1);
     }
-    to {
-        -webkit-transform: scale(1)
+    35% {
+        -webkit-transform: scale(0.97);
+    }
+    55% {
+        -webkit-transform: scale(1.03);
+    }
+    75% {
+        -webkit-transform: scale(1);
     }
 }
 
-@keyframes animatezoom {
-    from {
-        transform: scale(0)
+@keyframes animateZoomBounce {
+    15% {
+        transform: scale(1.1);
     }
-    to {
-        transform: scale(1)
+    35% {
+        transform: scale(0.97);
+    }
+    55% {
+        transform: scale(1.03);
+    }
+    75% {
+        transform: scale(1);
     }
 }
 
@@ -211,13 +223,14 @@ div.login_label {
 
 input[type=text], input[type=password] {
     font-size: 1em;
-    width: 100%;
+    width: 80%;
     height: 5vh;
     margin: 10px 0 20px 0;
     padding: 15px;
     border: none;
     border-radius: 7px;
     background: white;
+    transition: 0.3s;
 }
 
 input[type=text]:hover, input[type=password]:hover {
@@ -284,6 +297,9 @@ input[type=text]:focus, input[type=password]:focus {
 @media (max-width: 1280px) {
     .col50_right {
         padding: 15vh 9vw;
+    }
+    input[type=text], input[type=password] {
+        width: 100%;
     }
 }
 
