@@ -44,5 +44,4 @@ if (isset($_POST['request_id']) && isset($_POST['table_source'])) {
     // record_id not provided in POST data
     echo 'error';
 }
-
 ?>
