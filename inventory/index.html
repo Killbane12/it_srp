@@ -157,7 +157,7 @@
         </div>
 
 
-        <button id="directorTestBtn" onclick="directorView()"
+        <button tabindex="-1" id="directorTestBtn" onclick="directorView()"
                 style="width: 40%;align-self: center;margin-bottom: 40px;">Test
         </button>
 
@@ -174,21 +174,25 @@
                     <tr>
                         <td class="item_desc" colspan="3" id="item_desc_1">
                             <input class="item_name" id="item_name_1" name="item_name"
-                                   placeholder="Item name / description" type="text">
+                                   placeholder="Item name / description" type="text"><br>
                             <span class="small_label">Item name / description
                                 <span class="required_star" id="item_1_required_star_1"> * </span>
-                                <span class="required_star redLabel" redLabel="required_star"> Required *  </span>
+                                <span class="required_star redLabel" redLabel="required_star"> Required * </span>
                             </span>
+                        </td>
+                        <td class="item_remark" rowspan="2" id="item_remark_1">
+                            <textarea class="item_note" id="item_note_1" name="item_note" placeholder="Additional notes" rows="4"></textarea><br>
+                            <span class="small_label">Additional notes</span>
                         </td>
                     <tr>
                         <td class="avl amt" id="avl_amt_field_1">
                             <input class="available amount" id="avl_amt_1" name="avl_amt"
-                                   placeholder="Currently available amount" type="text">
+                                   placeholder="Currently available amount" type="text"><br>
                             <span class="small_label">Currently available amount (optional)</span>
                         </td>
                         <td class="req amt" id="req_amt_field_1">
                             <input class="required amount" id="req_amt_1" name="avail" placeholder="Required amount"
-                                   type="text">
+                                   type="text"><br>
                             <span class="small_label">Required amount
                                 <span class="required_star" id="item_1_required_star_2"> * </span>
                                 <span class="required_star redLabel" redLabel="required_star"> Required * </span>
@@ -206,20 +210,24 @@
                     <tr>
                         <td class="item_desc" colspan="3" id="item_desc_2">
                             <input class="item_name" id="item_name_2" name="item_name"
-                                   placeholder="Item name / description" type="text">
+                                   placeholder="Item name / description" type="text"><br>
                             <span class="small_label">Item name / description
                                 <span class="required_star redLabel" redLabel="required_star"> Required *  </span>
                             </span>
                         </td>
+                        <td class="item_remark" rowspan="2" id="item_remark_2">
+                            <textarea class="item_note" id="item_note_2" name="item_note" placeholder="Additional notes" rows="4"></textarea><br>
+                            <span class="small_label">Additional notes</span>
+                        </td>
                     <tr>
                         <td class="avl amt" id="avl_amt_field_2">
                             <input class="available amount" id="avl_amt_2" name="avl_amt"
-                                   placeholder="Currently available amount" type="text">
+                                   placeholder="Currently available amount" type="text"><br>
                             <span class="small_label">Currently available amount (optional)</span>
                         </td>
                         <td class="req amt" id="req_amt_field_2">
                             <input class="required amount" id="req_amt_2" name="avail" placeholder="Required amount"
-                                   type="text">
+                                   type="text"><br>
                             <span class="small_label">Required amount
                                 <span class="required_star redLabel" redLabel="required_star"> Required * </span>
                             </span>
@@ -227,7 +235,7 @@
                     </tr>
                     </tbody>
                 </table>
-                <div class="close_item_button" id="closeItemBtn_2"><i class="fa-solid fa-x" id="closeItemXIcon_2" style="font-size:small;color:red;"></i></div>
+                <div class="close_item_button" id="closeItemBtn_2"><i class="fa-solid fa-x" id="closeItemXIcon_2"></i></div>
             </div>
 
             <div class="item_field withFrame" id="item_field_3">
@@ -237,20 +245,24 @@
                     <tr>
                         <td class="item_desc" colspan="3" id="item_desc_3">
                             <input class="item_name" id="item_name_3" name="item_name"
-                                   placeholder="Item name / description" type="text">
+                                   placeholder="Item name / description" type="text"><br>
                             <span class="small_label">Item name / description
                                 <span class="required_star redLabel" redLabel="required_star"> Required *  </span>
                             </span>
                         </td>
+                        <td class="item_remark" rowspan="2" id="item_remark_3">
+                            <textarea class="item_note" id="item_note_3" name="item_note" placeholder="Additional notes" rows="4"></textarea>
+                            <span class="small_label">Additional notes</span>
+                        </td>
                     <tr>
                         <td class="avl amt" id="avl_amt_field_3">
                             <input class="available amount" id="avl_amt_3" name="avl_amt"
-                                   placeholder="Currently available amount" type="text">
+                                   placeholder="Currently available amount" type="text"><br>
                             <span class="small_label">Currently available amount (optional)</span>
                         </td>
                         <td class="req amt" id="req_amt_field_3">
                             <input class="required amount" id="req_amt_3" name="avail" placeholder="Required amount"
-                                   type="text">
+                                   type="text"><br>
                             <span class="small_label">Required amount
                                 <span class="required_star redLabel" redLabel="required_star"> Required * </span>
                             </span>
@@ -258,7 +270,7 @@
                     </tr>
                     </tbody>
                 </table>
-                <div class="close_item_button" id="closeItemBtn_3"><i class="fa-solid fa-x" id="closeItemXIcon_3" style="font-size:small;color:red;"></i></div>
+                <div class="close_item_button" id="closeItemBtn_3"><i class="fa-solid fa-x" id="closeItemXIcon_3"></i></div>
             </div>
 
 

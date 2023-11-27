@@ -42,7 +42,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                     $itemData = $_POST['itemData'];
 
                     // Build the SQL query
-                    $sql = "INSERT INTO item (item_desc , current_amount, required_amount, emp_id) VALUES (?, ?, ?, ?)";
+                    $sql = "INSERT INTO item (emp_id, item_desc , current_amount, required_amount,item_remarks) VALUES (?, ?, ?, ?, ?)";
 
                     // Prepare the statement
                     $stmt = $db->prepare($sql);
@@ -54,9 +54,10 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                             $item_description = $item['item_desc'];
                             $current_amount = $item['current_amount'];
                             $required_amount = $item['required_amount'];
+                            $item_remark = $item['item_remarks'];
 
                             // Bind parameters
-                            $stmt->bind_param("siis", $item_description, $current_amount, $required_amount, $emp_id);
+                            $stmt->bind_param("ssiis", $emp_id, $item_description, $current_amount, $required_amount, $item_remark);
 
                             // Execute the prepared statement
                             if ($stmt->execute()) {

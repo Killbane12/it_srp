@@ -37,16 +37,40 @@ function directorView() {
 }
 
 
+// Submit form when "ENTER" key press
+
 $('#request_form').on('keyup keypress', function (e) {
-    let keyCode = e.keyCode || e.which;
-    if (keyCode === 13) {
-        let scrollPosition = window.scrollY;
-        formValidation(scrollPosition);
-        e.preventDefault();
-        return false;
+    let key = e.key;
+
+    if (key === 'Enter') {
+        if (e.target.tagName !== 'TEXTAREA' && e.target.id !== 'submitBtn_requestItem' && e.target.id !== 'new_item_btn') {
+            e.preventDefault();
+            // let scrollPosition = window.scrollY;
+            // formValidation(scrollPosition);
+            // alert("Enter Pressed");
+            return false;
+        }
     }
 });
 
+// document.addEventListener('focus', function (event) {
+//     if (event.target.id.startsWith('item_note_')){
+//         console.log(event.target.id);
+//     } else {
+//
+//     }
+// });
+
+
+// $('#request_form').on('keyup keypress', function (e) {
+//     let keyCode = e.keyCode || e.which;
+//     if (keyCode === 13) {
+//         let scrollPosition = window.scrollY;
+//         formValidation(scrollPosition);
+//         e.preventDefault();
+//         return false;
+//     }
+// });
 
 // Trigger addNewItemField() when 'ADD NEW ITEM' button is clicked
 document.getElementById("new_item_btn").addEventListener("click", function (event) {
@@ -58,7 +82,7 @@ document.getElementById("new_item_btn").addEventListener("click", function (even
 });
 
 
-// Trigger submitItemRequest() when 'SUBMIT' button is clicked
+// Submit the form when 'SUBMIT' button is clicked
 document.getElementById("submitBtn_requestItem").addEventListener("click", function (event) {
     event.preventDefault()
 
@@ -126,7 +150,7 @@ function formValidation(y) {
 document.addEventListener('click', function (event) {
     event.preventDefault();
 
-    console.log(event.target.id);
+    // console.log(event.target.id);
 
     if (event.target.id.startsWith('closeItemBtn_') || event.target.id.startsWith('closeItemXIcon_')) {
         // const itemFieldId = event.target.id;
@@ -204,7 +228,7 @@ function addNewItemField() {
                 "                    <tr>\n" +
                 "                        <td class=\"item_desc\" colspan=\"3\" id=\"item_desc_" + newItemIdNumber + "\">\n" +
                 "                            <input class=\"item_name\" id=\"item_name_" + newItemIdNumber + "\" name=\"item_name\"\n" +
-                "                                   placeholder=\"Item name / description\" type=\"text\">\n" +
+                "                                   placeholder=\"Item name / description\" type=\"text\"><br>\n" +
                 "                            <span class=\"small_label\">Item name / description\n" +
                 "                                <span class=\"required_star redLabel\" redLabel=\"required_star\"> Required *  </span>\n" +
                 "                            </span>\n" +
@@ -212,12 +236,12 @@ function addNewItemField() {
                 "                    <tr>\n" +
                 "                        <td class=\"avl amt\" id=\"avl_amt_field_" + newItemIdNumber + "\">\n" +
                 "                            <input class=\"available amount\" id=\"avl_amt_" + newItemIdNumber + "\" name=\"avl_amt\"\n" +
-                "                                   placeholder=\"Currently available amount\" type=\"text\">\n" +
+                "                                   placeholder=\"Currently available amount\" type=\"text\"><br>\n" +
                 "                            <span class=\"small_label\">Currently available amount (optional)</span>\n" +
                 "                        </td>\n" +
                 "                        <td class=\"req amt\" id=\"req_amt_field_" + newItemIdNumber + "\">\n" +
                 "                            <input class=\"required amount\" id=\"req_amt_" + newItemIdNumber + "\" name=\"avail\" placeholder=\"Required amount\"\n" +
-                "                                   type=\"text\">\n" +
+                "                                   type=\"text\"><br>\n" +
                 "                            <span class=\"small_label\">Required amount\n" +
                 "                                <span class=\"required_star redLabel\" redLabel=\"required_star\"> Required * </span>\n" +
                 "                            </span>\n" +
@@ -225,7 +249,7 @@ function addNewItemField() {
                 "                    </tr>\n" +
                 "                    </tbody>\n" +
                 "                </table>\n" +
-                "                <div class=\"close_item_button\" id=\"closeItemBtn_" + newItemIdNumber + "\"><i class=\"fa-solid fa-x\" id=\"closeItemXIcon_" + newItemIdNumber + "\" style=\"font-size:small;color:red;\"></i></div>\n" +
+                "                <div class=\"close_item_button\" id=\"closeItemBtn_" + newItemIdNumber + "\"><i class=\"fa-solid fa-x\" id=\"closeItemXIcon_" + newItemIdNumber + "\"></i></div>\n" +
                 "            </div>");
         newItemIdNumber += 1;
 
@@ -255,13 +279,15 @@ function submitItemRequest() {
         const nameField = document.getElementById("item_name_" + i);
         const currentAmountField = document.getElementById("avl_amt_" + i);
         const requiredAmountField = document.getElementById("req_amt_" + i);
+        const itemRemarks = document.getElementById("item_note_" + i);
 
-        if (nameField && currentAmountField && requiredAmountField) {
-            if (nameField.value !== '' && currentAmountField.value !== '' && requiredAmountField.value !== '') {
+        if (nameField && currentAmountField && requiredAmountField && itemRemarks) {
+            if (nameField.value !== '' && requiredAmountField.value !== '') {
                 const item = {
                     item_desc: nameField.value,
                     current_amount: currentAmountField.value,
-                    required_amount: requiredAmountField.value
+                    required_amount: requiredAmountField.value,
+                    item_remarks: itemRemarks.value
                 };
 
                 itemData.push(item);
@@ -281,7 +307,11 @@ function submitItemRequest() {
                 //         }
                 //     });
             }
+        } else {
+            console.log("some element does not exist")
+            break;
         }
+
     }
     $.ajax({
         type: "POST",
