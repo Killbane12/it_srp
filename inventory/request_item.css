@@ -307,8 +307,16 @@ button {
     background-color: rgba(0, 0, 0, 0);
 }
 
+.new_item_btn:focus {
+    outline: 1px solid rgba(1, 138, 1, 0.8);
+    border: 1px solid rgba(1, 138, 1, 0.8);
+    transition: 0.1s;
+    color: darkgreen;
+    background-color: rgba(1, 138, 1, 0.1);
+}
+
 .new_item_btn:hover {
-    border: 2px solid rgba(1, 138, 1, 0.8);
+    border: 1px solid rgba(1, 138, 1, 0.8);
 }
 
 .new_item_btn:active {

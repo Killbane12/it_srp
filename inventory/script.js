@@ -197,6 +197,8 @@ function updateItemFieldNumber(removedItemIdNumber) {
             document.getElementById("req_amt_"+i).id = "req_amt_"+currentId;
             document.getElementById("closeItemBtn_"+i).id = "closeItemBtn_"+currentId;
             document.getElementById("closeItemXIcon_"+i).id = "closeItemXIcon_"+currentId;
+            document.getElementById("avl_amt_field_"+i).id = "avl_amt_field_"+currentId;
+            document.getElementById("avl_amt_"+i).id = "avl_amt_"+currentId;
             currentId+=1;
         } else {
             console.log("No Item : item field "+i);
@@ -232,6 +234,10 @@ function addNewItemField() {
                 "                            <span class=\"small_label\">Item name / description\n" +
                 "                                <span class=\"required_star redLabel\" redLabel=\"required_star\"> Required *  </span>\n" +
                 "                            </span>\n" +
+                "                        </td>\n" +
+                "                        <td class=\"item_remark\" rowspan=\"2\" id=\"item_remark_" + newItemIdNumber + "\">\n" +
+                "                            <textarea tabindex=\"-1\" class=\"item_note\" id=\"item_note_" + newItemIdNumber + "\" name=\"item_note\" placeholder=\"Additional notes\" rows=\"4\"></textarea><br>\n" +
+                "                            <span class=\"small_label\">Additional notes (optional)</span>\n" +
                 "                        </td>\n" +
                 "                    <tr>\n" +
                 "                        <td class=\"avl amt\" id=\"avl_amt_field_" + newItemIdNumber + "\">\n" +

@@ -181,8 +181,8 @@
                             </span>
                         </td>
                         <td class="item_remark" rowspan="2" id="item_remark_1">
-                            <textarea class="item_note" id="item_note_1" name="item_note" placeholder="Additional notes" rows="4"></textarea><br>
-                            <span class="small_label">Additional notes</span>
+                            <textarea tabindex="-1" class="item_note" id="item_note_1" name="item_note" placeholder="Additional notes" rows="4"></textarea><br>
+                            <span class="small_label">Additional notes (optional)</span>
                         </td>
                     <tr>
                         <td class="avl amt" id="avl_amt_field_1">
@@ -216,8 +216,8 @@
                             </span>
                         </td>
                         <td class="item_remark" rowspan="2" id="item_remark_2">
-                            <textarea class="item_note" id="item_note_2" name="item_note" placeholder="Additional notes" rows="4"></textarea><br>
-                            <span class="small_label">Additional notes</span>
+                            <textarea tabindex="-1" class="item_note" id="item_note_2" name="item_note" placeholder="Additional notes" rows="4"></textarea><br>
+                            <span class="small_label">Additional notes (optional)</span>
                         </td>
                     <tr>
                         <td class="avl amt" id="avl_amt_field_2">
@@ -251,8 +251,8 @@
                             </span>
                         </td>
                         <td class="item_remark" rowspan="2" id="item_remark_3">
-                            <textarea class="item_note" id="item_note_3" name="item_note" placeholder="Additional notes" rows="4"></textarea>
-                            <span class="small_label">Additional notes</span>
+                            <textarea tabindex="-1" class="item_note" id="item_note_3" name="item_note" placeholder="Additional notes" rows="4"></textarea>
+                            <span class="small_label">Additional notes (optional)</span>
                         </td>
                     <tr>
                         <td class="avl amt" id="avl_amt_field_3">
@@ -275,8 +275,10 @@
 
 
             <div class="add_new_item" id="add_new_item">
-                <button class="new_item_btn" id="new_item_btn"><span
-                        style="font-size: 3em;padding-right: 12px;">+</span>Add new item field
+                <button tabindex="0" class="new_item_btn" id="new_item_btn">
+                    <i tabindex="-1" class="fa-solid fa-circle-plus" style="font-size: 3em;padding-right: 12px;"></i>
+<!--                    <i class="fa-solid fa-circle-plus"></i>-->
+                    <span tabindex="-1">Add new item field</span>
                 </button>
             </div>
         </div>
