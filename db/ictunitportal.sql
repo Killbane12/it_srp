@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Nov 23, 2023 at 11:40 AM
+-- Generation Time: Dec 07, 2023 at 04:53 AM
 -- Server version: 10.4.28-MariaDB
 -- PHP Version: 8.2.4
 
@@ -54,10 +54,11 @@ INSERT INTO `employee` (`emp_id`, `name_initials`, `emp_designation`, `emp_divis
 
 CREATE TABLE `item` (
   `request_item_id` int(11) NOT NULL,
+  `emp_id` varchar(16) NOT NULL,
   `item_desc` varchar(256) NOT NULL,
   `current_amount` int(6) NOT NULL,
   `required_amount` int(6) NOT NULL,
-  `emp_id` varchar(16) NOT NULL,
+  `item_remarks` varchar(1024) DEFAULT NULL,
   `dir_approved_amt` int(6) DEFAULT NULL,
   `store_approved_amt` int(6) DEFAULT NULL,
   `amount_released` int(6) DEFAULT NULL,
@@ -68,18 +69,18 @@ CREATE TABLE `item` (
 -- Dumping data for table `item`
 --
 
-INSERT INTO `item` (`request_item_id`, `item_desc`, `current_amount`, `required_amount`, `emp_id`, `dir_approved_amt`, `store_approved_amt`, `amount_released`, `ledger_pageNo`) VALUES
-(2, 'asdf', 123, 5, 'EMP005', NULL, NULL, NULL, NULL),
-(47, 'PC', 3, 4, 'EMP006', NULL, NULL, NULL, NULL),
-(48, 'Laptop', 12, 15, 'EMP006', NULL, NULL, NULL, NULL),
-(49, 'A4 paper sets', 30, 45, 'EMP006', NULL, NULL, NULL, NULL),
-(50, 'Pencils', 22, 25, 'EMP006', NULL, NULL, NULL, NULL),
-(51, 'usb sticks', 10, 12, 'EMP006', NULL, NULL, NULL, NULL),
-(58, 'a', 1, 2, 'EMP005', NULL, NULL, NULL, NULL),
-(59, 'b', 2, 3, 'EMP005', NULL, NULL, NULL, NULL),
-(60, 'c', 3, 4, 'EMP005', NULL, NULL, NULL, NULL),
-(61, 'd', 4, 5, 'EMP005', NULL, NULL, NULL, NULL),
-(62, 'e', 5, 6, 'EMP005', NULL, NULL, NULL, NULL);
+INSERT INTO `item` (`request_item_id`, `emp_id`, `item_desc`, `current_amount`, `required_amount`, `item_remarks`, `dir_approved_amt`, `store_approved_amt`, `amount_released`, `ledger_pageNo`) VALUES
+(2, 'EMP005', 'asdf', 123, 5, NULL, NULL, NULL, NULL, NULL),
+(47, 'EMP006', 'PC', 3, 4, NULL, NULL, NULL, NULL, NULL),
+(48, 'EMP006', 'Laptop', 12, 15, NULL, NULL, NULL, NULL, NULL),
+(49, 'EMP006', 'A4 paper sets', 30, 45, NULL, NULL, NULL, NULL, NULL),
+(50, 'EMP006', 'Pencils', 22, 25, NULL, NULL, NULL, NULL, NULL),
+(51, 'EMP006', 'usb sticks', 10, 12, NULL, NULL, NULL, NULL, NULL),
+(58, 'EMP005', 'a', 1, 2, NULL, NULL, NULL, NULL, NULL),
+(59, 'EMP005', 'b', 2, 3, NULL, NULL, NULL, NULL, NULL),
+(60, 'EMP005', 'c', 3, 4, NULL, NULL, NULL, NULL, NULL),
+(61, 'EMP005', 'd', 4, 5, NULL, NULL, NULL, NULL, NULL),
+(62, 'EMP005', 'e', 5, 6, NULL, NULL, NULL, NULL, NULL);
 
 -- --------------------------------------------------------
 
@@ -243,7 +244,7 @@ ALTER TABLE `user`
 -- AUTO_INCREMENT for table `item`
 --
 ALTER TABLE `item`
-  MODIFY `request_item_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=63;
+  MODIFY `request_item_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=64;
 
 --
 -- AUTO_INCREMENT for table `repair`
