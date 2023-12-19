@@ -197,8 +197,8 @@ function updateItemFieldNumber(removedItemIdNumber) {
             document.getElementById("req_amt_"+i).id = "req_amt_"+currentId;
             document.getElementById("closeItemBtn_"+i).id = "closeItemBtn_"+currentId;
             document.getElementById("closeItemXIcon_"+i).id = "closeItemXIcon_"+currentId;
-            document.getElementById("avl_amt_field_"+i).id = "avl_amt_field_"+currentId;
-            document.getElementById("avl_amt_"+i).id = "avl_amt_"+currentId;
+            document.getElementById("item_remark_" + i).id = "item_remark_" + currentId;
+            document.getElementById("item_note_" + i).id = "item_note_" + currentId;
             currentId+=1;
         } else {
             console.log("No Item : item field "+i);
