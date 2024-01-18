@@ -41,7 +41,7 @@ if (isset($_POST['formData'])) {
     $response = array();
 
     if ($tableSource == 'repair') {
-        $checkRepairEntry = "SELECT record_id FROM repair WHERE emp_id = ? AND device_type = ? AND serial_no = ? AND issue = ? AND date = ?";
+        $checkRepairEntry = "SELECT repair.request_id FROM repair WHERE emp_id = ? AND device_type = ? AND serial_no = ? AND issue = ? AND date = ?";
         $checkStmt = mysqli_prepare($con, $checkRepairEntry);
         mysqli_stmt_bind_param($checkStmt, 'sssss', $empID, $deviceType, $serialNo, $issueTrimmed, $date);
         mysqli_stmt_execute($checkStmt);
@@ -49,6 +49,9 @@ if (isset($_POST['formData'])) {
 
         if (mysqli_stmt_num_rows($checkStmt) > 0) {
             $response['success'] = false;
+            mysqli_stmt_bind_result($checkStmt, $originalRequestId);
+            mysqli_stmt_fetch($checkStmt);
+
         } else {
             do {
                 // Generate a random 4-digit number with a '0' at the front and Construct the request ID
@@ -120,6 +123,7 @@ if (isset($_POST['formData'])) {
 //        echo json_encode($response);
     } else {
         $response['success'] = false;
+        $response['requestID'] = $originalRequestId;
 //        $response = array('success' => false);
 //        echo json_encode($response);
     }

@@ -79,7 +79,9 @@ function insertData(empId, empName, empDesignation, empDiv, deviceType, deviceSe
             if (data.success) {
                 Swal.fire({
                     title: "Request submitted!",
-                    html: "Use below request ID to view progress.<br>Request ID: <b>" + data.requestID + "</b>",
+                    html: "Use below request ID to view progress.<br>" +
+                        "<span style='font-size: small'>(Please keep the request ID in a safe place)</span><br>" +
+                        "Request ID: <b>" + data.requestID + "</b>",
                     icon: "success",
                     confirmButtonText: "Ok",
                     backdrop: 'rgba(0,0,0,0.6)'
@@ -91,7 +93,9 @@ function insertData(empId, empName, empDesignation, empDiv, deviceType, deviceSe
                 Swal.fire({
                     title: "Duplicate Entry",
                     text: "This request has already been submitted.",
-                    html: "Use below request ID to view progress.<br>Request ID: <b>" + data.requestID + "</b>",
+                    html: "Use below request ID to view progress.<br>" +
+                        "<span style='font-size: small'>(Please keep the request ID in a safe place)</span><br>" +
+                        "Request ID: <b>" + data.requestID + "</b>",
                     icon: "error",
                     confirmButtonText: "Ok",
                     backdrop: 'rgba(0,0,0,0.6)'
