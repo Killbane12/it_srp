@@ -316,7 +316,7 @@ button {
 }
 
 .new_item_btn:hover {
-    border: 1px solid rgba(1, 138, 1, 0.8);
+    border: 2px solid rgba(1, 138, 1, 0);
 }
 
 .new_item_btn:active {
