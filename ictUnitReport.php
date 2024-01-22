@@ -275,14 +275,14 @@ if (!isset($_SESSION['role']) || $_SESSION['role'] !== 'admin') {
                 title: 'Update ' + tableSource + ' Details',
                 html: '<label for="updateDropdown">Select the ' + tableSource + ' status : </label>' +
                     '<br>' +
-                    '<select id="updateDropdown" style="margin-bottom: 15px;">' +
+                    '<select id="updateDropdown" style="margin-bottom: 15px; width: 250px; height: 35px; border-radius: 7px; padding: 5px;">' +
                     '   <option value="2" selected>' + capitalTableSource + ' started</option>' +
                     '   <option value="1">' + capitalTableSource + ' complete</option>' +
-                    '   <option value="9">' + capitalTableSource + ' failed</option>' +
+                    '   <option value="9">' + capitalTableSource + ' sent to outsource</option>' +
                     '   <option value="0">Decline ' + tableSource + '</option>' +
                     '</select>' +
                     '<label for="updateTextField" style="display: block; text-align: center;">' + capitalTableSource + ' Remarks</label>' +
-                    '<input id="updateTextField" style="width: 250px; height: 35px; border-radius: 7px; padding: 5px;" type="text" placeholder="Enter remarks">',
+                    '<textarea id="updateTextField" style="width: 350px; height: 70px; resize: none; border-radius: 7px; padding: 5px;" type="text" placeholder="Enter remarks"></textarea>',
                 icon: "info",
                 showCancelButton: true,
                 confirmButtonColor: "#08a800bf",

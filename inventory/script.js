@@ -170,7 +170,7 @@ document.addEventListener('click', function (event) {
     }
 
 
-    // removingElement.parentNode.removeChild(removingElement);
+    // removingElement.parentNode.removeChild(removingElement);0
 
     // let scrollPosition = window.scrollY;
     // window.scrollTo({top: scrollPosition-50, behavior: 'smooth'})

@@ -118,6 +118,22 @@ function updateStepProgress(data) {
 
 
         //Step 2 logic
+
+        /* Clean up changes made in 4th step.
+        * Bugfix for when checking progress for multiple requests that in different states
+        */
+        document.getElementById("repStatusItem").removeAttribute('onclick');
+        document.getElementById("repStatusItem").style.cursor = "default";
+        document.getElementById("rep_status_step").style.cursor = "default";
+
+        // set text color of the previously completed steps (to highlight the one)
+        if (data.approval_div_dir !== 1){
+            req_sub_text.style.color = completedStepsColor;
+        } else {
+            req_sub_text.style.color = completedStepsColor;
+            div_dir_text.style.color = completedStepsColor;
+        }
+
         if (data.request_id === null) {
             // if the request_id does not exist, 'disable' this and every next step from here (this can be optimized further) [unneeded check]
 
@@ -145,8 +161,11 @@ function updateStepProgress(data) {
                 '<span style="font-size: small">(' + emp_division + ' division)</span>' +
                 '<span style="font-size: small">Approved on:</span> <span>' + divDirAprvDate + '</span>';
 
+            // update color of current active step descriptions
+            div_dir_text.style.color = "black";
+
             // set text color of the previously completed steps (to highlight the one)
-            req_sub_text.style.color = completedStepsColor;
+            // req_sub_text.style.color = completedStepsColor;
 
         } else if (data.approval_div_dir === 0) {   // if current step value = declined
 
@@ -159,8 +178,8 @@ function updateStepProgress(data) {
                 '<span style="font-size: small">(' + emp_division + ' division)</span>' +
                 '<span style="font-size: small">Declined on:</span> <span>' + divDirAprvDate + '</span>';
 
-            // set text color of the previously completed steps (to highlight the one)
-            req_sub_text.style.color = completedStepsColor;
+            // update color of current active step descriptions
+            div_dir_text.style.color = "black";
 
         } else if (data.approval_div_dir === null && data.request_id != null) {
             // when if this step does not have any value yet but the previous step does
@@ -172,8 +191,11 @@ function updateStepProgress(data) {
             // Set description of the step
             div_dir_text.innerHTML = '<b>Waiting for director\'s approval</b><span style="font-size: small">(' + emp_division + ' division)</span>';
 
+            // update color of current active step descriptions
+            div_dir_text.style.color = "black";
+
             // set text color of the previously completed steps (to highlight the one)
-            req_sub_text.style.color = completedStepsColor;
+            // req_sub_text.style.color = completedStepsColor;
 
         } else {    //this means this step has not yet started
             // Set the class
@@ -186,6 +208,25 @@ function updateStepProgress(data) {
 
 
         //Step 3 logic
+
+        /* Clean up changes made in 4th step.
+        * Bugfix for when checking progress for multiple requests that in different states
+        */
+        document.getElementById("repStatusItem").removeAttribute('onclick');
+        document.getElementById("repStatusItem").style.cursor = "default";
+        document.getElementById("rep_status_step").style.cursor = "default";
+
+        // set text color of the previously completed steps (to highlight the one)
+        if (data.approval_ict_dir !== 1){
+            req_sub_text.style.color = completedStepsColor;
+            div_dir_text.style.color = completedStepsColor;
+            ict_dir_text.style.color = "black";
+        } else {
+            req_sub_text.style.color = completedStepsColor;
+            div_dir_text.style.color = completedStepsColor;
+            ict_dir_text.style.color = completedStepsColor;
+        }
+
         if (data.approval_div_dir === 0 || data.request_id === null) {
             //if any of previous two steps resulted in denial of service, 'disable' this and every next step from here (this can be optimized further)
             document.getElementById("ict_dir_step").className = "nav-link not-started";
@@ -193,7 +234,7 @@ function updateStepProgress(data) {
             ict_dir_text.innerHTML = 'Director\'s Approval<span style="font-size: small">(ICT)</span>';
 
             // change color of 'disabled' step descriptions
-            ict_dir_text.style.color = disabledStepColor;
+            // ict_dir_text.style.color = disabledStepColor;
             rep_status_text.style.color = disabledStepColor;
             finish_text.style.color = disabledStepColor;
 
@@ -204,8 +245,11 @@ function updateStepProgress(data) {
                 '<span style="font-size: small">(ICT)</span>' +
                 '<span style="font-size: small">Approved on:</span> <span>' + ictDirAprvDate + '</span>';
 
+            // update color of current active step descriptions
+            ict_dir_text.style.color = "black";
+
             // set text color of the previously completed steps (to highlight the one)
-            div_dir_text.style.color = completedStepsColor;
+            // div_dir_text.style.color = completedStepsColor;
 
         } else if (data.approval_ict_dir === 0) {   // if current step value = declined
             document.getElementById("ict_dir_step").className = "nav-link declined";
@@ -214,8 +258,11 @@ function updateStepProgress(data) {
                 '<span style="font-size: small">(ICT)</span>' +
                 '<span style="font-size: small">Declined on:</span> <span>' + divDirAprvDate + '</span>';
 
+            // update color of current active step descriptions
+            ict_dir_text.style.color = "black";
+
             // set text color of the previously completed steps (to highlight the one)
-            div_dir_text.style.color = completedStepsColor;
+            // div_dir_text.style.color = completedStepsColor;
 
         } else if (data.approval_ict_dir === null && data.approval_div_dir != null) {
             // when if this step does not have any value yet but the previous step does
@@ -223,25 +270,42 @@ function updateStepProgress(data) {
             ict_dir_icon.innerHTML = '<img src="img/' + processingImg + '">';
             ict_dir_text.innerHTML = '<b>Waiting for director\'s approval</b><span style="font-size: small">(ICT)</span>';
 
+            // update color of current active step descriptions
+            ict_dir_text.style.color = "black";
+
             // set text color of the previously completed steps (to highlight the one)
-            div_dir_text.style.color = completedStepsColor;
+            // div_dir_text.style.color = completedStepsColor;
 
         } else {    //this means this step has not yet started
             document.getElementById("ict_dir_step").className = "nav-link not-started";
             ict_dir_icon.innerHTML = '<img src="img/' + PendingImg + '">';
             ict_dir_text.innerHTML = 'Director\'s Approval<span style="font-size: small">(ICT)</span>';
+
         }
 
 
         //Step 4 logic
+
+        // set text color of the previously completed steps (to highlight the one)
+        if (data.status !== 1){
+            req_sub_text.style.color = completedStepsColor;
+            div_dir_text.style.color = completedStepsColor;
+            ict_dir_text.style.color = completedStepsColor;
+        } else {
+            req_sub_text.style.color = completedStepsColor;
+            div_dir_text.style.color = completedStepsColor;
+            ict_dir_text.style.color = completedStepsColor;
+            rep_status_text.style.color = completedStepsColor;
+        }
+
         if (data.approval_ict_dir === 0 || data.approval_div_dir === 0 || data.request_id === null) {
             //if any of previous 3 steps resulted in denial of service, 'disable' this and every next step from here (this can be optimized further)
             document.getElementById("rep_status_step").className = "nav-link not-started";
-            rep_status_icon.innerHTML = '<img class="item_image clickable" src="img/' + prevStepDeclinedImg + '">';
+            rep_status_icon.innerHTML = '<img class="item_image" src="img/' + prevStepDeclinedImg + '">';
+            rep_status_text.innerHTML = 'ICT Unit';
 
             // change color of 'disabled' step descriptions
-            rep_status_text.innerHTML = 'ICT Unit';
-            rep_status_text.style.color = disabledStepColor;
+            // rep_status_text.style.color = disabledStepColor;
             finish_text.style.color = disabledStepColor;
 
             // Hide 'Click Here' banner (which shows remarks) in unneeded states of this step
@@ -252,11 +316,18 @@ function updateStepProgress(data) {
             rep_status_icon.innerHTML = '<img class="item_image clickable" src="img/' + completeImg + '">';
             rep_status_text.innerHTML = '<b>Repair Complete</b>' +
                 '<span style="font-size: small">Completed on:</span> <span>' + dateCompleted + '</span>';
-            ict_dir_text.style.color = completedStepsColor;
+
+            // set text color of the previously completed steps (to highlight the one)
+            // ict_dir_text.style.color = completedStepsColor;
+
+            // update color of current active step descriptions
+            rep_status_text.style.color = "black";
 
             // Display remarks
             document.getElementById("clickHereBanner").style.display = "flex";
             document.getElementById("clickHereBanner").style.marginTop = "-172px";
+            document.getElementById("rep_status_step").style.cursor = "pointer";
+            document.getElementById("repStatusItem").style.cursor = "pointer";
             document.getElementById("repStatusItem").setAttribute('onclick', 'viewRemarks(\'' + remarks + '\',\'' + tableSource + '\')');    // adding the onclick attribute to this step item only when request status = completed
 
         } else if (data.status === 0) {    // if current step value = declined (status = 0)
@@ -265,25 +336,37 @@ function updateStepProgress(data) {
             rep_status_icon.innerHTML = '<img class="item_image clickable" src="img/' + svcRepDeclinedImg + '">';
             rep_status_text.innerHTML = '<b>' + tableSource + ' has be declined by the ICT unit</b>';
 
+            // update color of current active step descriptions
+            rep_status_text.style.color = "black";
+
             // Display remarks
             document.getElementById("clickHereBanner").style.display = "flex";
             document.getElementById("clickHereBanner").style.marginTop = "-172px";
+            document.getElementById("rep_status_step").style.cursor = "pointer";
+            document.getElementById("repStatusItem").style.cursor = "pointer";
             document.getElementById("repStatusItem").setAttribute('onclick', 'viewRemarks(\'' + remarks + '\',\'' + tableSource + '\')');    // adding the onclick attribute to this step item only when request status = declined
 
-            ict_dir_text.style.color = completedStepsColor;
+            // set text color of the previously completed steps (to highlight the one)
+            // ict_dir_text.style.color = completedStepsColor;
 
-        } else if (data.status === 9) {    // if current step value = failed (status = 9)
+        } else if (data.status === 9) {    // if current step value = outsources (status = 9)
             // Update the class and text for this step
             document.getElementById("rep_status_step").className = "nav-link declined";
             rep_status_icon.innerHTML = '<img class="item_image clickable" src="img/' + svcRepFailedImg + '">';
             rep_status_text.innerHTML = '<b>Unable to perform the required ' + tableSource + '</b>';
 
+            // update color of current active step descriptions
+            rep_status_text.style.color = "black";
+
             // Display remarks
             document.getElementById("clickHereBanner").style.display = "flex";
             document.getElementById("clickHereBanner").style.marginTop = "-154px";
+            document.getElementById("rep_status_step").style.cursor = "pointer";
+            document.getElementById("repStatusItem").style.cursor = "pointer";
             document.getElementById("repStatusItem").setAttribute('onclick', 'viewRemarks(\'' + remarks + '\',\'' + tableSource + '\')');    // adding the onclick attribute to this step item only when request status = failed
 
-            ict_dir_text.style.color = completedStepsColor;
+            // set text color of the previously completed steps (to highlight the one)
+            // ict_dir_text.style.color = completedStepsColor;
 
         } else if (data.status != null) {    // if the request is in progress (status = 2-7)
             document.getElementById("rep_status_step").className = "nav-link working";
@@ -295,32 +378,53 @@ function updateStepProgress(data) {
             rep_status_text.innerHTML = '<b>' + tableSource + ' in Progress</b>' +
                 '<span style="font-size: small"></span> <span></span>';
 
+            // update color of current active step descriptions
+            rep_status_text.style.color = "black";
+
             // Display remarks only if there is remarks
             if (remarks !== null || remarks !== '') {
                 document.getElementById("clickHereBanner").style.display = "flex";
                 document.getElementById("clickHereBanner").style.marginTop = "-132px";
+                document.getElementById("rep_status_step").style.cursor = "pointer";
+                document.getElementById("repStatusItem").style.cursor = "pointer";
                 document.getElementById("repStatusItem").setAttribute('onclick', 'viewRemarks(\'' + remarks + '\',\'' + tableSource + '\')');    // adding the onclick attribute to this step item only when request status = failed
             }
 
-            ict_dir_text.style.color = completedStepsColor;
+            // set text color of the previously completed steps (to highlight the one)
+            // ict_dir_text.style.color = completedStepsColor;
 
             // // Hide 'Click Here' banner (which shows remarks) in unneeded states of this step
             // document.getElementById("clickHereBanner").style.display = "none";
 
         } else if (data.status === null && data.approval_ict_dir != null) {
-            // when if this step does not have any value yet but the previous step does
+            // when if this step does not have any value yet, but the previous step does
             document.getElementById("rep_status_step").className = "nav-link processing";
-            rep_status_icon.innerHTML = '<img class="item_image clickable" src="img/' + processingImg + '">';
-            rep_status_text.innerHTML = '</b>The ' + tableSource + 'is yet to be addressed by the ICT Unit</b>';
-            ict_dir_text.style.color = completedStepsColor;
+            rep_status_icon.innerHTML = '<img class="item_image" src="img/' + processingImg + '">';
+            rep_status_text.innerHTML = '</b>The ' + tableSource + ' is yet to be addressed by the ICT Unit</b>';
+
+            // set text color of the previously completed steps (to highlight the one)
+            // ict_dir_text.style.color = completedStepsColor;
+
+            // update color of current active step descriptions
+            rep_status_text.style.color = "black";
+
+            // Clean up changes made in previous IF cases.
+            document.getElementById("repStatusItem").removeAttribute('onclick');
+            document.getElementById("repStatusItem").style.cursor = "default";
+            document.getElementById("rep_status_step").style.cursor = "default";
 
             // Hide 'Click Here' banner (which shows remarks) in unneeded states of this step
             document.getElementById("clickHereBanner").style.display = "none";
 
         } else {    //this means this step has not yet started
             document.getElementById("rep_status_step").className = "nav-link not-started";
-            rep_status_icon.innerHTML = '<img class="item_image clickable" src="img/' + PendingImg + '">';
+            rep_status_icon.innerHTML = '<img class="item_image" src="img/' + PendingImg + '">';
             rep_status_text.innerHTML = 'ICT Unit';
+
+            // Clean up changes made in previous IF cases.
+            document.getElementById("repStatusItem").removeAttribute('onclick');
+            document.getElementById("repStatusItem").style.cursor = "default";
+            document.getElementById("rep_status_step").style.cursor = "default";
 
             // Hide 'Click Here' banner (which shows remarks) in unneeded states of this step
             document.getElementById("clickHereBanner").style.display = "none";
@@ -328,6 +432,15 @@ function updateStepProgress(data) {
 
 
         //Step 5 logic
+
+        // set text color of the previously completed steps (to highlight the one)
+        if (data.is_finished !== 1){
+            req_sub_text.style.color = completedStepsColor;
+            div_dir_text.style.color = completedStepsColor;
+            ict_dir_text.style.color = completedStepsColor;
+            rep_status_text.style.color = completedStepsColor;
+        }
+
         if (data.status === 0 || data.status === 9 || data.approval_ict_dir === 0 || data.approval_div_dir === 0 || data.request_id === null) {
             //if any of previous four steps resulted in denial of service, 'disable' this and every next step from here (this can be optimized further)
             document.getElementById("finish_step").className = "nav-link not-started";
@@ -343,20 +456,37 @@ function updateStepProgress(data) {
             } else {
                 finish_text.innerHTML = '<b>The requested service has been successfully provided</b>';
             }
-            rep_status_text.style.color = completedStepsColor;
+
+            // update color of current active step descriptions
+            finish_text.style.color = "black";
+
+            // set text color of the previously completed steps (to highlight the one)
+            // rep_status_text.style.color = completedStepsColor;
 
         } else if (data.is_finished === 0) {   // if current step value = failed/error
             document.getElementById("finish_step").className = "nav-link declined";
             finish_icon.innerHTML = '<img src="img/' + declineImg + '">';
             finish_text.innerHTML = '<b>Finalizing failed</b>';
-            rep_status_text.style.color = completedStepsColor;
+
+            // set text color of the previously completed steps (to highlight the one)
+            // rep_status_text.style.color = completedStepsColor;
+
+            // update color of current active step descriptions
+            finish_text.style.color = "black";
+
 
         } else if (data.is_finished === null && data.status === 1) {
             // when if this step does not have any value yet but the previous step does
             document.getElementById("finish_step").className = "nav-link processing";
             finish_icon.innerHTML = '<img src="img/' + processingImg + '">';
             finish_text.innerHTML = '<b>Finalizing...</b>Please wait';
-            rep_status_text.style.color = completedStepsColor;
+
+            // set text color of the previously completed steps (to highlight the one)
+            // rep_status_text.style.color = completedStepsColor;
+
+            // update color of current active step descriptions
+            finish_text.style.color = "black";
+
 
         } else {    //this means this step has not yet started (probably won't be used in this step)
             document.getElementById("finish_step").className = "nav-link not-started";

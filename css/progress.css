@@ -202,6 +202,7 @@ li.nav-item {
     text-align: center;
     text-align-last: unset;
     border-radius: 50%;
+    cursor: default;
 }
 
 .abc {

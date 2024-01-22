@@ -15,11 +15,11 @@ $conn = new mysqli($servername, $username, $password, $dbname);
 if ($conn->connect_error) {
     die("Connection failed: " . $conn->connect_error);
 }
+
 // Get username and password from the form
 $username = $_POST['username'];
 $password = $_POST['password'];
 
-// Use prepared statement to prevent SQL injection
 $sql = "SELECT * FROM user WHERE username = ? AND password = ?";
 $stmt = $conn->prepare($sql);
 $stmt->bind_param("ss", $username, $password);
