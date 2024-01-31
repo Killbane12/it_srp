@@ -39,6 +39,8 @@ if ($result->num_rows == 1) {
             header("Location: ../dirReportDivisional.php");
         } else {
             header("Location: ../dirReportICT.php");
+            $_SESSION['name'] = $row['name'];
+            $_SESSION['user_id'] = $row['user_id'];
         }
     } else {
         echo "Invalid role!";

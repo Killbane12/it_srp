@@ -1,7 +1,8 @@
 <?php
 // Start a session
 session_start();
-$division = $_SESSION['division'];
+$name = $_SESSION['name'];
+$user_id = $_SESSION['user_id'];
 // Check if the user is logged in as a director
 if (!isset($_SESSION['role']) || $_SESSION['role'] !== 'director') {
     // Redirect to the login page
@@ -39,7 +40,7 @@ if (!isset($_SESSION['role']) || $_SESSION['role'] !== 'director') {
 <body>
 
 <div class="titleBox">
-    <h1 class="title">ICT Director's Report</h1><br><span class="title_division" id="titleDivision">dummy div</span>
+    <h1 class="title">Computer Repair Requests</h1><br><span class="title_division" id="titleDivision">dummy div</span>
 </div>
 
 <div class="logout_btn" onclick="window.location.href='php/logout.php';">
@@ -62,9 +63,34 @@ if (!isset($_SESSION['role']) || $_SESSION['role'] !== 'director') {
 
 </div>
 
-<!--<button class="learn-more">Print</button>-->
+<div id="showHistoryBtn" class="history_button" onclick="showHistoryTable()"><span>Show Approval History</span></div>
+
+<div class="report_table history_table" id="history_report_table">
+    <table id="history-table">
+        <thead>
+        <tr>
+            <th style="width:5%;text-align: center;">No.</th>
+            <th style="width:35%">Service / Issue</th>
+            <th style="width:15%;text-align:center">Date</th>
+            <th style="width:15%">Requested by</th>
+            <th style="width:fit-content;text-align:center">Approval</th>
+        </tr>
+        </thead>
+        <tbody></tbody>
+    </table>
+
+</div>
+
+<div class="footer"></div>
+
+</body>
+</html>
+
 <script>
-    document.getElementById("titleDivision").textContent = "(" + '<?php echo $division;?>' + " Division)";
+    let showHistoryBtnClickedCount = 0;    // To determine the show/hide state of the history button
+    let directorName = '<?php echo $name;?>';
+    let userID = '<?php echo $user_id;?>';
+    document.getElementById("titleDivision").textContent = "(" + directorName + ")";
 
     function updateTable() {
         $.ajax({
@@ -74,28 +100,75 @@ if (!isset($_SESSION['role']) || $_SESSION['role'] !== 'director') {
             success: function (data) {
                 // Clear existing table data
                 $('#data-table tbody').empty();
+                $('#history-table tbody').empty();
 
                 // Populate the table with the new data
                 if (data.length === 0) {
                     // If there are no records, display a message in the table body
                     $('#data-table tbody').append('<tr><td colspan="5" class="empty_table">No records available</td></tr>');
+                    $('#history-table tbody').append('<tr><td colspan="5" class="empty_table">No records available</td></tr>');
                 } else {
+                    // If there are records available, but no approved records, then show a msg in the 'History' table
+                    let count = 0;
+                    let approvalBgClr;
+
+                    data.forEach(function (item) {
+                        if (item.approval_ict_dir !== null) {
+                            count += 1;
+                        }
+                        if (count === 0) {
+                            $('#history-table tbody').replaceWith('<tr><td colspan="5" class="empty_table">No records available</td></tr>');
+                        }
+                    });
+
                     // Populate the table with the new data
                     data.forEach(function (item, index) {
                         const tableSource = item.table_source; // Assuming there's a field named table_source in data
 
-                        $("#data-table tbody").append(`
-                        <tr>
-                            <td style="text-align: center;">${index + 1}</td>
-                            <td width=30%>${item.service_issue}</td>
-                            <td class="report_column_align">${item.date}</td>
-                            <td style="vertical-align: middle;">${item.name_initials} <br> <p><b>Division: </b>${item.emp_division}</p></td>
-                            <td class=approval_column>
-                                <button class="approval_option approve" data-record-id="${item.record_id}" onclick="approveOrDecline(this, 'approve', '${tableSource}')">Approve</button>
-                                <button class="approval_option decline" data-record-id="${item.record_id}" onclick="approveOrDecline(this, 'decline', '${tableSource}')">Decline</button>
-                            </td>
-                        </tr>
-                    `);
+                        if (item.approval_div_dir === 1 && item.approval_ict_dir === null) {
+                            $("#data-table tbody").append(`
+                            <tr>
+                                <td style="text-align: center;">${index + 1}</td>
+                                <td width=30%>${item.service_issue}</td>
+                                <td class="report_column_align">${item.date}</td>
+                                <td style="vertical-align: middle;">${item.name_initials} <br> <p><b>Division: </b>${item.emp_division}</p></td>
+                                <td class=approval_column>
+                                    <button class="approval_option approve" data-record-id="${item.record_id}" onclick="approveOrDecline(this, 'approve', '${tableSource}',${userID})">Approve</button>
+                                    <button class="approval_option decline" data-record-id="${item.record_id}" onclick="approveOrDecline(this, 'decline', '${tableSource}',${userID})">Decline</button>
+                                </td>
+                            </tr>
+                            `);
+                        }
+
+                        if (item.approval_div_dir === 1 && item.approval_ict_dir === 1) {
+                            approvalBgClr = "rgba(8,168,0,0.05)";
+                            $("#history-table tbody").append(`
+                            <tr>
+                                <td style="text-align: center;">${index + 1}</td>
+                                <td width=30%>${item.service_issue}</td>
+                                <td class="report_column_align">${item.date}</td>
+                                <td style="vertical-align: middle;">${item.name_initials} <br> <p><b>Division: </b>${item.emp_division}</p></td>
+                                <td class=approval_column style="background-color: ${approvalBgClr}">
+                                    <span class="approval_option approve"><b>Approved</b></span>
+                                </td>
+                            </tr>
+                            `);
+                        }
+
+                        if (item.approval_div_dir === 1 && item.approval_ict_dir === 0) {
+                            approvalBgClr = "rgba(255,0,0,0.03)";
+                            $("#history-table tbody").append(`
+                            <tr>
+                                <td style="text-align: center;">${index + 1}</td>
+                                <td width=30%>${item.service_issue}</td>
+                                <td class="report_column_align">${item.date}</td>
+                                <td style="vertical-align: middle;">${item.name_initials} <br> <p><b>Division: </b>${item.emp_division}</p></td>
+                                <td class=approval_column style="background-color: ${approvalBgClr}">
+                                    <span class="approval_option approve"><b>Declined</b></span>
+                                </td>
+                            </tr>
+                            `);
+                        }
                     });
                 }
             },
@@ -105,9 +178,11 @@ if (!isset($_SESSION['role']) || $_SESSION['role'] !== 'director') {
         });
     }
 
+
     updateTable();
 
-    function approveOrDecline(button, action, tableSource) {
+
+    function approveOrDecline(button, action, tableSource, userID) {
         let recordId = button.getAttribute("data-record-id");
         let confirmationText = action === "approve" ? "Approve!" : "Decline!";
 
@@ -129,6 +204,7 @@ if (!isset($_SESSION['role']) || $_SESSION['role'] !== 'director') {
                         record_id: recordId,
                         action: action, // Pass the action (approve or decline)
                         table_source: tableSource, // Pass the table source (repair or service)
+                        user_id: userID, // Pass the director's ID
                     },
                     success: function (response) {
                         if (response === "success") {
@@ -146,9 +222,16 @@ if (!isset($_SESSION['role']) || $_SESSION['role'] !== 'director') {
             }
         });
     }
-</script>
 
-<div class="footer">
-</div>
-</body>
-</html>
+    // Display the History table when the "Show History" button clicked
+    function showHistoryTable() {
+        showHistoryBtnClickedCount += 1;
+        if (showHistoryBtnClickedCount % 2 === 1) {
+            document.getElementById("history_report_table").style.display = "flex";
+        } else {
+            document.getElementById("history_report_table").style.display = "none";
+        }
+
+    }
+
+</script>

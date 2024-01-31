@@ -15,7 +15,7 @@ if (isset($_SESSION['role']) && $_SESSION['role'] === 'director' && isset($_SESS
                 WHEN repair.device_type IS NOT NULL 
                 AND repair.serial_no IS NOT NULL 
                 THEN CONCAT(
-                    repair.issue, '<br/><p><b>Device type:- </b>',
+                    repair.issue, '<br/><br/><p><b>Device type:- </b>',
                     repair.device_type, '<br/><b>Serial no:- </b>', 
                     repair.serial_no,'</p>'
                 )

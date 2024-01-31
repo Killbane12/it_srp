@@ -7,26 +7,26 @@
     <meta charset="UTF-8">
     <meta content="width=device-width, initial-scale=1.0" name="viewport">
 
-    <link href="css/libraries/bootstrap.css" rel="stylesheet">
-    <script src="js/libraries/bootstrap.bundle.js"></script>
+    <link href="../css/libraries/bootstrap.css" rel="stylesheet">
+    <script src="../js/libraries/bootstrap.bundle.js"></script>
 
-    <link href="css/font-family.css" rel="stylesheet"/>
-    <link href="css/headerSection.css" rel="stylesheet"/>
-    <link href="css/progress.css" rel="stylesheet"/>
-    <link href="css/libraries/sweetalert2.css" rel="stylesheet">
+    <link href="../css/font-family.css" rel="stylesheet"/>
+    <link href="../css/headerSection.css" rel="stylesheet"/>
+    <link href="../css/progress.css" rel="stylesheet"/>
+    <link href="../css/libraries/sweetalert2.css" rel="stylesheet">
 
-    <script src="js/libraries/sweetalert2.all.js"></script>
-    <script src="js/libraries/jquery-3.6.0.js"></script>
+    <script src="../js/libraries/sweetalert2.all.js"></script>
+    <script src="../js/libraries/jquery-3.6.0.js"></script>
 </head>
 
 <header>
     <div class="logoBx" onclick="window.location.href='index.html';">
-        <img alt="image" class="logo_png" src="./img/logo_placeholder.png"/>
+        <img alt="image" class="logo_png" src="../img/logo_placeholder.png"/>
         <h1 class="logo_text">IT Unit <br/> Service Request Portal</h1>
     </div>
     <div class="help_link">
-        <a href="help.html"><img alt="Help Icon" class="help-png" id="help-icon" src="img/help.png"></a>
-        <a href="help.html"><p class="help_label">Help</p></a>
+        <a href="../help.html"><img alt="Help Icon" class="help-png" id="help-icon" src="../img/help.png"></a>
+        <a href="../help.html"><p class="help_label">Help</p></a>
     </div>
 </header>
 
@@ -148,7 +148,7 @@
             <ul class="nav nav-pills">
                 <li class="nav-item">
                     <a class="nav-link completed" href="#" id="req_sub_step"></a>
-                    <a class="abc" href="#" id="req_sub_icon"><img src="img/complete.png"></a>
+                    <a class="abc" href="#" id="req_sub_icon"><img src="../img/complete.png"></a>
                     <div id="req_sub_text" class="step_description"><b>Request Submitted</b></div>
                 </li>
                 <li class="nav-item">
@@ -314,7 +314,7 @@
             //Step 2 logic
             if (data.request_id === null) {
                 document.getElementById("div_dir_step").className = "nav-link not-started";
-                div_dir_icon.innerHTML = '<img src="img/' + prevStepDeclinedImg + '">';
+                div_dir_icon.innerHTML = '<img src=' + prevStepDeclinedImg + '"../img">';
                 div_dir_text.innerHTML = 'Director\'s Approval<span style="font-size: small">(ICT)</span>';
 
                 div_dir_text.style.color = disabledStepColor;
@@ -324,7 +324,7 @@
 
             } else if (data.approval_div_dir === 1) {
                 document.getElementById("div_dir_step").className = "nav-link completed";
-                div_dir_icon.innerHTML = '<img src="img/' + completeImg + '">';
+                div_dir_icon.innerHTML = '<img src=' + completeImg + '"../img">';
                 div_dir_text.innerHTML = '<b>Approved by the Director</b>' +
                     '<span style="font-size: small">(' + emp_division + ' division)</span>' +
                     '<span style="font-size: small">Approved on:</span> <span>' + divDirAprvDate +'</span>';
@@ -332,7 +332,7 @@
 
             } else if (data.approval_div_dir === 0) {
                 document.getElementById("div_dir_step").className = "nav-link declined";
-                div_dir_icon.innerHTML = '<img src="img/' + declineImg + '">';
+                div_dir_icon.innerHTML = '<img src=' + declineImg + '"../img">';
                 div_dir_text.innerHTML = '<b>Declined by the Director</b>' +
                     '<span style="font-size: small">(' + emp_division + ' division)</span>' +
                     '<span style="font-size: small">Declined on:</span> <span>' + divDirAprvDate +'</span>';
@@ -340,13 +340,13 @@
 
             } else if (data.approval_div_dir === null && data.request_id != null) {
                 document.getElementById("div_dir_step").className = "nav-link processing";
-                div_dir_icon.innerHTML = '<img src="img/' + processingImg + '">';
+                div_dir_icon.innerHTML = '<img src=' + processingImg + '"../img">';
                 div_dir_text.innerHTML = '</b>Waiting for director\'s approval</b><span style="font-size: small">(' + emp_division + ' division)</span>';
                 req_sub_text.style.color = completedStepsColor;
 
             } else {
                 document.getElementById("div_dir_step").className = "nav-link not-started";
-                div_dir_icon.innerHTML = '<img src="img/' + PendingImg + '">';
+                div_dir_icon.innerHTML = '<img src=' + PendingImg + '"../img">';
                 div_dir_text.innerHTML = 'Director\'s Approval<span style="font-size: small">(' + emp_division + ' division)</span>';
             }
 
@@ -354,7 +354,7 @@
             //Step 3 logic
             if (data.approval_div_dir === 0 || data.request_id === null) {
                 document.getElementById("ict_dir_step").className = "nav-link not-started";
-                ict_dir_icon.innerHTML = '<img src="img/' + prevStepDeclinedImg + '">';
+                ict_dir_icon.innerHTML = '<img src=' + prevStepDeclinedImg + '"../img">';
                 ict_dir_text.innerHTML = 'Director\'s Approval<span style="font-size: small">(ICT)</span>';
 
                 ict_dir_text.style.color = disabledStepColor;
@@ -363,7 +363,7 @@
 
             } else if (data.approval_ict_dir === 1) {
                 document.getElementById("ict_dir_step").className = "nav-link completed";
-                ict_dir_icon.innerHTML = '<img src="img/' + completeImg + '">';
+                ict_dir_icon.innerHTML = '<img src=' + completeImg + '"../img">';
                 ict_dir_text.innerHTML = '<b>Approved by the Director</b>' +
                     '<span style="font-size: small">(ICT)</span>' +
                     '<span style="font-size: small">Approved on:</span> <span>' + ictDirAprvDate +'</span>';
@@ -371,7 +371,7 @@
 
             } else if (data.approval_ict_dir === 0) {
                 document.getElementById("ict_dir_step").className = "nav-link declined";
-                ict_dir_icon.innerHTML = '<img src="img/' + declineImg + '">';
+                ict_dir_icon.innerHTML = '<img src=' + declineImg + '"../img">';
                 ict_dir_text.innerHTML = '<b>Declined by the Director</b>' +
                     '<span style="font-size: small">(ICT)</span>' +
                     '<span style="font-size: small">Declined on:</span> <span>' + divDirAprvDate +'</span>';
@@ -379,13 +379,13 @@
 
             } else if (data.approval_ict_dir === null && data.approval_div_dir != null) {
                 document.getElementById("ict_dir_step").className = "nav-link processing";
-                ict_dir_icon.innerHTML = '<img src="img/' + processingImg + '">';
+                ict_dir_icon.innerHTML = '<img src=' + processingImg + '"../img">';
                 ict_dir_text.innerHTML = '<b>Waiting for director\'s approval</b><span style="font-size: small">(ICT)</span>';
                 div_dir_text.style.color = completedStepsColor;
 
             } else {
                 document.getElementById("ict_dir_step").className = "nav-link not-started";
-                ict_dir_icon.innerHTML = '<img src="img/' + PendingImg + '">';
+                ict_dir_icon.innerHTML = '<img src=' + PendingImg + '"../img">';
                 ict_dir_text.innerHTML = 'Director\'s Approval<span style="font-size: small">(ICT)</span>';
             }
 
@@ -393,7 +393,7 @@
             //Step 4 logic
             if (data.approval_ict_dir === 0 || data.approval_div_dir === 0 || data.request_id === null) {
                 document.getElementById("rep_status_step").className = "nav-link not-started";
-                rep_status_icon.innerHTML = '<img src="img/' + prevStepDeclinedImg + '">';
+                rep_status_icon.innerHTML = '<img src=' + prevStepDeclinedImg + '"../img">';
                 rep_status_text.innerHTML = 'ICT Unit';
                 rep_status_text.style.color = disabledStepColor;
                 finish_text.style.color = disabledStepColor;
@@ -403,7 +403,7 @@
 
             } else if (data.status === 1) {
                 document.getElementById("rep_status_step").className = "nav-link completed";
-                rep_status_icon.innerHTML = '<img src="img/' + completeImg + '">';
+                rep_status_icon.innerHTML = '<img src=' + completeImg + '"../img">';
                 rep_status_text.innerHTML = '<b>Repair Complete</b>' +
                     '<span style="font-size: small">Completed on:</span> <span>' + dateCompleted +'</span>';
                 ict_dir_text.style.color = completedStepsColor;
@@ -417,7 +417,7 @@
                 // Update the class and text for this step
                 document.getElementById("rep_status_step").className = "nav-link declined";
                 if (tableSource === 'Repair'){
-                    rep_status_icon.innerHTML = '<img src="img/' + svcRepFailedImg + '">';
+                    rep_status_icon.innerHTML = '<img src=' + svcRepFailedImg + '"../img">';
                     rep_status_text.innerHTML = '<b>Unable to perform the required ' + tableSource + '</b>';
 
                     document.getElementById("clickHereBanner").style.display = "flex";
@@ -425,7 +425,7 @@
                     // Display remarks
                     document.getElementById("repStatusItem").setAttribute('onclick','viewRemarks(\''+ remarks + '\',\''+tableSource + '\')');
                 } else {
-                    rep_status_icon.innerHTML = '<img src="img/' + svcRepDeclinedImg + '">';
+                    rep_status_icon.innerHTML = '<img src=' + svcRepDeclinedImg + '"../img">';
                     rep_status_text.innerHTML = '<b>' + tableSource + ' has be declined by the ICT unit</b>';
 
                     document.getElementById("clickHereBanner").style.display = "flex";
@@ -437,7 +437,7 @@
 
             } else if (data.status != null) {
                 document.getElementById("rep_status_step").className = "nav-link working";
-                rep_status_icon.innerHTML = '<img src="img/' + workingImg + '">';
+                rep_status_icon.innerHTML = '<img src=' + workingImg + '"../img">';
                 rep_status_text.innerHTML = '<b>' + tableSource + ' in Progress</b>';
                 ict_dir_text.style.color = completedStepsColor;
 
@@ -445,7 +445,7 @@
 
             } else if (data.status === null && data.approval_ict_dir != null) {
                 document.getElementById("rep_status_step").className = "nav-link processing";
-                rep_status_icon.innerHTML = '<img src="img/' + processingImg + '">';
+                rep_status_icon.innerHTML = '<img src=' + processingImg + '"../img">';
                 rep_status_text.innerHTML = '</b>The ' + tableSource + 'is yet to be addressed by the ICT Unit</b>';
                 ict_dir_text.style.color = completedStepsColor;
 
@@ -453,7 +453,7 @@
 
             } else {
                 document.getElementById("rep_status_step").className = "nav-link not-started";
-                rep_status_icon.innerHTML = '<img src="img/' + PendingImg + '">';
+                rep_status_icon.innerHTML = '<img src=' + PendingImg + '"../img">';
                 rep_status_text.innerHTML = 'ICT Unit';
 
                 document.getElementById("clickHereBanner").style.display = "none";
@@ -463,13 +463,13 @@
             //Step 5 logic
             if (data.status === 0 || data.approval_ict_dir === 0 || data.approval_div_dir === 0 || data.request_id === null) {
                 document.getElementById("finish_step").className = "nav-link not-started";
-                finish_icon.innerHTML = '<img src="img/' + prevStepDeclinedImg + '">';
+                finish_icon.innerHTML = '<img src=' + prevStepDeclinedImg + '"../img">';
                 finish_text.innerHTML = 'Request Completion';
                 finish_text.style.color = disabledStepColor;
 
             } else if (data.is_finished === 1) {
                 document.getElementById("finish_step").className = "nav-link completed last";
-                finish_icon.innerHTML = '<img src="img/' + completeImg + '">';
+                finish_icon.innerHTML = '<img src=' + completeImg + '"../img">';
                 if (tableSource === 'Repair'){
                     finish_text.innerHTML = '<b>Request Complete!<br/><span style="color:' + completedStepsColor + '">Your device is ready</span></b>';
                 } else {
@@ -479,19 +479,19 @@
 
             } else if (data.is_finished === 0) {
                 document.getElementById("finish_step").className = "nav-link declined";
-                finish_icon.innerHTML = '<img src="img/' + declineImg + '">';
+                finish_icon.innerHTML = '<img src=' + declineImg + '"../img">';
                 finish_text.innerHTML = '</b>Finalizing failed</b>';
                 rep_status_text.style.color = completedStepsColor;
 
             }else if (data.is_finished === null && data.status === 1) {
                 document.getElementById("finish_step").className = "nav-link processing";
-                finish_icon.innerHTML = '<img src="img/' + processingImg + '">';
+                finish_icon.innerHTML = '<img src=' + processingImg + '"../img">';
                 finish_text.innerHTML = '</b>Finalizing. Please wait</b>';
                 rep_status_text.style.color = completedStepsColor;
 
             } else {
                 document.getElementById("finish_step").className = "nav-link not-started";
-                finish_icon.innerHTML = '<img src="img/' + PendingImg + '">';
+                finish_icon.innerHTML = '<img src=' + PendingImg + '"../img">';
                 finish_text.innerHTML = 'Request Completion';
             }
 

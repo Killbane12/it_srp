@@ -41,7 +41,7 @@ if (!isset($_SESSION['role']) || $_SESSION['role'] !== 'director') {
 <body>
 
 <div class="titleBox">
-    <h1 class="title">Divisional Directors Report</h1><br><span class="title_division" id="titleDivision">directors-division</span>
+    <h1 class="title">Computer Repair Requests</h1><br><span class="title_division" id="titleDivision">directors-division</span>
 </div>
 
 <div class="logout_btn" onclick="window.location.href='php/logout.php';">
@@ -64,7 +64,8 @@ if (!isset($_SESSION['role']) || $_SESSION['role'] !== 'director') {
 </div>
 
 <script>
-    document.getElementById("titleDivision").textContent = "(" + '<?php echo $division;?>' + " Division)";
+    let division = '<?php echo $division;?>';
+    document.getElementById("titleDivision").textContent = "(" + division + " Division)";
 
     function updateTable() {
         $.ajax({

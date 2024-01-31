@@ -6,13 +6,15 @@
     <meta charset="UTF-8">
     <meta content="width=device-width, initial-scale=1.0" name="viewport">
 
-    <link href="css/font-family.css" rel="stylesheet"/>
-    <link href="css/request.css" rel="stylesheet">
+    <link href="../css/font-family.css" rel="stylesheet"/>
+    <link href="../css/headerSection.css" rel="stylesheet"/>
+    <link href="../css/request.css" rel="stylesheet">
 
     <!-- Include SweetAlert2 CSS and JavaScript -->
-    <link rel="stylesheet" href="css/libraries/sweetalert2.css">
-    <script src="js/libraries/sweetalert2.all.js"></script>
-    <script src="js/libraries/jquery-3.6.0.js"></script>
+    <link rel="stylesheet" href="../css/libraries/sweetalert2.css">
+    <script src="../js/libraries/sweetalert2.all.js"></script>
+    <script src="../js/libraries/jquery-3.6.0.js"></script>
+
     <style>
         /*****TAB LAYOUT*****/
         /*==================*/
@@ -25,26 +27,28 @@
         }
 
         .tab_bar {
+            position: relative;
+            z-index: 1;
             display: flex;
+            align-content: center;
+            align-items: flex-end;
             flex-direction: row;
             flex-wrap: nowrap;
-            align-content: center;
             justify-content: flex-start;
-            align-items: flex-end;
-            margin: -68px 0 0 -23px;
             width: fit-content;
+            margin: -68px 0 0 -23px;
             box-shadow: 0 0 11px 0 rgba(0, 0, 0, 0.1);
-            z-index: 1;
-            position: relative;
         }
 
         .tab_button {
-            cursor: pointer;
-            padding: 10px 20px;
-            text-align: center;
-            background-color: hsl(218 100% 95% / 1);
-            border-radius: 0;
+            flex-direction: column;
+            height: 45px;
             margin-right: -1px;
+            padding: 10px 20px;
+            cursor: pointer;
+            text-align: center;
+            border-radius: 0;
+            background-color: hsl(218 100% 95% / 1);
             box-shadow: inset 0 0 10px 0 rgba(0, 0, 0, 0.1);
         }
 
@@ -68,11 +72,14 @@
         @media (max-width: 540px) {
             .tab_bar {
                 width: 100%;
+                margin: -73px 0 0 0;
             }
 
             .tab_button {
                 width: 50%;
+                height: 50px;
                 margin-right: unset;
+                padding-top: 12px;
             }
         }
 
@@ -81,12 +88,12 @@
 <body>
 <header>
     <div class="logoBx" onclick="window.location.href='index.html';">
-        <img alt="image" class="logo_png" src="./img/logo_placeholder.png"/>
+        <img alt="image" class="logo_png" src="../img/logo_placeholder.png"/>
         <h1 class="logo_text">IT Unit <br/> Service Request Portal</h1>
     </div>
     <div class="help_link">
-        <a href="help.html"><img alt="Help Icon" class="help-png" id="help-icon" src="img/help.png"></a>
-        <a href="help.html"><p class="help_label">Help</p></a>
+        <a href="../help.html"><img alt="Help Icon" class="help-png" id="help-icon" src="../img/help.png"></a>
+        <a href="../help.html"><p class="help_label">Help</p></a>
     </div>
 </header>
 
@@ -174,7 +181,8 @@
                 <td><input name="device_serial" placeholder="Product serial number" type="text"></td>
             </tr>
             <tr>
-                <td><label for="issue">Issue: <span class="required_star">*</span></label></td>
+                <td><label for="issue">Issue: <span class="required_star">*</span> <br> <span class="small_msg">(in brief)</span></label>
+                </td>
                 <td rowspan="3"><textarea id="issue" name="issue" placeholder="Your issue/required service" required
                                           rows="6"></textarea></td>
             </tr>
@@ -190,6 +198,7 @@
         <br>
     </form>
 </div>
+
 <div class="tab" id="page2">
     <form action="" id="service_form" method="post" name="service_form">
 
@@ -251,7 +260,7 @@
                 <td><input id="datePicker2" name="date" type="date" width="50px"></td>
             </tr>
             <tr>
-                <td>Service: <span class="required_star">*</span></td>
+                <td>Service: <span class="required_star">*</span> <br> <span class="small_msg">(in brief)</span></td>
                 <td rowspan="3"><textarea name="service" placeholder="Your issue/required service" required
                                           rows="8"></textarea></td>
             </tr>
@@ -291,7 +300,7 @@
     document.getElementById("datePicker2").disabled = true;
 </script>
 </body>
-</html>"
+</html>
 
 
 <!--** PHP Request submit code **-->
@@ -307,9 +316,13 @@ if (isset($_POST['submit'])) {
     $deviceType = isset($_POST['device_type']) ? $_POST['device_type'] : '';
     $serialNo = isset($_POST['device_serial']) ? $_POST['device_serial'] : '';
     $Issue = isset($_POST['issue']) ? $_POST['issue'] : '';
-    $issueTrimmed = trim($Issue);
+//    $issueFormatted = nl2br(htmlspecialchars($Issue));
+    $issueFormatted = preg_replace("/(^[\r\n]*|[\r\n]+)[\s\t]*[\r\n]+/", " <br/>", $Issue);   //Remove blank lines and preserve line separation for viewing in html documents
+    $issueTrimmed = trim($issueFormatted);
     $Service = isset($_POST['service']) ? $_POST['service'] : '';
-    $serviceTextTrimmed = trim($Service);
+//    $serviceFormatted = nl2br(htmlspecialchars($Service));
+    $serviceFormatted = preg_replace("/(^[\r\n]*|[\r\n]+)[\s\t]*[\r\n]+/", " <br/>", $Service);   //Remove blank lines and preserve line separation for viewing in html documents
+    $serviceTextTrimmed = trim($serviceFormatted);
 
     $host = 'localhost';
     $username = 'root';
@@ -323,6 +336,7 @@ if (isset($_POST['submit'])) {
 
     $result1 = false;
     $result2 = false;
+    $requestID = '';
 
     if ($serviceTextTrimmed == '') {
         $checkRepairEntry = "SELECT record_id FROM repair WHERE emp_id = ? AND device_type = ? AND serial_no = ? AND issue = ? AND date = ?";
@@ -334,13 +348,26 @@ if (isset($_POST['submit'])) {
         if (mysqli_stmt_num_rows($checkStmt) > 0) {
             echo 'Duplicate entry. This repair request has already been submitted.';
         } else {
+            do {
+                // Generate a random 4-digit number with a '0' at the front and Construct the request ID
+                $randomNumber = str_pad(mt_rand(0, 9999), 4, '', STR_PAD_LEFT);
+                $requestID = 'REP' . date('dmY') . '-' . $randomNumber;
+
+                // Check if the request ID already exists in the repair table
+                $checkRepairEntry = "SELECT record_id FROM repair WHERE request_id = ?";
+                $checkStmt = mysqli_prepare($con, $checkRepairEntry);
+                mysqli_stmt_bind_param($checkStmt, 's', $requestID);
+                mysqli_stmt_execute($checkStmt);
+                mysqli_stmt_store_result($checkStmt);
+            } while (mysqli_stmt_num_rows($checkStmt) > 0);
+
             $sql1 = "INSERT IGNORE INTO employee (emp_id, name_initials, emp_designation, emp_division) VALUES (?, ?, ?, ?)";
             $stmt1 = mysqli_prepare($con, $sql1);
             mysqli_stmt_bind_param($stmt1, 'ssss', $empID, $empName, $designation, $empDivision);
 
-            $sql2 = "INSERT INTO repair (device_type, serial_no, issue, date, emp_id) VALUES (?, ?, ?, ?, ?)";
+            $sql2 = "INSERT INTO repair (device_type, serial_no, issue, date, emp_id, request_id) VALUES (?, ?, ?, ?, ?, ?)";
             $stmt2 = mysqli_prepare($con, $sql2);
-            mysqli_stmt_bind_param($stmt2, 'sssss', $deviceType, $serialNo, $issueTrimmed, $date, $empID);
+            mysqli_stmt_bind_param($stmt2, 'ssssss', $deviceType, $serialNo, $issueTrimmed, $date, $empID, $requestID);
 
             $result1 = mysqli_stmt_execute($stmt1);
             $result2 = mysqli_stmt_execute($stmt2);
@@ -355,13 +382,26 @@ if (isset($_POST['submit'])) {
         if (mysqli_stmt_num_rows($checkStmt) > 0) {
             echo 'Duplicate entry. This service record already exists.';
         } else {
+            do {
+                // Generate a random 4-digit number with a '0' at the front and Construct the request ID
+                $randomNumber = str_pad(mt_rand(0, 9999), 4, '0', STR_PAD_LEFT);
+                $requestID = 'SVC' . date('dmY') . '-' . $randomNumber;
+
+                // Check if the request ID already exists in the repair table
+                $checkRepairEntry = "SELECT record_id FROM service WHERE request_id = ?";
+                $checkStmt = mysqli_prepare($con, $checkRepairEntry);
+                mysqli_stmt_bind_param($checkStmt, 's', $requestID);
+                mysqli_stmt_execute($checkStmt);
+                mysqli_stmt_store_result($checkStmt);
+            } while (mysqli_stmt_num_rows($checkStmt) > 0);
+
             $sql1 = "INSERT IGNORE INTO employee (emp_id, name_initials, emp_designation, emp_division) VALUES (?, ?, ?, ?)";
             $stmt1 = mysqli_prepare($con, $sql1);
             mysqli_stmt_bind_param($stmt1, 'ssss', $empID, $empName, $designation, $empDivision);
 
-            $sql2 = "INSERT INTO service (service, date, emp_id) VALUES (?, ?, ?)";
+            $sql2 = "INSERT INTO service (service, date, emp_id, request_id) VALUES (?, ?, ?, ?)";
             $stmt2 = mysqli_prepare($con, $sql2);
-            mysqli_stmt_bind_param($stmt2, 'sss', $serviceTextTrimmed, $date, $empID);
+            mysqli_stmt_bind_param($stmt2, 'ssss', $serviceTextTrimmed, $date, $empID, $requestID);
 
             $result1 = mysqli_stmt_execute($stmt1);
             $result2 = mysqli_stmt_execute($stmt2);
@@ -369,12 +409,6 @@ if (isset($_POST['submit'])) {
     }
 
     if ($result1 && $result2) {
-        $recordID = mysqli_insert_id($con); // Get the last inserted record ID
-
-        // Construct the request ID based on whether it's repair or service
-        $requestIDPrefix = ($serviceTextTrimmed == '') ? 'REP' : 'SVC';
-        $requestID = $requestIDPrefix . date('dmY') . '-' . str_pad($recordID, 4, '0', STR_PAD_LEFT);
-
         echo "<script type='text/javascript'>Swal.fire({
                 title: 'Request submitted!',
                 html: 'Use below request ID to view progress.<br>Request ID: <b>$requestID</b>',
@@ -391,3 +425,4 @@ if (isset($_POST['submit'])) {
     exit();
 }
 ?>
+

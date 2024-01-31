@@ -13,7 +13,7 @@ if (isset($_SESSION['role']) && $_SESSION['role'] === 'director' && isset($_SESS
                 WHEN repair.device_type IS NOT NULL 
                 AND repair.serial_no IS NOT NULL 
                 THEN Concat(
-                    repair.issue, '<br/><p><b>Device type:- </b>',
+                    repair.issue, '<br/><br/><p><b>Device type:- </b>',
                     repair.device_type, '<br/><b>Serial no:- </b>',
                     repair.serial_no, '</p>'
                     )
@@ -22,6 +22,7 @@ if (isset($_SESSION['role']) && $_SESSION['role'] === 'director' && isset($_SESS
                     repair.date,
                     repair.emp_id,
                     repair.approval_div_dir,
+                    repair.approval_ict_dir,
                     employee.name_initials,
                     employee.emp_division,
                     'repair' AS table_source
@@ -30,7 +31,6 @@ if (isset($_SESSION['role']) && $_SESSION['role'] === 'director' && isset($_SESS
             ON repair.emp_id = employee.emp_id
         WHERE 
             repair.approval_div_dir = 1
-            AND repair.approval_ict_dir IS NULL
         
         UNION ALL
         
@@ -40,6 +40,7 @@ if (isset($_SESSION['role']) && $_SESSION['role'] === 'director' && isset($_SESS
             service.date,
             service.emp_id,
             service.approval_div_dir,
+            service.approval_ict_dir,
             employee.name_initials,
             employee.emp_division,
             'service' AS table_source
@@ -48,7 +49,6 @@ if (isset($_SESSION['role']) && $_SESSION['role'] === 'director' && isset($_SESS
             ON service.emp_id = employee.emp_id
         WHERE 
             service.approval_div_dir = 1
-            AND service.approval_ict_dir IS NULL
         ORDER BY date;
     ");
 

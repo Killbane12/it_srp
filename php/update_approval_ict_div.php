@@ -10,6 +10,7 @@ if (isset($_POST['record_id']) && isset($_POST['action']) && isset($_POST['table
     $recordId = $_POST['record_id'];
     $action = $_POST['action']; //action passed from the button click
     $tableSource = $_POST['table_source']; //table source passed from the button click
+    $userID = $_POST['user_id']; //director's ID passed from the button click
 
     // Determine the table name based on the table source
     $tableName = ($tableSource === 'repair') ? 'repair' : 'service';
@@ -18,10 +19,11 @@ if (isset($_POST['record_id']) && isset($_POST['action']) && isset($_POST['table
     $approvalValue = ($action === 'approve') ? 1 : 0;
 
     // Update the database using prepared statements
-    $stmt = $pdo->prepare("UPDATE $tableName SET approval_ict_dir = :approval_value, ict_dir_approval_date = :ict_approval_date WHERE record_id = :record_id");
+    $stmt = $pdo->prepare("UPDATE $tableName SET approval_ict_dir = :approval_value, ict_dir_approval_date = :ict_approval_date, approved_by = :user_id WHERE record_id = :record_id");
     $stmt->bindParam(':record_id', $recordId, PDO::PARAM_INT);
     $stmt->bindParam(':approval_value', $approvalValue, PDO::PARAM_INT);
     $stmt->bindParam(':ict_approval_date', $date, PDO::PARAM_STR);
+    $stmt->bindParam(':user_id', $userID, PDO::PARAM_INT);
 
     // Execute the update
     if ($stmt->execute()) {

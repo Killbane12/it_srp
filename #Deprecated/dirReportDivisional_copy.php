@@ -19,22 +19,22 @@ if (!isset($_SESSION['role']) || $_SESSION['role'] !== 'director') {
     <meta charset="UTF-8">
     <meta content="width=device-width, initial-scale=1.0" name="viewport">
 
-    <link href="css/font-family.css" rel="stylesheet"/>
-    <link href="css/headerSection.css" rel="stylesheet"/>
-    <link href="css/report.css" rel="stylesheet"/>
-    <link rel="stylesheet" href="css/libraries/sweetalert2.css">
+    <link href="../css/font-family.css" rel="stylesheet"/>
+    <link href="../css/headerSection.css" rel="stylesheet"/>
+    <link href="../css/report.css" rel="stylesheet"/>
+    <link rel="stylesheet" href="../css/libraries/sweetalert2.css">
 
-    <script src="js/libraries/sweetalert2.all.js"></script>
-    <script src="js/libraries/jquery-3.6.0.js"></script>
+    <script src="../js/libraries/sweetalert2.all.js"></script>
+    <script src="../js/libraries/jquery-3.6.0.js"></script>
 </head>
 <header>
     <div class="logoBx" onclick="window.location.href='index.html';">
-        <img alt="image" class="logo_png" src="./img/logo_placeholder.png"/>
+        <img alt="image" class="logo_png" src="../img/logo_placeholder.png"/>
         <h1 class="logo_text">IT Unit <br/> Service Request Portal</h1>
     </div>
     <div class="help_link">
-        <a href="help.html"><img alt="Help Icon" class="help-png" id="help-icon" src="img/help.png"></a>
-        <a href="help.html"><label class="help_label" for="help-icon">Help</label></a>
+        <a href="../help.html"><img alt="Help Icon" class="help-png" id="help-icon" src="../img/help.png"></a>
+        <a href="../help.html"><label class="help_label" for="help-icon">Help</label></a>
     </div>
 </header>
 <body>
@@ -43,7 +43,7 @@ if (!isset($_SESSION['role']) || $_SESSION['role'] !== 'director') {
     <h1 class="title">Divisional Director's Approval</h1>
 </div>
 
-<div class="logout_btn" onclick="window.location.href='php/logout.php';">
+<div class="logout_btn" onclick="window.location.href='../php/logout.php';">
     <p class="logout_link">Logout</p>
 </div>
 

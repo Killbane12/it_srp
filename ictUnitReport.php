@@ -126,7 +126,7 @@ if (!isset($_SESSION['role']) || $_SESSION['role'] !== 'admin') {
                                 statusButton = `<button class="options enabled startRepair" id="startRepairBtn" onclick="updateRequestStatus('${requestId}','${tableSource}',2,'${item.name_initials}','${item.emp_division}');"><i class="fa-solid fa-screwdriver-wrench"></i>Start Repair</button>`;
                             }
                             else {
-                                // Blue color color 'Start Service' button
+                                // Blue color 'Start Service' button
                                 statusButton = `<button class="options enabled startService" id="startServiceBtn" onclick="updateRequestStatus('${requestId}','${tableSource}',2,'${item.name_initials}','${item.emp_division}');"><i class="fa-solid fa-screwdriver-wrench"></i>Start Service</button>`;
                             }
 

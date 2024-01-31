@@ -2,7 +2,6 @@
 
 $date = date('Y-m-d');
 
-// Assuming you have already established a database connection
 $pdo = new PDO("mysql:host=localhost;dbname=ictunitportal", "root", "");
 
 // Check if record_id is provided via POST

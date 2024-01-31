@@ -161,6 +161,31 @@ tbody {
     height: 100px;
 }
 
+.history_button {
+    align-content: center;
+    justify-content: center;
+    width: 250px;
+    height: 50px;
+    margin: 30px auto;
+    padding: 5px;
+    cursor: pointer;
+    transition: 200ms;
+    border-radius: 15px;
+    box-shadow: 1px 1px 6px 2px rgba(0, 0, 0, 0.1);
+}
+
+.history_button:hover {
+    cursor: pointer;
+    transition: 200ms;
+    color: white;
+    background: #0a53be;
+    box-shadow: 1px 1px 6px 2px rgba(0, 0, 0, 0.1);
+}
+
+.history_table {
+    display: none;
+}
+
 p {
     font-size: 0.8em;
     font-weight: 400;
@@ -175,13 +200,13 @@ b {
 /*RESPONSIVE*/
 /*===========*/
 
+
 @media (max-width: 1280px) {
     div.report_table {
         max-width: 85%;
     }
 
 }
-
 
 @media (max-width: 900px) {
 

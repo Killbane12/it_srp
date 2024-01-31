@@ -32,8 +32,9 @@ $stmt = $pdo->query("
                 employee.emp_division, 
                 'repair' as table_source 
     FROM 
-        repair JOIN employee 
-        ON repair.emp_id = employee.emp_id 
+        (repair JOIN employee 
+        ON repair.emp_id = employee.emp_id) JOIN user 
+            ON repair.approved_by = user.user_id
     WHERE 
         repair.approval_div_dir = 1
     
@@ -58,8 +59,10 @@ $stmt = $pdo->query("
                 employee.name_initials, 
                 employee.emp_division, 
                 'service' as table_source 
-    FROM service JOIN employee 
-        ON service.emp_id = employee.emp_id
+    FROM 
+        (service JOIN employee 
+        ON service.emp_id = employee.emp_id) JOIN user 
+            ON service.approved_by = user.user_id
     WHERE 
     service.approval_div_dir = 1
     
