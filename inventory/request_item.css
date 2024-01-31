@@ -356,6 +356,12 @@ button:active {
     }
 }
 
+@media (max-width: 1100px) {
+    div .all_item_fields {
+        width: 90%;
+    }
+}
+
 @media (max-width: 900px) {
     button {
         /*width: 65%;*/
