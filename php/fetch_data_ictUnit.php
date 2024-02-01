@@ -17,7 +17,7 @@ $stmt = $pdo->query("
                 repair.serial_no, '<br/><b>Requested by:- </b>', 
                 employee.name_initials, ' (', 
                 employee.emp_division, ')<br/><b>Approved by:- </b>', 
-                user.name, '</p><br/><br/><p style=\"background-color: #00ff3845; width: fit-content;\"><b>Request ID:- </b>',
+                user.name, '</p><br/><p style=\"background-color: #00ff3826; width: fit-content;\"><b>Request ID:- </b>',
                 repair.request_id, 
                 ' </p>'
             ) ELSE 
@@ -32,6 +32,7 @@ $stmt = $pdo->query("
                 repair.is_finished,
                 employee.name_initials, 
                 employee.emp_division, 
+                user.name,
                 'repair' as table_source 
     FROM 
         (repair JOIN employee 
@@ -48,7 +49,7 @@ $stmt = $pdo->query("
             service.service, '<br/><br/><p><b>Requested by:- </b>', 
             employee.name_initials, ' (', 
             employee.emp_division, ')<br/><b>Approved by:- </b>',
-            user.name, '</p><br/><br/><p style=\"background-color: #00ff3845; width: fit-content;\"><b>Request ID:- </b>', 
+            user.name, '</p><br/><p style=\"background-color: #00ff3826; width: fit-content;\"><b>Request ID:- </b>', 
             service.request_id, ' </p>'
             ) as service_issue, 
                 service.service,
@@ -57,10 +58,11 @@ $stmt = $pdo->query("
                 service.request_id, 
                 service.approval_ict_dir, 
                 service.status, 
-                service.remarks,
-                service.is_finished,
+                service.remarks, 
+                service.is_finished, 
                 employee.name_initials, 
                 employee.emp_division, 
+                user.name,
                 'service' as table_source 
     FROM 
         (service JOIN employee 
