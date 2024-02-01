@@ -15,8 +15,10 @@ $stmt = $pdo->query("
                 repair.issue, '<br/><br/><p><b>Device type:- </b>', 
                 repair.device_type, '<br/><b>Serial no:- </b>', 
                 repair.serial_no, '<br/><b>Requested by:- </b>', 
-                employee.name_initials, ' (', employee.emp_division, 
-                ')<br/><b>Request ID:- </b>', repair.request_id, 
+                employee.name_initials, ' (', 
+                employee.emp_division, ')<br/><b>Approved by:- </b>', 
+                user.name, '</p><br/><br/><p style=\"background-color: #00ff3845; width: fit-content;\"><b>Request ID:- </b>',
+                repair.request_id, 
                 ' </p>'
             ) ELSE 
                 repair.issue END as service_issue, 
@@ -44,8 +46,9 @@ $stmt = $pdo->query("
         service.record_id, 
         CONCAT(
             service.service, '<br/><br/><p><b>Requested by:- </b>', 
-            employee.name_initials, ' (', employee.emp_division, 
-            ')<br/> <b>Request ID:- </b>', 
+            employee.name_initials, ' (', 
+            employee.emp_division, ')<br/><b>Approved by:- </b>',
+            user.name, '</p><br/><br/><p style=\"background-color: #00ff3845; width: fit-content;\"><b>Request ID:- </b>', 
             service.request_id, ' </p>'
             ) as service_issue, 
                 service.service,

@@ -240,6 +240,7 @@ img {
 
 .clickable {
     cursor: pointer;
+    border-radius: 50%;
 }
 
 .declined {

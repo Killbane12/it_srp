@@ -107,7 +107,7 @@ function updateStepProgress(data) {
         const prevStepDeclinedImg = "disabled.png";     // if prev step is declined
         const workingRepImg = "working1.gif";       // if the repair is in progress
         const workingSVcImg = "working2.png";       // if the service is in progress
-        const partsPending = "partsPending.png";       // if the service is in progress
+        const partsPending = "partsPending.gif";       // if the service is in progress
         const svcRepFailedImg = "repair_serv_failed.gif";   // if the request failed
         const svcRepDeclinedImg = "repair_serv_declined.gif";   // if the request declined
         const processingImg = "processing.gif";
