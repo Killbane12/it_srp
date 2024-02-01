@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Jan 18, 2024 at 11:41 AM
+-- Generation Time: Feb 01, 2024 at 11:32 AM
 -- Server version: 10.4.28-MariaDB
 -- PHP Version: 8.2.4
 
@@ -101,10 +101,12 @@ CREATE TABLE `repair` (
   `approval_div_dir` tinyint(1) DEFAULT NULL,
   `div_dir_approval_date` date DEFAULT NULL,
   `approval_ict_dir` tinyint(1) DEFAULT NULL,
+  `approved_by` int(64) DEFAULT NULL,
   `ict_dir_approval_date` date DEFAULT NULL,
   `status` tinyint(1) DEFAULT NULL,
   `completed_date` date DEFAULT NULL,
   `remarks` varchar(1024) CHARACTER SET utf8 COLLATE utf8_general_ci DEFAULT NULL,
+  `remark_date` date DEFAULT NULL,
   `is_finished` tinyint(1) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
 
@@ -112,19 +114,19 @@ CREATE TABLE `repair` (
 -- Dumping data for table `repair`
 --
 
-INSERT INTO `repair` (`record_id`, `device_type`, `serial_no`, `issue`, `date`, `emp_id`, `request_id`, `approval_div_dir`, `div_dir_approval_date`, `approval_ict_dir`, `ict_dir_approval_date`, `status`, `completed_date`, `remarks`, `is_finished`) VALUES
-(0001, 'Laptop', '123456', 'Battery Issue', '2023-09-19', 'EMP001', 'REP21092023-7419', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
-(0002, 'Printer', '789132', 'Toner not working', '2023-09-19', 'EMP003', 'REP21092023-4229', 1, '2023-10-11', 0, '2023-10-11', NULL, NULL, NULL, NULL),
-(0003, 'Scanner', '885369841', 'Won\'t scan', '2023-09-20', 'EMP005', 'REP22092023-5059', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
-(0004, 'Desktop', '456789', 'Power supply<br/>\nfried', '2023-09-22', 'EMP002', 'REP21092023-5392', 1, '2023-09-22', 1, '2023-09-23', 1, '2023-11-13', 'REPAIR_Remark_Testing_Message', 1),
-(0005, 'Laptop', '6969420iio2', 'Display damage', '2023-09-22', 'EMP004', 'REP22092023-1612', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
-(0006, 'Laptop', '00214576523', 'Test issue', '2023-09-27', 'EMP003', 'REP27092023-1922', 1, '2023-10-02', NULL, NULL, NULL, NULL, NULL, NULL),
-(0007, 'Scanner', '45678912', 'Test repair 2', '2023-10-02', 'EMP003', 'REP02102023-2262', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
-(0008, 'Desktop', '00214576523', 'My HP Desktop PC won\'t turn on everytime I press power button<br/>\nNot Working<br/>\nNeed help<br/>\nNeed a fix\nNeed a fix', '2023-10-04', 'EMP001', 'REP04102023-1609', 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
-(0009, 'Desktop', '456789', 'Hello<br />\nMy Desktop<br />\nIs not working.<br />\nIt keeps beeping everytime', '2023-10-05', 'EMP001', 'REP05102023-3785', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
-(0012, 'Printer', '249577823423', 'Computer won&#039;t recognize the network printer even when the computer is connected to the internet', '2024-01-10', 'EMP004', 'REP10012024-9092', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
-(0013, 'Laptop', '01235648789', 'Laptop DIsplay Problem', '2024-01-18', 'EMP0010', 'REP18012024-2594', 1, '2024-01-18', 1, '2024-01-18', 0, '2024-01-18', '', 0),
-(0017, 'ghj', 'fghjk', 'vbjkl', '2024-01-18', 'EMP009', 'REP18012024-7469', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL);
+INSERT INTO `repair` (`record_id`, `device_type`, `serial_no`, `issue`, `date`, `emp_id`, `request_id`, `approval_div_dir`, `div_dir_approval_date`, `approval_ict_dir`, `approved_by`, `ict_dir_approval_date`, `status`, `completed_date`, `remarks`, `remark_date`, `is_finished`) VALUES
+(0001, 'Laptop', '123456', 'Battery Issue', '2023-09-19', 'EMP001', 'REP21092023-7419', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
+(0002, 'Printer', '789132', 'Toner not working', '2023-09-19', 'EMP003', 'REP21092023-4229', 1, '2023-10-11', 0, 18, '2023-10-11', NULL, NULL, NULL, NULL, NULL),
+(0003, 'Scanner', '885369841', 'Won\'t scan', '2023-09-20', 'EMP005', 'REP22092023-5059', NULL, NULL, NULL, 17, NULL, NULL, NULL, NULL, NULL, NULL),
+(0004, 'Desktop', '456789', 'Power supply<br/>\nfried', '2023-09-22', 'EMP002', 'REP21092023-5392', 1, '2023-09-22', 1, 19, '2023-09-23', 3, NULL, NULL, NULL, NULL),
+(0005, 'Laptop', '6969420iio2', 'Display damage', '2023-09-22', 'EMP004', 'REP22092023-1612', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
+(0006, 'Laptop', '00214576523', 'Test issue', '2023-09-27', 'EMP003', 'REP27092023-1922', 1, '2023-10-02', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
+(0007, 'Scanner', '45678912', 'Test repair 2', '2023-10-02', 'EMP003', 'REP02102023-2262', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
+(0008, 'Desktop', '00214576523', 'My HP Desktop PC won\'t turn on everytime I press power button<br/>\nNot Working<br/>\nNeed help<br/>\nNeed a fix\nNeed a fix', '2023-10-04', 'EMP001', 'REP04102023-1609', 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
+(0009, 'Desktop', '456789', 'Hello<br />\nMy Desktop<br />\nIs not working.<br />\nIt keeps beeping everytime', '2023-10-05', 'EMP001', 'REP05102023-3785', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
+(0012, 'Printer', '249577823423', 'Computer won&#039;t recognize the network printer even when the computer is connected to the internet', '2024-01-10', 'EMP004', 'REP10012024-9092', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
+(0013, 'Laptop', '01235648789', 'Laptop DIsplay Problem', '2024-01-18', 'EMP0010', 'REP18012024-2594', 1, '2024-01-18', 1, 17, '2024-01-18', 9, '2024-02-01', NULL, NULL, NULL),
+(0017, 'ghj', 'fghjk', 'vbjkl', '2024-01-18', 'EMP009', 'REP18012024-7469', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL);
 
 -- --------------------------------------------------------
 
@@ -141,10 +143,12 @@ CREATE TABLE `service` (
   `approval_div_dir` tinyint(1) DEFAULT NULL,
   `div_dir_approval_date` date DEFAULT NULL,
   `approval_ict_dir` tinyint(1) DEFAULT NULL,
+  `approved_by` int(64) DEFAULT NULL,
   `ict_dir_approval_date` date DEFAULT NULL,
   `status` tinyint(1) DEFAULT NULL,
   `completed_date` date DEFAULT NULL,
   `remarks` varchar(1024) CHARACTER SET utf8 COLLATE utf8_general_ci DEFAULT NULL,
+  `remark_date` date DEFAULT NULL,
   `is_finished` tinyint(1) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
 
@@ -152,14 +156,14 @@ CREATE TABLE `service` (
 -- Dumping data for table `service`
 --
 
-INSERT INTO `service` (`record_id`, `service`, `date`, `emp_id`, `request_id`, `approval_div_dir`, `div_dir_approval_date`, `approval_ict_dir`, `ict_dir_approval_date`, `status`, `completed_date`, `remarks`, `is_finished`) VALUES
-(0001, 'Meeting @ 1:30 \r\n2nd floor', '2023-09-21', 'EMP003', 'SVC21092023-3343', 1, '2023-09-22', 1, '2023-09-25', 0, '2023-11-17', '', NULL),
-(0002, 'Test Service 1', '2023-09-25', 'EMP003', 'SVC25092023-4570', 1, '2023-09-25', NULL, NULL, NULL, NULL, NULL, NULL),
-(0003, 'Test service 2\nservice 2', '2023-09-27', 'EMP003', 'SVC27092023-4955', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
-(0004, 'We have a very urgent meeting today at 2.00pm on 2nd floor<br />\nIt is done through WebX<br />\n<br />\nWe need IT support<br />\nSend IT support<br />\nThanks.', '2023-10-05', 'EMP001', 'SVC05102023-0527', 1, '2023-09-22', 1, '2023-09-25', NULL, NULL, 'SERVICE_Remark_Testing_Message', NULL),
-(0005, 'We have a very urgent meeting today at 2.00pm on 2nd floor<br>It is done through WebX<br>We need IT support<br>Send IT support now<br>Thank you very much.', '2023-10-05', 'EMP002', 'SVC05102023-5363', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
-(0007, 'Meeting 2nd floor<br />\n9am', '2023-10-19', 'EMP005', 'SVC19102023-4190', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
-(0008, 'Need tech assistance for the meeting that will be held on the 8th floor tomorrow at 9 a.m.', '2024-01-10', 'EMP004', 'SVC10012024-3815', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL);
+INSERT INTO `service` (`record_id`, `service`, `date`, `emp_id`, `request_id`, `approval_div_dir`, `div_dir_approval_date`, `approval_ict_dir`, `approved_by`, `ict_dir_approval_date`, `status`, `completed_date`, `remarks`, `remark_date`, `is_finished`) VALUES
+(0001, 'Meeting @ 1:30 \r\n2nd floor', '2023-09-21', 'EMP003', 'SVC21092023-3343', 1, '2023-09-22', 1, 17, '2023-09-25', 2, '2023-11-17', '', NULL, NULL),
+(0002, 'Test Service 1', '2023-09-25', 'EMP003', 'SVC25092023-4570', 1, '2023-09-25', NULL, 17, NULL, NULL, NULL, NULL, NULL, NULL),
+(0003, 'Test service 2\nservice 2', '2023-09-27', 'EMP003', 'SVC27092023-4955', NULL, NULL, NULL, 18, NULL, NULL, NULL, NULL, NULL, NULL),
+(0004, 'We have a very urgent meeting today at 2.00pm on 2nd floor<br />\nIt is done through WebX<br />\n<br />\nWe need IT support<br />\nSend IT support<br />\nThanks.', '2023-10-05', 'EMP001', 'SVC05102023-0527', 1, '2023-09-22', 1, 20, '2023-09-25', NULL, NULL, 'SERVICE_Remark_Testing_Message', NULL, NULL),
+(0005, 'We have a very urgent meeting today at 2.00pm on 2nd floor<br>It is done through WebX<br>We need IT support<br>Send IT support now<br>Thank you very much.', '2023-10-05', 'EMP002', 'SVC05102023-5363', NULL, NULL, NULL, 19, NULL, NULL, NULL, NULL, NULL, NULL),
+(0007, 'Meeting 2nd floor<br />\n9am', '2023-10-19', 'EMP005', 'SVC19102023-4190', NULL, NULL, NULL, 19, NULL, NULL, NULL, NULL, NULL, NULL),
+(0008, 'Need tech assistance for the meeting that will be held on the 8th floor tomorrow at 9 a.m.', '2024-01-10', 'EMP004', 'SVC10012024-3815', NULL, NULL, NULL, 20, NULL, NULL, NULL, NULL, NULL, NULL);
 
 -- --------------------------------------------------------
 
@@ -171,6 +175,7 @@ CREATE TABLE `user` (
   `user_id` int(8) NOT NULL,
   `username` varchar(32) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL,
   `password` varchar(255) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL,
+  `name` varchar(64) NOT NULL DEFAULT 'User''s Name',
   `role` varchar(32) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL,
   `division` varchar(64) CHARACTER SET utf8 COLLATE utf8_general_ci NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
@@ -179,31 +184,34 @@ CREATE TABLE `user` (
 -- Dumping data for table `user`
 --
 
-INSERT INTO `user` (`user_id`, `username`, `password`, `role`, `division`) VALUES
-(1, 'Admin1', 'pw', 'admin', ''),
-(2, 'John', '0000', 'director', ''),
-(3, 'Nikki', '123456', 'director', ''),
-(4, 'Cage', 'cage', 'admin', ''),
-(7, 'dir1', 'abc', 'director', 'Accounts'),
-(8, 'dir2', 'abc', 'director', 'Additional Secretary Office'),
-(9, 'dir3', 'abc', 'director', 'Admin'),
-(10, 'dir4', 'abc', 'director', 'Air Resource Management and National Ozone Unit'),
-(11, 'dir5', 'abc', 'director', 'Bio Diversity'),
-(12, 'dir6', 'abc', 'director', 'Climate Change'),
-(13, 'dir7', 'abc', 'director', 'Environment Education Training and Special Project'),
-(14, 'dir8', 'abc', 'director', 'Environmental Pollution Control and Chemical Management'),
-(15, 'dir9', 'abc', 'director', 'Environmental Planning and Economic'),
-(16, 'dir10', 'abc', 'director', 'Human Resource Development'),
-(17, 'dir11', 'abc', 'director', 'ICT'),
-(18, 'dir12', 'abc', 'director', 'Internal Audit'),
-(19, 'dir13', 'abc', 'director', 'International Relation'),
-(20, 'dir14', 'abc', 'director', 'Investigation'),
-(21, 'dir15', 'abc', 'director', 'Legal'),
-(22, 'dir16', 'abc', 'director', 'Media'),
-(23, 'dir17', 'abc', 'director', 'Ministry Office'),
-(24, 'dir18', 'abc', 'director', 'Natural Resource'),
-(25, 'dir19', 'abc', 'director', 'Policy Planning'),
-(26, 'dir20', 'abc', 'director', 'Secretary Staff');
+INSERT INTO `user` (`user_id`, `username`, `password`, `name`, `role`, `division`) VALUES
+(1, 'Admin1', 'pw', 'Main Admin', 'admin', ''),
+(2, 'John', '0000', 'Director 0', 'director', ''),
+(3, 'Nikki', '123456', 'Director 00', 'director', ''),
+(4, 'Cage', 'cage', 'Admin 2', 'admin', ''),
+(7, 'dir1', 'abc', 'Director 1', 'director', 'Accounts'),
+(8, 'dir2', 'abc', 'Director 2', 'director', 'Additional Secretary Office'),
+(9, 'dir3', 'abc', 'Director 3', 'director', 'Admin'),
+(10, 'dir4', 'abc', 'Director 4', 'director', 'Air Resource Management and National Ozone Unit'),
+(11, 'dir5', 'abc', 'Director 5', 'director', 'Biodiversity'),
+(12, 'dir6', 'abc', 'Director 6', 'director', 'Climate Change'),
+(13, 'dir7', 'abc', 'Director 7', 'director', 'Environment Education Training and Special Project'),
+(14, 'dir8', 'abc', 'Director 8', 'director', 'Environmental Pollution Control and Chemical Management'),
+(15, 'dir9', 'abc', 'Director 9', 'director', 'Environmental Planning and Economic'),
+(16, 'dir10', 'abc', 'Director 10', 'director', 'Human Resource Development'),
+(17, 'dir11', 'abc', 'Director 11', 'director', 'ICT'),
+(18, 'dir11-1', 'abc', 'Director 11-1', 'director', 'ICT'),
+(19, 'dir11-2', 'abc', 'Director 11-2', 'director', 'ICT'),
+(20, 'dir11-3', 'abc', 'Director 11-3', 'director', 'ICT'),
+(21, 'dir12', 'abc', 'Director 12', 'director', 'Internal Audit'),
+(22, 'dir13', 'abc', 'Director 13', 'director', 'International Relation'),
+(23, 'dir14', 'abc', 'Director 14', 'director', 'Investigation'),
+(24, 'dir15', 'abc', 'Director 15', 'director', 'Legal'),
+(25, 'dir16', 'abc', 'Director 16', 'director', 'Media'),
+(26, 'dir17', 'abc', 'Director 17', 'director', 'Minister Office'),
+(27, 'dir18', 'abc', 'Director 18', 'director', 'Natural Resource'),
+(28, 'dir19', 'abc', 'Director 19', 'director', 'Policy Planning'),
+(29, 'dir20', 'abc', 'Director 20', 'director', 'Secretary Staff');
 
 --
 -- Indexes for dumped tables
@@ -227,14 +235,16 @@ ALTER TABLE `item`
 --
 ALTER TABLE `repair`
   ADD PRIMARY KEY (`record_id`),
-  ADD KEY `repair_FK_1` (`emp_id`);
+  ADD KEY `repair_emp_FK_1` (`emp_id`) USING BTREE,
+  ADD KEY `repair_user_FK_1` (`approved_by`);
 
 --
 -- Indexes for table `service`
 --
 ALTER TABLE `service`
   ADD PRIMARY KEY (`record_id`),
-  ADD KEY `service_FK_1` (`emp_id`);
+  ADD KEY `service_user_FK_1` (`approved_by`),
+  ADD KEY `service_emp_FK_1` (`emp_id`) USING BTREE;
 
 --
 -- Indexes for table `user`
@@ -268,7 +278,7 @@ ALTER TABLE `service`
 -- AUTO_INCREMENT for table `user`
 --
 ALTER TABLE `user`
-  MODIFY `user_id` int(8) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=27;
+  MODIFY `user_id` int(8) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=31;
 
 --
 -- Constraints for dumped tables
@@ -279,6 +289,18 @@ ALTER TABLE `user`
 --
 ALTER TABLE `item`
   ADD CONSTRAINT `item_FK_1` FOREIGN KEY (`emp_id`) REFERENCES `employee` (`emp_id`);
+
+--
+-- Constraints for table `repair`
+--
+ALTER TABLE `repair`
+  ADD CONSTRAINT `repair_user_FK_1` FOREIGN KEY (`approved_by`) REFERENCES `user` (`user_id`);
+
+--
+-- Constraints for table `service`
+--
+ALTER TABLE `service`
+  ADD CONSTRAINT `service_user_FK_1` FOREIGN KEY (`approved_by`) REFERENCES `user` (`user_id`);
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
