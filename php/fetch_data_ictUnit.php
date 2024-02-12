@@ -27,6 +27,7 @@ $stmt = $pdo->query("
                 repair.emp_id, 
                 repair.request_id, 
                 repair.approval_ict_dir, 
+                repair.ict_dir_approval_date, 
                 repair.status, 
                 repair.remarks,
                 repair.is_finished,
@@ -57,6 +58,7 @@ $stmt = $pdo->query("
                 service.emp_id, 
                 service.request_id, 
                 service.approval_ict_dir, 
+                service.ict_dir_approval_date, 
                 service.status, 
                 service.remarks, 
                 service.is_finished, 
@@ -67,12 +69,11 @@ $stmt = $pdo->query("
     FROM 
         (service JOIN employee 
         ON service.emp_id = employee.emp_id) JOIN user 
-            ON service.approved_by = user.user_id
+            ON service.approved_by = user.user_id 
     WHERE 
     service.approval_div_dir = 1
     
-    GROUP BY approval_ict_dir
-    ORDER BY date DESC;
+    ORDER BY is_finished, approval_ict_dir DESC, ict_dir_approval_date DESC;
 ");
 
 $data = array();
