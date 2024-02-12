@@ -8,7 +8,7 @@ $pdo = new PDO("mysql:host=localhost;dbname=ictunitportal", "root", "");
 if (isset($_POST['request_id']) && isset($_POST['table_source'])) {
     $requestId = $_POST['request_id'];
     $tableSource = $_POST['table_source'];
-    $value = $_POST['request_status'];
+    $value = $_POST['value'];
     $requestStatus = $_POST['request_status'];
 
     if ($value === 'endJob') {

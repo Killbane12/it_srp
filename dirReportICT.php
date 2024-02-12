@@ -4,7 +4,7 @@ session_start();
 $name = $_SESSION['name'];
 $user_id = $_SESSION['user_id'];
 // Check if the user is logged in as a director
-if (!isset($_SESSION['role']) || $_SESSION['role'] !== 'director') {
+if (!isset($_SESSION['role']) || ($_SESSION['role'] !== 'director' || $_SESSION['division'] !== 'ICT')) {
     // Redirect to the login page
     header("Location: login.html");
     exit();
@@ -168,6 +168,9 @@ if (!isset($_SESSION['role']) || $_SESSION['role'] !== 'director') {
                                 </td>
                             </tr>
                             `);
+                        }
+                        else {
+                            // console.log(item.issue)
                         }
                     });
                 }

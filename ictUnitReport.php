@@ -85,6 +85,7 @@ if (!isset($_SESSION['role']) || $_SESSION['role'] !== 'admin') {
                     // Populate the table with the new data
                     data.forEach(function (item, index) {
                         const tableSource = item.table_source;
+                        const tableSourceCaps = capitalizeFirstLetter(tableSource);
                         let approvalState = item.approval_ict_dir;
                         let requestId = item.request_id;
                         let status = item.status;
@@ -137,10 +138,10 @@ if (!isset($_SESSION['role']) || $_SESSION['role'] !== 'admin') {
                                 statusButton = `<button class="options enabled finishService" id="startServiceBtn" onclick="updateRequestStatus('${requestId}','${tableSource}','endJob');"><i class="fa-solid fa-check"></i>Finish the ${tableSource}</button>`;
 
                         } else if (status === 9 && item.is_finished === null) {
-                                statusButton = `<button class="options enabled finishService failedJob" id="startServiceBtn" onclick="updateRequestStatus('${requestId}','${tableSource}','endJob');"><i class="fa-solid fa-circle-exclamation"></i>Finish the ${tableSource}<span>Failed ${tableSource}.</span></button>`;
+                                statusButton = `<button class="options enabled finishService outsourced" id="startServiceBtn" onclick="updateRequestStatus('${requestId}','${tableSource}','endJob');"><i class="fa-solid fa-circle-exclamation"></i>Finish the ${tableSource}<span>${tableSourceCaps} Outsourced.</span></button>`;
 
                         } else if (status === 9 && item.is_finished === 1) {
-                            statusButton = `<button class="options disabled requestCompl failedJob" id="disabledStatusBtn" disabled><i class="fa-solid fa-check big"></i>Finished<span>Failed ${tableSource}.</span></button>`;
+                            statusButton = `<button class="options disabled requestCompl outsourced" id="disabledStatusBtn" disabled><i class="fa-solid fa-check big"></i>Finished<span>Failed ${tableSource}.</span></button>`;
 
                         } else if (status === 1 && item.is_finished === 1) {
                                 statusButton = `<button class="options disabled requestCompl" id="disabledStatusBtn" disabled><i class="fa-solid fa-check big"></i>Finished</button>`;
@@ -298,16 +299,16 @@ if (!isset($_SESSION['role']) || $_SESSION['role'] !== 'admin') {
             }).then((result) => {
                 if (result.isConfirmed) {
                     // AJAX request for 'update' case
-                    const requestStatusValue = $('#updateDropdown').val();
-                    const requestStatus = parseInt(requestStatusValue);
-                    const requestRemarks = $('#updateTextField').val();
+                    let requestStatusValue = $('#updateDropdown').val();
+                    let updateRequestStatus = parseInt(requestStatusValue);
+                    let requestRemarks = $('#updateTextField').val();
                     $.ajax({
                         url: "php/update_request_status_details.php",
                         method: "POST",
                         data: {
                             request_id: reqId,
                             table_source: tableSource,
-                            request_status: requestStatus,
+                            update_request_status: updateRequestStatus,
                             request_remarks: requestRemarks,
                         },
                         success: function (response) {

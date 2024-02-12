@@ -61,7 +61,7 @@ function updateStepProgress(data) {
     const divDirAprvDate = data.div_dir_approval_date;
     const ictDirAprvDate = data.ict_dir_approval_date;
     const dateCompleted = data.completed_date;
-    const remarks = data.remarks;
+    let remarks = data.remarks;
 
 
     if (data.record_id != null) {
@@ -526,14 +526,15 @@ function updateStepProgress(data) {
 
 
 function viewRemarks(remarks, tableSource) {
-    console.log(remarks + ' ' + tableSource);
+    // console.log(remarks + ' ' + tableSource);
+    // console.log(remarks);
     let msg;
-    if (remarks === 'null' || remarks === '') {
+    if (remarks === null || remarks === '') {
         remarks = "-No Remarks-";
     }
     Swal.fire({
         // title: tableSource + ' Remarks',
-        text: remarks,
+        html: remarks,
         icon: "info",
         showCancelButton: false,
         confirmButtonColor: "#2196F3",

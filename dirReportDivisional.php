@@ -4,7 +4,7 @@ session_start();
 $division = $_SESSION['division'];
 
 // Check if the user is logged in as a director
-if (!isset($_SESSION['role']) || $_SESSION['role'] !== 'director') {
+if (!isset($_SESSION['role']) || ($_SESSION['role'] !== 'director' || $_SESSION['division'] === 'ICT')) {
     // Redirect to the login page
     header("Location: login.html");
     exit();
