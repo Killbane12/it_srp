@@ -21,7 +21,9 @@ $stmt = $pdo->query("
                 repair.request_id, 
                 ' </p>'
             ) ELSE 
-                repair.issue END as service_issue, 
+                repair.issue 
+            END 
+            AS service_issue, 
                 repair.issue,
                 repair.date, 
                 repair.emp_id, 
@@ -34,7 +36,7 @@ $stmt = $pdo->query("
                 employee.name_initials, 
                 employee.emp_division, 
                 user.name,
-                'repair' as table_source 
+                'repair' AS table_source 
     FROM 
         (repair JOIN employee 
         ON repair.emp_id = employee.emp_id) JOIN user 
