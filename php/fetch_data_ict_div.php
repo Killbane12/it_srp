@@ -29,9 +29,8 @@ if (isset($_SESSION['role']) && $_SESSION['role'] === 'director' && isset($_SESS
                     employee.emp_division,
                     'repair' AS table_source
         FROM 
-            (repair JOIN employee 
-            ON repair.emp_id = employee.emp_id) JOIN user
-                ON repair.approved_by = user.user_id
+            repair JOIN employee 
+            ON repair.emp_id = employee.emp_id
         WHERE 
             repair.approval_div_dir = 1
         
@@ -48,9 +47,8 @@ if (isset($_SESSION['role']) && $_SESSION['role'] === 'director' && isset($_SESS
             employee.emp_division,
             'service' AS table_source
         FROM 
-            (service JOIN  employee 
-            ON service.emp_id = employee.emp_id) JOIN user
-                ON service.approved_by = user.user_id 
+            service JOIN  employee 
+            ON service.emp_id = employee.emp_id
         WHERE 
             service.approval_div_dir = 1
         ORDER BY date;
