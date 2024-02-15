@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Feb 01, 2024 at 11:32 AM
+-- Generation Time: Feb 15, 2024 at 11:38 AM
 -- Server version: 10.4.28-MariaDB
 -- PHP Version: 8.2.4
 
@@ -118,15 +118,16 @@ INSERT INTO `repair` (`record_id`, `device_type`, `serial_no`, `issue`, `date`, 
 (0001, 'Laptop', '123456', 'Battery Issue', '2023-09-19', 'EMP001', 'REP21092023-7419', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
 (0002, 'Printer', '789132', 'Toner not working', '2023-09-19', 'EMP003', 'REP21092023-4229', 1, '2023-10-11', 0, 18, '2023-10-11', NULL, NULL, NULL, NULL, NULL),
 (0003, 'Scanner', '885369841', 'Won\'t scan', '2023-09-20', 'EMP005', 'REP22092023-5059', NULL, NULL, NULL, 17, NULL, NULL, NULL, NULL, NULL, NULL),
-(0004, 'Desktop', '456789', 'Power supply<br/>\nfried', '2023-09-22', 'EMP002', 'REP21092023-5392', 1, '2023-09-22', 1, 19, '2023-09-23', 3, NULL, NULL, NULL, NULL),
+(0004, 'Desktop', '456789', 'Power supply<br/>\nfried', '2023-09-22', 'EMP002', 'REP21092023-5392', 1, '2023-09-22', 1, 19, '2023-09-23', 1, '2024-02-12', NULL, NULL, NULL),
 (0005, 'Laptop', '6969420iio2', 'Display damage', '2023-09-22', 'EMP004', 'REP22092023-1612', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
-(0006, 'Laptop', '00214576523', 'Test issue', '2023-09-27', 'EMP003', 'REP27092023-1922', 1, '2023-10-02', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
+(0006, 'Laptop', '00214576523', 'Test issue', '2023-09-27', 'EMP003', 'REP27092023-1922', 1, '2024-02-12', 1, 17, '2024-02-12', 1, '2024-02-12', '', NULL, 1),
 (0007, 'Scanner', '45678912', 'Test repair 2', '2023-10-02', 'EMP003', 'REP02102023-2262', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
 (0008, 'Desktop', '00214576523', 'My HP Desktop PC won\'t turn on everytime I press power button<br/>\nNot Working<br/>\nNeed help<br/>\nNeed a fix\nNeed a fix', '2023-10-04', 'EMP001', 'REP04102023-1609', 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
 (0009, 'Desktop', '456789', 'Hello<br />\nMy Desktop<br />\nIs not working.<br />\nIt keeps beeping everytime', '2023-10-05', 'EMP001', 'REP05102023-3785', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
 (0012, 'Printer', '249577823423', 'Computer won&#039;t recognize the network printer even when the computer is connected to the internet', '2024-01-10', 'EMP004', 'REP10012024-9092', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
 (0013, 'Laptop', '01235648789', 'Laptop DIsplay Problem', '2024-01-18', 'EMP0010', 'REP18012024-2594', 1, '2024-01-18', 1, 17, '2024-01-18', 9, '2024-02-01', NULL, NULL, NULL),
-(0017, 'ghj', 'fghjk', 'vbjkl', '2024-01-18', 'EMP009', 'REP18012024-7469', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL);
+(0017, 'ghj', 'fghjk', 'vbjkl', '2024-01-18', 'EMP009', 'REP18012024-7469', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
+(0018, 'Desktop', '00214576523', 'asdfghjkl', '2024-02-12', 'EMP005', 'REP12022024-8820', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL);
 
 -- --------------------------------------------------------
 
@@ -158,7 +159,7 @@ CREATE TABLE `service` (
 
 INSERT INTO `service` (`record_id`, `service`, `date`, `emp_id`, `request_id`, `approval_div_dir`, `div_dir_approval_date`, `approval_ict_dir`, `approved_by`, `ict_dir_approval_date`, `status`, `completed_date`, `remarks`, `remark_date`, `is_finished`) VALUES
 (0001, 'Meeting @ 1:30 \r\n2nd floor', '2023-09-21', 'EMP003', 'SVC21092023-3343', 1, '2023-09-22', 1, 17, '2023-09-25', 2, '2023-11-17', '', NULL, NULL),
-(0002, 'Test Service 1', '2023-09-25', 'EMP003', 'SVC25092023-4570', 1, '2023-09-25', NULL, 17, NULL, NULL, NULL, NULL, NULL, NULL),
+(0002, 'Test Service 1', '2023-09-25', 'EMP003', 'SVC25092023-4570', 1, '2023-09-25', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
 (0003, 'Test service 2\nservice 2', '2023-09-27', 'EMP003', 'SVC27092023-4955', NULL, NULL, NULL, 18, NULL, NULL, NULL, NULL, NULL, NULL),
 (0004, 'We have a very urgent meeting today at 2.00pm on 2nd floor<br />\nIt is done through WebX<br />\n<br />\nWe need IT support<br />\nSend IT support<br />\nThanks.', '2023-10-05', 'EMP001', 'SVC05102023-0527', 1, '2023-09-22', 1, 20, '2023-09-25', NULL, NULL, 'SERVICE_Remark_Testing_Message', NULL, NULL),
 (0005, 'We have a very urgent meeting today at 2.00pm on 2nd floor<br>It is done through WebX<br>We need IT support<br>Send IT support now<br>Thank you very much.', '2023-10-05', 'EMP002', 'SVC05102023-5363', NULL, NULL, NULL, 19, NULL, NULL, NULL, NULL, NULL, NULL),
@@ -191,7 +192,7 @@ INSERT INTO `user` (`user_id`, `username`, `password`, `name`, `role`, `division
 (4, 'Cage', 'cage', 'Admin 2', 'admin', ''),
 (7, 'dir1', 'abc', 'Director 1', 'director', 'Accounts'),
 (8, 'dir2', 'abc', 'Director 2', 'director', 'Additional Secretary Office'),
-(9, 'dir3', 'abc', 'Director 3', 'director', 'Admin'),
+(9, 'dir3', 'abc', 'Director 3', 'director', 'Administration'),
 (10, 'dir4', 'abc', 'Director 4', 'director', 'Air Resource Management and National Ozone Unit'),
 (11, 'dir5', 'abc', 'Director 5', 'director', 'Biodiversity'),
 (12, 'dir6', 'abc', 'Director 6', 'director', 'Climate Change'),
@@ -266,7 +267,7 @@ ALTER TABLE `item`
 -- AUTO_INCREMENT for table `repair`
 --
 ALTER TABLE `repair`
-  MODIFY `record_id` int(4) UNSIGNED ZEROFILL NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=18;
+  MODIFY `record_id` int(4) UNSIGNED ZEROFILL NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=19;
 
 --
 -- AUTO_INCREMENT for table `service`
@@ -294,12 +295,14 @@ ALTER TABLE `item`
 -- Constraints for table `repair`
 --
 ALTER TABLE `repair`
+  ADD CONSTRAINT `repair_emp_FK_1` FOREIGN KEY (`emp_id`) REFERENCES `employee` (`emp_id`),
   ADD CONSTRAINT `repair_user_FK_1` FOREIGN KEY (`approved_by`) REFERENCES `user` (`user_id`);
 
 --
 -- Constraints for table `service`
 --
 ALTER TABLE `service`
+  ADD CONSTRAINT `service_emp_FK_1` FOREIGN KEY (`emp_id`) REFERENCES `employee` (`emp_id`),
   ADD CONSTRAINT `service_user_FK_1` FOREIGN KEY (`approved_by`) REFERENCES `user` (`user_id`);
 COMMIT;
 
