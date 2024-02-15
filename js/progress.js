@@ -356,7 +356,7 @@ function updateStepProgress(data) {
             // Update the class and text for this step
             document.getElementById("rep_status_step").className = "nav-link declined";
             rep_status_icon.innerHTML = '<img class="item_image clickable" src="img/' + svcRepFailedImg + '">';
-            rep_status_text.innerHTML = '<b>Unable to perform the required ' + tableSource + '</b>';
+            rep_status_text.innerHTML = '<b>The ' + tableSource + ' is outsoursed</b>';
 
             // update color of current active step descriptions
             rep_status_text.style.color = "black";

@@ -73,7 +73,7 @@ $stmt = $pdo->query("
     WHERE 
     service.approval_div_dir = 1
     
-    ORDER BY is_finished, approval_ict_dir DESC, ict_dir_approval_date DESC;
+    ORDER BY approval_ict_dir DESC,is_finished, ict_dir_approval_date DESC;
 ");
 
 $data = array();

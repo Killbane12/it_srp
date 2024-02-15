@@ -58,8 +58,9 @@ if (!isset($_SESSION['role']) || $_SESSION['role'] !== 'admin') {
         <tr>
             <th style="width:5%;text-align:center">No.</th>
             <th style="width:40%">Service / Issue</th>
-            <th style="width:20%;text-align:center">Date</th>
-            <th style="width:20%;text-align:center">ICT Director's Approval</th>
+            <th style="width:13%;text-align:center">Date Submitted</th>
+            <th style="width:13%;text-align:center">Date Approved</th>
+            <th style="width:15%;text-align:center">Director's Approval</th>
             <th style="width:fit-content;text-align:center">Options</th>
         </tr>
         </thead>
@@ -160,6 +161,7 @@ if (!isset($_SESSION['role']) || $_SESSION['role'] !== 'admin') {
                             <td style="text-align: center">${index + 1}</td>
                             <td width=30%>${item.service_issue}</td>
                             <td class="report_column_align">${item.date}</td>
+                            <td class="report_column_align">${item.ict_dir_approval_date}</td>
                             <!-- <td>${item.name_initials}</td> -->
                             <td class="report_column_align">
                                 <!-- <button class="approval_option approve" data-record-id="${item.record_id}" onclick="approveOrDecline(this, 'approve', '${tableSource}')">Approve</button>
