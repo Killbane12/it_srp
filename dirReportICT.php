@@ -4,7 +4,7 @@ session_start();
 $name = $_SESSION['name'];
 $user_id = $_SESSION['user_id'];
 // Check if the user is logged in as a director
-if (!isset($_SESSION['role']) || ($_SESSION['role'] !== 'director' || $_SESSION['division'] !== 'ICT')) {
+if (!isset($_SESSION['role']) || ($_SESSION['role'] !== 'director' || !$_SESSION['give_access'])) {
     // Redirect to the login page
     header("Location: login.html");
     exit();
@@ -66,6 +66,8 @@ if (!isset($_SESSION['role']) || ($_SESSION['role'] !== 'director' || $_SESSION[
 <div id="showHistoryBtn" class="history_button" onclick="showHistoryTable()"><span>Show Approval History</span></div>
 
 <div class="report_table history_table" id="history_report_table">
+    <br>
+    <h2 style="margin-left: auto;margin-right:auto; margin-bottom: 30px;">Approval History</h2>
     <table id="history-table">
         <thead>
         <tr>
@@ -121,11 +123,11 @@ if (!isset($_SESSION['role']) || ($_SESSION['role'] !== 'director' || $_SESSION[
                         }
                     });
 
-                    // Populate the table with the new data
+                    // Populate requests and history tables with the new data
                     data.forEach(function (item, index) {
                         const tableSource = item.table_source; // Assuming there's a field named table_source in data
 
-                        if (item.approval_div_dir === 1 && item.approval_ict_dir === null) {
+                        if ((item.approval_div_dir === 1 || (item.emp_division === "Environment Education Training and Special Project" && item.approval_div_dir === null)) && item.approval_ict_dir === null) {
                             $("#data-table tbody").append(`
                             <tr>
                                 <td style="text-align: center;">${index + 1}</td>
@@ -140,6 +142,7 @@ if (!isset($_SESSION['role']) || ($_SESSION['role'] !== 'director' || $_SESSION[
                             `);
                         }
 
+                        // Populating systory table
                         if (item.approval_div_dir === 1 && item.approval_ict_dir === 1) {
                             approvalBgClr = "rgba(8,168,0,0.05)";
                             $("#history-table tbody").append(`
@@ -170,7 +173,7 @@ if (!isset($_SESSION['role']) || ($_SESSION['role'] !== 'director' || $_SESSION[
                             `);
                         }
                         else {
-                            // console.log(item.issue)
+                            console.log(item.issue)
                         }
                     });
                 }
@@ -226,7 +229,7 @@ if (!isset($_SESSION['role']) || ($_SESSION['role'] !== 'director' || $_SESSION[
         });
     }
 
-    // Display the History table when the "Show History" button clicked
+    // Show & hide the History table when the "Show History" button clicked
     function showHistoryTable() {
         showHistoryBtnClickedCount += 1;
         if (showHistoryBtnClickedCount % 2 === 1) {

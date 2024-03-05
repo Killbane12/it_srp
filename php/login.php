@@ -35,12 +35,13 @@ if ($result->num_rows == 1) {
     if ($_SESSION['role'] === 'admin') {
         header("Location: ../ictUnitReport.php");
     } elseif ($_SESSION['role'] === 'director') {
-        if ($_SESSION['division'] != 'ICT') {
-            header("Location: ../dirReportDivisional.php");
-        } else {
-            header("Location: ../dirReportICT.php");
+        if ($_SESSION['division'] === "Environment Education Training and Special Project" || $_SESSION['division'] === "Additional Secretary Office" || $_SESSION['division'] === "Media" || $_SESSION['division'] === "Secretary Staff" || $_SESSION['division'] === "Minister Office"){
             $_SESSION['name'] = $row['name'];
             $_SESSION['user_id'] = $row['user_id'];
+            $_SESSION['give_access'] = true;
+            header("Location: ../dirReportICT.php");
+        } else {
+            header("Location: ../dirReportDivisional.php");
         }
     } else {
         echo "Invalid role!";

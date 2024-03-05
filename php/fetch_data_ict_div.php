@@ -5,7 +5,7 @@ session_start();
 $pdo = new PDO("mysql:host=localhost;dbname=ictunitportal", "root", "");
 
 // Check if the user is logged in and has a division assigned
-if (isset($_SESSION['role']) && $_SESSION['role'] === 'director' && isset($_SESSION['division']) && $_SESSION['division'] === 'ICT') {
+if (isset($_SESSION['role']) && $_SESSION['role'] === 'director' && isset($_SESSION['division']) && $_SESSION['give_access']) {
     $stmt = $pdo->query("
         SELECT 
             repair.record_id,
@@ -32,7 +32,8 @@ if (isset($_SESSION['role']) && $_SESSION['role'] === 'director' && isset($_SESS
             repair JOIN employee 
             ON repair.emp_id = employee.emp_id
         WHERE 
-            repair.approval_div_dir = 1
+            (repair.approval_div_dir = 1 OR (repair.approval_div_dir IS NULL AND employee.emp_division IN ('Environment Education Training and Special Project', 'Additional Secretary Office', 'Media', 'Secretary Staff', 'Minister Office')))
+            
         
         UNION ALL
         
@@ -50,7 +51,7 @@ if (isset($_SESSION['role']) && $_SESSION['role'] === 'director' && isset($_SESS
             service JOIN  employee 
             ON service.emp_id = employee.emp_id
         WHERE 
-            service.approval_div_dir = 1
+            (service.approval_div_dir = 1 OR (service.approval_div_dir IS NULL AND employee.emp_division IN ('Environment Education Training and Special Project', 'Additional Secretary Office', 'Media', 'Secretary Staff', 'Minister Office')))
         ORDER BY date;
     ");
 

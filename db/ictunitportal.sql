@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Feb 15, 2024 at 11:38 AM
+-- Generation Time: Mar 05, 2024 at 10:43 AM
 -- Server version: 10.4.28-MariaDB
 -- PHP Version: 8.2.4
 
@@ -46,7 +46,8 @@ INSERT INTO `employee` (`emp_id`, `name_initials`, `emp_designation`, `emp_divis
 ('EMP004', 'JKL KARIYAWASAM', 'Manager', 'Air Resource Management and National Ozone Unit'),
 ('EMP005', 'MNO Perera', 'Manager', 'Bio Diversity'),
 ('EMP006', 'fgh', 'jkl', 'Climate Change'),
-('EMP009', 'fgh', 'jkl', 'Climate Change');
+('EMP009', 'fgh', 'jkl', 'Climate Change'),
+('EMP010', 'SMART Samarasinghe', 'Director', 'Environment Education Training and Special Project');
 
 -- --------------------------------------------------------
 
@@ -118,7 +119,7 @@ INSERT INTO `repair` (`record_id`, `device_type`, `serial_no`, `issue`, `date`, 
 (0001, 'Laptop', '123456', 'Battery Issue', '2023-09-19', 'EMP001', 'REP21092023-7419', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
 (0002, 'Printer', '789132', 'Toner not working', '2023-09-19', 'EMP003', 'REP21092023-4229', 1, '2023-10-11', 0, 18, '2023-10-11', NULL, NULL, NULL, NULL, NULL),
 (0003, 'Scanner', '885369841', 'Won\'t scan', '2023-09-20', 'EMP005', 'REP22092023-5059', NULL, NULL, NULL, 17, NULL, NULL, NULL, NULL, NULL, NULL),
-(0004, 'Desktop', '456789', 'Power supply<br/>\nfried', '2023-09-22', 'EMP002', 'REP21092023-5392', 1, '2023-09-22', 1, 19, '2023-09-23', 1, '2024-02-12', NULL, NULL, NULL),
+(0004, 'Desktop', '456789', 'Power supply<br/>\nfried', '2023-09-22', 'EMP002', 'REP21092023-5392', 1, '2023-09-22', 1, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
 (0005, 'Laptop', '6969420iio2', 'Display damage', '2023-09-22', 'EMP004', 'REP22092023-1612', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
 (0006, 'Laptop', '00214576523', 'Test issue', '2023-09-27', 'EMP003', 'REP27092023-1922', 1, '2024-02-12', 1, 17, '2024-02-12', 1, '2024-02-12', '', NULL, 1),
 (0007, 'Scanner', '45678912', 'Test repair 2', '2023-10-02', 'EMP003', 'REP02102023-2262', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
@@ -127,7 +128,8 @@ INSERT INTO `repair` (`record_id`, `device_type`, `serial_no`, `issue`, `date`, 
 (0012, 'Printer', '249577823423', 'Computer won&#039;t recognize the network printer even when the computer is connected to the internet', '2024-01-10', 'EMP004', 'REP10012024-9092', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
 (0013, 'Laptop', '01235648789', 'Laptop DIsplay Problem', '2024-01-18', 'EMP0010', 'REP18012024-2594', 1, '2024-01-18', 1, 17, '2024-01-18', 9, '2024-02-01', NULL, NULL, NULL),
 (0017, 'ghj', 'fghjk', 'vbjkl', '2024-01-18', 'EMP009', 'REP18012024-7469', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
-(0018, 'Desktop', '00214576523', 'asdfghjkl', '2024-02-12', 'EMP005', 'REP12022024-8820', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL);
+(0018, 'Desktop', '00214576523', 'asdfghjkl', '2024-02-12', 'EMP005', 'REP12022024-8820', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
+(0019, 'Desktop', '6969420', 'New pc repair', '2024-03-05', 'EMP010', 'REP05032024-9861', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL);
 
 -- --------------------------------------------------------
 
@@ -187,31 +189,28 @@ CREATE TABLE `user` (
 
 INSERT INTO `user` (`user_id`, `username`, `password`, `name`, `role`, `division`) VALUES
 (1, 'Admin1', 'pw', 'Main Admin', 'admin', ''),
-(2, 'John', '0000', 'Director 0', 'director', ''),
-(3, 'Nikki', '123456', 'Director 00', 'director', ''),
 (4, 'Cage', 'cage', 'Admin 2', 'admin', ''),
-(7, 'dir1', 'abc', 'Director 1', 'director', 'Accounts'),
+(7, 'accounts.director', 'accounts@123', 'Mrs. D.A. Himali L. Senavirathne', 'director', 'Accounts'),
 (8, 'dir2', 'abc', 'Director 2', 'director', 'Additional Secretary Office'),
-(9, 'dir3', 'abc', 'Director 3', 'director', 'Administration'),
-(10, 'dir4', 'abc', 'Director 4', 'director', 'Air Resource Management and National Ozone Unit'),
-(11, 'dir5', 'abc', 'Director 5', 'director', 'Biodiversity'),
-(12, 'dir6', 'abc', 'Director 6', 'director', 'Climate Change'),
-(13, 'dir7', 'abc', 'Director 7', 'director', 'Environment Education Training and Special Project'),
-(14, 'dir8', 'abc', 'Director 8', 'director', 'Environmental Pollution Control and Chemical Management'),
-(15, 'dir9', 'abc', 'Director 9', 'director', 'Environmental Planning and Economic'),
-(16, 'dir10', 'abc', 'Director 10', 'director', 'Human Resource Development'),
-(17, 'dir11', 'abc', 'Director 11', 'director', 'ICT'),
-(18, 'dir11-1', 'abc', 'Director 11-1', 'director', 'ICT'),
-(19, 'dir11-2', 'abc', 'Director 11-2', 'director', 'ICT'),
-(20, 'dir11-3', 'abc', 'Director 11-3', 'director', 'ICT'),
-(21, 'dir12', 'abc', 'Director 12', 'director', 'Internal Audit'),
-(22, 'dir13', 'abc', 'Director 13', 'director', 'International Relation'),
-(23, 'dir14', 'abc', 'Director 14', 'director', 'Investigation'),
-(24, 'dir15', 'abc', 'Director 15', 'director', 'Legal'),
+(9, 'admin.director', 'admin@123', 'Mrs. S.M.G.K. Samarakoon', 'director', 'Administration'),
+(10, 'ozone.director', 'ozone@123', 'Mrs. K.S. Apsara Mendis', 'director', 'Air Resource Management and National Ozone Unit'),
+(11, 'bio.director', 'biodiversity@123', 'Ms. K.N.K. Vidyalankara', 'director', 'Biodiversity'),
+(12, 'climate.director', 'climate@123', 'Mr. Leel Randeni', 'director', 'Climate Change'),
+(13, 'EduSpecial.director', 'eduspecial@123', 'Mr. R.S.K. Doolwalage', 'director', 'Environment Education Training and Special Project'),
+(14, 'EduTraining.director', 'edutraining@123', 'Ms. Piume Bentarage', 'director', 'Environment Education Training and Special Project'),
+(15, 'PublicRelations.director', 'public@123', 'Mr. Ranjith Rajapakshe', 'director', 'Environment Education Training and Special Project'),
+(17, 'planning.director', 'planning@123', 'Ms. K.N.K. Vidyalankara', 'director', 'Environmental Planning and Economic'),
+(18, 'pollution.director', 'pollution@123', 'Mr. Senarath Mahinda Werahera', 'director', 'Environmental Pollution Control and Chemical Management'),
+(19, 'hr.director', 'humanres@123', 'Mr. M.P. Bandara', 'director', 'Human Resource Development'),
+(20, 'ictunit.director', 'ictunit@123', 'Mr. E.N.U.K. Rodrigo', 'director', 'ICT'),
+(21, 'audit.director', 'audit@123', 'Mrs. D.A.I. Perera', 'director', 'Internal Audit'),
+(22, 'ir.director', 'international@123', 'Mrs. Kulani H.W. Karunarathne', 'director', 'International Relation'),
+(23, 'investigation.director', 'investigation@123', 'Mr. A.L. Basnayake', 'director', 'Investigation'),
+(24, 'legal.director', 'legal@123', 'Mrs. Lumbini Kiriella', 'director', 'Legal'),
 (25, 'dir16', 'abc', 'Director 16', 'director', 'Media'),
 (26, 'dir17', 'abc', 'Director 17', 'director', 'Minister Office'),
-(27, 'dir18', 'abc', 'Director 18', 'director', 'Natural Resource'),
-(28, 'dir19', 'abc', 'Director 19', 'director', 'Policy Planning'),
+(27, 'natural.director', 'natural@123', 'Mrs. Nilmini Wicramarachchi', 'director', 'Natural Resource'),
+(28, 'policy.director', 'policy@123', 'Mr. Manju Sri Athurusinghe', 'director', 'Policy Planning'),
 (29, 'dir20', 'abc', 'Director 20', 'director', 'Secretary Staff');
 
 --
@@ -267,7 +266,7 @@ ALTER TABLE `item`
 -- AUTO_INCREMENT for table `repair`
 --
 ALTER TABLE `repair`
-  MODIFY `record_id` int(4) UNSIGNED ZEROFILL NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=19;
+  MODIFY `record_id` int(4) UNSIGNED ZEROFILL NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=20;
 
 --
 -- AUTO_INCREMENT for table `service`
